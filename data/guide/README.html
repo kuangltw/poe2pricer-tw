@@ -58,9 +58,12 @@
   .lightbox.open img { transform: scale(1); }
   .lightbox figcaption { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #C9D6DC; font-size: 14px; }
   /* One file, three languages: show only the selected language; English is the default. */
-  html[data-lang="de"] .en, html[data-lang="ru"] .en { display: none !important; }
+  html[data-lang="de"] .en, html[data-lang="ru"] .en, html[data-lang="zh-TW"] .en { display: none !important; }
   html:not([data-lang="de"]) .de { display: none !important; }
   html:not([data-lang="ru"]) .ru { display: none !important; }
+  /* Traditional Chinese (class "zh", language "zh-TW"), added by tools/guide_zh.py. */
+  html:not([data-lang="zh-TW"]) .zh { display: none !important; }
+  html[data-lang="zh-TW"] body { font-family: "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif; }
   .ru { overflow-wrap: normal; word-break: normal; hyphens: none; }
   .ru code { overflow-wrap: anywhere; }
   table.ru th:first-child, table.ru td:first-child { white-space: normal; }
@@ -79,6 +82,7 @@
   <div>
     <h1><img class="icon" src="icon.png" width="96" height="96" alt="">poe2pricer</h1>
     <p class="tagline en">Market prices from poe.ninja · Favours · Remnants · Island Rumours · Stash tabs · Waystones · Tablets</p>
+<p class="tagline zh">poe.ninja 市場價格 · 恩惠 · 殘骸 · 島嶼傳言 · 倉庫頁 · 換界石 · 碑牌</p>
 <p class="tagline ru">Рыночные цены с poe.ninja · Ритуал · Останки · Слухи об островах · Сундук · Путевые камни · Плитки</p>
     <p class="tagline de">Marktpreise von poe.ninja · Gaben · Relikte · Inselgerüchte · Truhen-Tabs · Waystones · Tablets</p>
     <!-- The version is written here by tools/build_release.py. -->
@@ -88,11 +92,13 @@
     <button type="button" data-set="en">English</button>
     <button type="button" data-set="de">Deutsch</button>
     <button type="button" data-set="ru">Русский</button>
+    <button type="button" data-set="zh-TW">繁中</button>
   </div>
 </div>
 
 
 <h2 id="what"><span class="en">What it does</span>
+<span class="zh">功能簡介</span>
 <span class="ru">Что делает программа</span><span class="de">Was es tut</span></h2>
 <p class="en">poe2pricer reads the picture of the Path of Exile 2 window and writes prices from poe.ninja
 next to what it recognises: the <strong>Ritual</strong> window (Favours), the <strong>Expedition
@@ -104,6 +110,7 @@ it requests: prices from poe.ninja and the item images they refer to from web.po
 ratings from Gnejs PoE Tools and a public Google sheet, waystone and tablet prices from the trade site
 of pathofexile.com (the item's values and mods, nothing else), and once per start the newest release
 from github.com (can be switched off).</p>
+<p class="zh">poe2pricer 會讀取 Path of Exile 2 視窗的畫面，並把 poe.ninja 的價格寫在它所辨識出的內容旁邊：<strong>祭祀</strong>視窗（恩惠）、<strong>探險殘骸清單</strong>（符形組合）、<strong>特殊倉庫頁</strong>，以及異界地圖的<strong>島嶼傳言</strong>面板；另外，它也會在交易網站上為<strong>換界石</strong>與<strong>碑牌</strong>的物品說明框標出價格。程式不會按任何按鍵、不會點擊任何東西，也不會把任何與你有關的資料傳到任何地方：它只讀取遊戲畫面，並繪製在畫面上方。它會連線的對象：向 poe.ninja 取得價格，向 web.poecdn.com 取得價格所對應的物品圖片，向 Gnejs PoE Tools 與公開的 Google 試算表取得傳言評級，向 pathofexile.com 的交易網站查詢換界石與碑牌的價格（只送出物品的數值與詞綴，沒有其他資料），以及每次啟動時向 github.com 查詢一次最新版本（可以關閉）。</p>
 <p class="ru">poe2pricer считывает изображение окна Path of Exile 2 и показывает цены с poe.ninja рядом с распознанными предметами: в окне наград <strong>Ритуала</strong> (Favours), <strong>списке останков Экспедиции</strong> (Runeshape Combinations) и <strong>специальных вкладках сундука</strong>. Рядом с панелью <strong>слухов об островах</strong> на Атласе появляются оценки сообщества. Для <strong>путевых камней</strong> и <strong>плиток</strong> программа запрашивает цену на торговой площадке и показывает её у подсказки предмета. Программа не нажимает клавиши и не щёлкает мышью: она считывает изображение игры и рисует поверх него. По сети запрашиваются цены с poe.ninja, изображения предметов с web.poecdn.com, оценки слухов с Gnejs PoE Tools и из открытой Google Таблицы, а также цены путевых камней и плиток с pathofexile.com (передаются значения и модификаторы предмета). При запуске также проверяется последняя версия на github.com; эту проверку можно отключить.</p>
 <p class="de">poe2pricer liest das Bild des Fensters von Path of Exile 2 und schreibt Preise von poe.ninja
 neben das, was es erkennt: das <strong>Ritual</strong>-Fenster (Gaben), die <strong>Relikt-Liste der
@@ -118,6 +125,7 @@ einmal je Start die neueste Veröffentlichung von github.com (abschaltbar).</p>
 
 
 <h2 id="start"><span class="en">Getting started</span>
+<span class="zh">開始使用</span>
 <span class="ru">Первый запуск</span><span class="de">Erste Schritte</span></h2>
 <ol class="en">
   <li>Run <code>poe2pricer-app-win-Setup.exe</code> (installs for your user account, installs updates on a click),
@@ -136,6 +144,12 @@ einmal je Start die neueste Veröffentlichung von github.com (abschaltbar).</p>
   <li>Start the game. With the automatic scan on (the default), prices appear by themselves as
       soon as one of the windows opens. Press <kbd>Alt</kbd>+<kbd>F</kbd> to show or hide them by
       hand.</li>
+</ol>
+<ol class="zh">
+  <li>執行 <code>poe2pricer-app-win-Setup.exe</code>（安裝在你的使用者帳戶下，更新時點一下即可安裝），或把 zip 解壓縮到任意位置後啟動 <code>poe2pricer.exe</code>。安裝後的資料夾中，程式本體放在 <code>current</code> 內（每次更新都會替換它），旁邊另有一個啟動用的 <code>poe2pricer.exe</code>，它一律會啟動目前的版本。</li>
+  <li>第一次啟動會先顯示一份聲明：說明程式做了什麼、沒做什麼，以及 GGG 並未核可任何第三方工具；按「執行」繼續，按「結束」離開（見<a href="#thirdparty">第三方工具與 GGG</a>）。接著程式會檢查 Windows 是否已有<strong>英文（美國）文字辨識</strong>。若沒有，程式會提議安裝：Windows 會要求系統管理員權限並下載這項語言功能，約需 3 到 10 分鐘。若 Windows 有更新正等待重新啟動，程式會請你先重新啟動 Windows（設定 → Windows Update → 立即重新啟動）。</li>
+  <li>第一次啟動時會開啟設定視窗；之後每次啟動都直接進入通知區域（系統匣），點一下系統匣圖示即可開啟視窗。</li>
+  <li>啟動遊戲。自動掃描開啟時（預設值），只要其中一個視窗開啟，價格就會自動出現。按 <kbd>Alt</kbd>+<kbd>F</kbd> 可手動顯示或隱藏價格。</li>
 </ol>
 <ol class="ru"><li>Запустите <code>poe2pricer-app-win-Setup.exe</code>: он устанавливает программу для текущего пользователя и позволяет устанавливать обновления по нажатию. Либо распакуйте ZIP-архив в любую папку и запустите <code>poe2pricer.exe</code>. Установленная программа находится в папке <code>current</code>, которую заменяет каждое обновление. Рядом расположен файл запуска <code>poe2pricer.exe</code>, всегда открывающий текущую версию.</li><li>Первый запуск начинается с уведомления о том, что программа делает и чего не делает, и о том, что GGG не одобряет сторонние программы. Кнопка <strong>«Запустить»</strong> продолжает запуск, <strong>«Выйти»</strong> закрывает программу (см. <a href="#thirdparty">«Сторонние программы и GGG»</a>). Затем проверяется наличие <strong>распознавания английского текста Windows (США)</strong>. Если компонент отсутствует, программа предложит его установить: Windows запросит права администратора, скачает и установит языковой компонент. Это занимает от 3 до 10 минут. Если для обновления Windows требуется перезагрузка, сначала перезагрузите компьютер через Параметры → Центр обновления Windows → Перезагрузить сейчас.</li><li>При первом запуске открывается окно настроек. При последующих программа запускается в области уведомлений (трее); нажмите на её значок, чтобы открыть окно.</li><li>В правом верхнем углу окна программы выберите <strong>RU</strong>. Запустите игру. При включённом автосканировании (по умолчанию) цены появляются автоматически при открытии поддерживаемых окон. Сочетание <kbd>Alt</kbd>+<kbd>F</kbd> показывает или скрывает их вручную.</li></ol>
 <ol class="de">
@@ -161,6 +175,7 @@ the tooltips (waystones, tablets, omens) and the rumours: they are read as text.
 the stash tabs work in any game language. Any <strong>UI Text Size</strong>: large and extra large are checked at 1080, 1440, 2160
 and 3440, every window
 (<a href="https://github.com/saxe78/poe2pricer/issues/1">issue #1</a>). Any Popup Size is fine.</div>
+<div class="note zh">遊戲必須使用<strong>英文或德文</strong>，殘骸清單、物品說明框（換界石、碑牌、徵兆）與傳言才能辨識：它們是以文字方式讀取的。祭祀視窗與倉庫頁則不限遊戲語言。<strong>介面文字大小</strong>：大與特大已在 1080、1440、2160 與 3440 的每個視窗中測試過（<a href="https://github.com/saxe78/poe2pricer/issues/1">issue #1</a>）。任何彈出視窗大小都可以。（本中文版另支援正體中文客戶端的祭祀、倉庫頁與探險殘骸；換界石、碑牌說明框與島嶼傳言仍需英文或德文客戶端。）</div>
 <div class="note ru"><strong>Язык программы и язык игры — разные настройки.</strong> Русский перевод охватывает интерфейс программы и эту справку. Для списка останков, подсказок предметов (путевые камни, плитки, знамения) и слухов нужен <strong>английский или немецкий клиент игры</strong>: эти окна распознаются по тексту. Ритуал и вкладки сундука работают при любом языке игры. Названия модификаторов, типов плиток и строки поиска следуют языку клиента, а данные сообщества сохраняют исходный язык. Игровые скриншоты ниже поэтому оставлены на английском; снимки самой программы — на русском. Поддерживается любой размер текста интерфейса: large и extra large проверены при разрешениях 1080, 1440, 2160 и 3440 во всех поддерживаемых окнах (<a href="https://github.com/saxe78/poe2pricer/issues/1">обсуждение № 1</a>). Размер всплывающих окон (Popup Size) может быть любым.</div>
 <div class="note de">Das Spiel muss für Relikt-Liste, Tooltips (Waystones, Tablets, Omen) und Gerüchte auf
 <strong>Englisch oder Deutsch</strong> laufen: sie werden als Text gelesen. Ritual-Fenster und Truhen-Tabs
@@ -169,23 +184,28 @@ Bildern bei 1080, 1440, 2160 und 3440 geprüft, jedes Fenster
 (<a href="https://github.com/saxe78/poe2pricer/issues/1">Issue #1</a>). Die Popup Size ist beliebig.</div>
 
 <h2 id="league"><span class="en">Choose your league</span>
+<span class="zh">選擇你的聯盟</span>
 <span class="ru">Выбор лиги</span><span class="de">Liga wählen</span></h2>
 <p class="en">In the settings window, <strong>League</strong> is set to "Auto (current league)": the newest
 league poe.ninja lists. Pick another one if you play elsewhere, for example Standard or a
 hardcore league. In Standard poe.ninja lists no prices for most uniques; they show "?".</p>
+<p class="zh">在設定視窗中，<strong>聯盟</strong>預設為「自動（目前聯盟）」：也就是 poe.ninja 所列出的最新聯盟。如果你玩的是其他聯盟，例如標準或專家聯盟，請改選該聯盟。在標準聯盟中，poe.ninja 對大多數傳奇物品沒有列出價格，會顯示「?」。</p>
 <p class="ru">В разделе <strong>«Настройки → Цены и отображение»</strong> для лиги по умолчанию выбрано «Авто (текущая лига)» — последняя лига из списка poe.ninja. Если вы играете в другой лиге, например Standard или хардкорной, выберите её вручную. В Standard у poe.ninja нет цен для большинства уникальных предметов; вместо цены показывается «?».</p>
 <p class="de">Im Einstellungsfenster steht <strong>Liga</strong> auf „Auto (aktuelle Liga)“: die neueste Liga,
 die poe.ninja führt. Wähle eine andere, wenn du woanders spielst, etwa Standard oder eine
 Hardcore-Liga. In Standard führt poe.ninja für die meisten Uniques keine Preise; dort steht „?“.</p>
 
 <h2 id="prices"><span class="en">See prices</span>
+<span class="zh">查看價格</span>
 <span class="ru">Отображение цен</span><span class="de">Preise sehen</span></h2>
 <h3 id="marks"><span class="en">What the numbers and marks mean</span>
+<span class="zh">數字與標記的意義</span>
 <span class="ru">Числа, цвета и обозначения</span><span class="de">Was Zahlen und Zeichen bedeuten</span></h3>
 <p class="en">Prices are in Exalted Orbs (or Chaos, see Settings); from one Divine on they are shown in Divine Orbs
 with the Divine icon. The colour is the price band, so it follows the exchange rate: grey under 0.02 div,
 white under 0.2 div, yellow under 1 div, orange from 1 div. The most valuable item of a window is marked in green. Prices are refreshed every few minutes;
 <strong>Refresh prices</strong> in the settings window fetches them at once.</p>
+<p class="zh">價格以崇高石為單位（或混沌石，見設定）；達到一顆神聖石以上時，改以神聖石表示並附上神聖石圖示。顏色代表價格區間，因此會隨匯率變動：低於 0.02 神聖為灰色，低於 0.2 神聖為白色，低於 1 神聖為黃色，1 神聖以上為橘色。視窗中價值最高的物品會以綠色標示。價格每隔幾分鐘更新一次；在設定視窗按<strong>更新價格</strong>可立即抓取。</p>
 <p class="ru">Цены отображаются в сферах возвышения (или хаоса — см. настройки), а начиная с одной божественной сферы — в божественных сферах, с соответствующим значком. Цвет зависит от стоимости в божественных сферах и меняется вместе с курсом: серый — ниже 0,02 div, белый — ниже 0,2 div, жёлтый — ниже 1 div, оранжевый — от 1 div. Самый дорогой предмет окна выделен зелёным. Цены обновляются раз в несколько минут; кнопка со значком обновления рядом с выбором лиги в настройках запрашивает их сразу.</p>
 <p class="de">Preise stehen in Exalted Orbs (oder Chaos, siehe Einstellungen); ab einem Divine in Divine Orbs mit
 Divine-Symbol. Die Farbe ist die Preisstufe und folgt dem Kurs: grau unter 0,02 div, weiß unter 0,2 div,
@@ -202,6 +222,17 @@ gelb unter 1 div, orange ab 1 div. Der wertvollste Gegenstand eines Fensters ist
   <tr><td>red <code>✗</code> on a rune</td><td>In the remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional.</td></tr>
   <tr><td>framed tiles at the top</td><td>While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, the count in the title, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green ✓ is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect.</td></tr>
 </table>
+<table class="zh">
+  <tr><th>標記</th><th>意義</th></tr>
+  <tr><td><code>?</code></td><td>已辨識出物品，但 poe.ninja 沒有列出它的價格。</td></tr>
+  <tr><td><code>&lt;</code></td><td>低於你設定的價格下限。</td></tr>
+  <tr><td><code>!</code>（紅色）</td><td>灰色的徵兆，單憑圖示無法分辨它是哪一種。把滑鼠或手把游標移到它上面：程式會讀取它的物品說明框，隨後就會顯示價格。</td></tr>
+  <tr><td><code>▲</code> <code>▼</code></td><td>在殘骸清單中：最佳獎勵被捲動到畫面外，位於該方向。</td></tr>
+  <tr><td><code>…</code> <code>–</code> <code>⏳</code></td><td>在換界石或碑牌的物品說明框處：正在查詢價格、沒有刊登、交易網站忙碌中（見<a href="#waystones">換界石</a>）。</td></tr>
+  <tr><td>符文下方的圓點</td><td>在殘骸清單中：該列所傳遞的符文，顏色依其類別而定。金色：有利於戰利品（更高稀有度或更多稀有怪）。綠色：更多怪物。紅色：更強的怪物。白色：以上皆非。各類別可在「符文」分頁自行設定。</td></tr>
+  <tr><td>符文上的紅色 <code>✗</code></td><td>在殘骸清單中：符文連鎖已帶有這個符文，選擇該列不會帶來新的符文。連結尚未確定時，以空心表示。</td></tr>
+  <tr><td>頂端的框線方塊</td><td>殘骸清單開啟時，會顯示這張地圖的符文連鎖：依選擇順序，每個符文一個方塊，框線為其類別的顏色，數量顯示在標題中，每次探險一列。細框線代表暫定的連結（Esc 與手把都無法讀取）。顏色變淡並帶有綠色 ✓ 的一列，代表該次探險的炸藥已全部放置完畢。把滑鼠移到方塊上會顯示符文的名稱與效果。</td></tr>
+</table>
 <table class="ru"><tr><th>Знак</th><th>Значение</th></tr><tr><td><code>?</code></td><td>Предмет распознан, но у poe.ninja нет цены.</td></tr><tr><td><code>&lt;</code></td><td>Цена ниже заданного порога.</td></tr><tr><td><code>!</code> (красный)</td><td>Затемнённое знамение, тип которого нельзя определить по одному значку. Наведите мышь или курсор контроллера: программа прочитает подсказку и покажет цену.</td></tr><tr><td><code>▲</code> <code>▼</code></td><td>В списке останков: самая дорогая награда находится за пределами видимой части в указанном направлении.</td></tr><tr><td><code>…</code> <code>–</code> <code>⏳</code></td><td>У подсказки путевого камня или плитки: идёт запрос цены; предложений нет; торговая площадка занята или недоступна (см. <a href="#waystones">«Путевые камни»</a>).</td></tr><tr><td>точка под руной</td><td>В списке останков: руна, которую строка передаёт дальше, цветом своего класса. Золотая: полезна для добычи (больше редкости или редких монстров). Зелёная: больше монстров. Красная: монстры сильнее. Белая: ни то ни другое. Классы задаются на вкладке «Руны».</td></tr><tr><td>красный <code>✗</code> на руне</td><td>В списке останков: цепь рун уже несёт эту руну, выбор строки ничего нового не даёт. Пустой знак — пока звено предположительное.</td></tr><tr><td>плитки в рамках вверху экрана</td><td>Пока открыт список останков — цепь рун этой карты: по плитке на руну в порядке выбора, в рамке цвета класса, в заголовке — их число. Тонкая рамка — предположительное звено (ни Esc, ни геймпад прочитать не удалось). Мышь на плитке показывает её название и эффект.</td></tr></table>
 <table class="de">
   <tr><th>Zeichen</th><th>Bedeutung</th></tr>
@@ -216,22 +247,27 @@ gelb unter 1 div, orange ab 1 div. Der wertvollste Gegenstand eines Fensters ist
 </table>
 
 <h3><span class="en">Ritual window (Favours)</span>
+<span class="zh">祭祀視窗（恩惠）</span>
 <span class="ru">Награды Ритуала (Favours)</span><span class="de">Ritual-Fenster (Gaben)</span></h3>
 <p class="en">Every item in the grid gets its price; the most valuable one is marked. Items under a tooltip
 or a notification are left alone until it is gone. Prices below your price floor show a grey
 "&lt;" instead of a number.</p>
+<p class="zh">格子中的每一件物品都會顯示價格，價值最高的一件會加上標記。有物品說明框或通知蓋住時，這些物品會先略過，等它消失後再處理。低於你設定的價格下限時，會顯示灰色的「&lt;」而不是數字。</p>
 <p class="ru">Рядом с каждым предметом в сетке появляется цена; самый дорогой выделен. Предметы под подсказкой или уведомлением не оцениваются, пока перекрытие не исчезнет. Если цена ниже заданного порога, вместо числа показывается серый знак «&lt;».</p>
 <p class="de">Jeder Gegenstand im Raster bekommt seinen Preis; der wertvollste ist markiert. Gegenstände unter
 einem Tooltip oder einer Meldung bleiben frei, bis sie weg ist. Preise unter deiner Schwelle zeigen
 ein graues „&lt;“ statt einer Zahl.</p>
 <figure><img src="ritual.png" width="900" height="908" alt="Ritual: a price at every item, the best one marked." data-alt-en="Ritual: a price at every item, the best one marked." data-alt-ru="Награды Ритуала: цены предметов и выделение самой дорогой награды."><figcaption class="en">Ritual: a price at every item, the best one marked.</figcaption>
+<figcaption class="zh">祭祀：每件物品都有價格，最高價者另有標記。</figcaption>
 <figcaption class="ru">Ритуал: цена у каждого предмета, самый дорогой выделен.</figcaption><figcaption class="de">Ritual: ein Preis an jedem Gegenstand, der beste markiert.</figcaption></figure>
 <h3><span class="en">Expedition remnant list (Runeshape Combinations)</span>
+<span class="zh">探險殘骸清單（符形組合）</span>
 <span class="ru">Список останков Экспедиции (Runeshape Combinations)</span><span class="de">Relikt-Liste der Expedition (Runenformen-Kombinationen)</span></h3>
 <p class="en">Every reward row gets the price of the whole row: "3x Exalted Orb" is priced as three. When
 the best reward is scrolled out of view, an arrow at the edge of the list points to it. Skill
 rows ("Skill Level 20: …") have no market and get no price. Rows below the price floor show
 nothing.</p>
+<p class="zh">每一列獎勵都會顯示整列的價格：「3x Exalted Orb」會以三顆來計價。當最佳獎勵被捲動到畫面外時，清單邊緣會出現箭頭指向它。技能列（「Skill Level 20: …」）沒有市場行情，因此不顯示價格。低於價格下限的列不會顯示任何內容。</p>
 <p class="ru">Для каждой строки наград показывается стоимость всей строки: «3x Exalted Orb» оценивается как три сферы возвышения. Если самая дорогая награда скрыта прокруткой, стрелка у края списка указывает на неё. Строки умений («Skill Level 20: …») не продаются и не получают цену. Строки дешевле заданного порога остаются без подписи.</p>
 <p class="de">Jede Belohnungszeile bekommt den Preis der ganzen Zeile: „3x Exalted Orb“ zählt dreifach. Ist die
 beste Belohnung aus dem Sichtbereich gescrollt, zeigt ein Pfeil am Rand der Liste dorthin.
@@ -243,6 +279,7 @@ chain</strong> carries it already (see <a href="#marks">What the numbers and mar
 the mouse on a row, the rune's name and effect stand above the list in the game's own words; with a
 controller, for the row its cursor is on. Which rune counts as what is yours to set in the
 <strong>Runes</strong> tab.</p>
+<p class="zh">在探險中，每一列被標示的符文，會傳遞給炸藥連鎖中之後的每一個怪物群。該符文會以其類別的顏色顯示一個圓點；若<strong>符文連鎖</strong>已帶有它，則顯示 ✗（見<a href="#marks">數字與標記的意義</a>）。把滑鼠移到某一列上時，清單上方會以遊戲原本的文字顯示該符文的名稱與效果；使用手把時，則是游標所在的那一列。哪個符文算哪一類，可在<strong>符文</strong>分頁自行設定。</p>
 <p class="ru">В Экспедиции выделенная руна строки передаётся всем последующим группам цепи взрывов. Под
 ней появляется точка цветом её класса, а если <strong>цепь рун</strong> уже несёт эту руну — знак ✗
 (см. <a href="#marks">«Числа, цвета и обозначения»</a>). При наведении мыши на строку над списком
@@ -266,6 +303,7 @@ keyboard) says all of one are placed, its row goes faint with a green check, and
 starts a new row; the counter is read at window heights 1080, 1440 and 2160, and a logbook is one
 expedition. For the map change the program reads the area lines of the game's
 logs\Client.txt; nothing else of that file.</p>
+<p class="zh">符文連鎖，也就是你所選的殘骸在這張地圖中傳遞下去的符文，會在殘骸清單開啟時顯示於畫面頂端，依選擇順序每個符文一個方塊；把滑鼠移到方塊上會顯示其名稱與效果。連結是你點選的那一列；使用手把時，則是在你按下確認鍵時游標箭頭所指的那一列；按 Esc 或取消鍵會關閉清單，且不產生連結。若 Esc 與手把都無法讀取，連結會維持暫定狀態。連鎖會在下一張地圖重新開始，且在回到藏身處後仍會保留；在「符文」分頁按<strong>重設符文連鎖</strong>可手動清空。若一張地圖有多次探險，則每次探險一列：當遊戲的炸藥計數器（使用手把時為「Map Content」下方的區塊，使用鍵盤時為炸藥按鈕上方的數字）顯示其中一次的炸藥已全部放置完畢時，該列會變淡並顯示綠色勾號，下一個殘骸則會開始新的一列；計數器在視窗高度 1080、1440 與 2160 下可以讀取，而航海日誌算作一次探險。判斷地圖切換時，程式會讀取遊戲 logs\Client.txt 中的區域行，該檔案的其他內容一概不讀。</p>
 <p class="ru">Цепь рун — руны, которые передают выбранные вами останки на этой карте, — показывается вверху
 экрана, пока открыт список останков, по плитке на руну в порядке выбора; мышь на плитке показывает её название и эффект. Звено — это
 строка, по которой вы щёлкнули, а с контроллером — строка под стрелкой курсора в момент нажатия кнопки
@@ -292,33 +330,43 @@ eine neue Zeile; der Zähler wird bei den Fensterhöhen 1080, 1440 und 2160 gele
 Expedition. Den Map-Wechsel liest das Programm aus den Gebietszeilen der logs\Client.txt des
 Spiels; sonst nichts aus dieser Datei.</p>
 <figure><img src="window-runes.png" width="780" height="776" alt="The Runes tab: each rune with its effect and the class it is given." data-alt-en="The Runes tab: each rune with its effect and the class it is given." data-alt-ru="Вкладка «Руны»: каждая руна с её эффектом и классом." data-src-en="window-runes.png" data-src-ru="window-runes-ru.png"><figcaption class="en">The Runes tab: picture, name and effect of every rune, and its class.</figcaption>
+<figcaption class="zh">「符文」分頁：每個符文的圖片、名稱、效果與類別。</figcaption>
 <figcaption class="ru">Вкладка «Руны»: изображение, название и эффект каждой руны и её класс.</figcaption><figcaption class="de">Der Reiter Runen: Bild, Name und Wirkung jeder Rune und ihre Klasse.</figcaption></figure>
-<figure><img src="remnant-runes.png" width="740" height="840" alt="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-en="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-ru="Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа."><figcaption class="en">Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right.</figcaption><figcaption class="ru">Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа.</figcaption><figcaption class="de">Relikt-Liste: ein farbiger Punkt unter der hervorgehobenen Rune jeder Zeile, ein ✗ dort, wo die Kette die Rune schon trägt, der Preis rechts.</figcaption></figure>
-<figure><img src="rune-chain.png" width="640" height="140" alt="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-en="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-ru="Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект."><figcaption class="en">The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect.</figcaption><figcaption class="ru">Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект.</figcaption><figcaption class="de">Die Runenkette oben am Bildschirm: drei Kacheln rot, gold und grün gerahmt (dünn: vorläufig); die Maus auf der goldenen zeigt Name und Wirkung.</figcaption></figure>
+<figure><img src="remnant-runes.png" width="740" height="840" alt="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-en="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-ru="Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа."><figcaption class="en">Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right.</figcaption>
+<figcaption class="zh">殘骸清單：每列被標示的符文下方有彩色圓點，連鎖已帶有該符文的列顯示 ✗ 徽章，價格在右側。</figcaption><figcaption class="ru">Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа.</figcaption><figcaption class="de">Relikt-Liste: ein farbiger Punkt unter der hervorgehobenen Rune jeder Zeile, ein ✗ dort, wo die Kette die Rune schon trägt, der Preis rechts.</figcaption></figure>
+<figure><img src="rune-chain.png" width="640" height="140" alt="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-en="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-ru="Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект."><figcaption class="en">The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect.</figcaption>
+<figcaption class="zh">畫面頂端的符文連鎖：三個方塊分別以紅、金、綠色框起（細框為暫定）；滑鼠移到金色方塊上會顯示其名稱與效果。</figcaption><figcaption class="ru">Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект.</figcaption><figcaption class="de">Die Runenkette oben am Bildschirm: drei Kacheln rot, gold und grün gerahmt (dünn: vorläufig); die Maus auf der goldenen zeigt Name und Wirkung.</figcaption></figure>
 <h3><span class="en">Special stash tabs</span>
+<span class="zh">特殊倉庫頁</span>
 <span class="ru">Специальные вкладки сундука</span><span class="de">Besondere Truhen-Tabs</span></h3>
 <p class="en">Orbs, essences, breach, delirium, expedition, ritual, abyss, tablets and socketables: every
 filled slot gets the price per item. A slot below the price floor shows a grey "&lt;".</p>
+<p class="zh">通貨、精華、裂隙、譫妄、探險、祭祀、深淵、碑牌與可鑲嵌物：每個有放東西的格子都會顯示每件物品的價格。低於價格下限的格子會顯示灰色的「&lt;」。</p>
 <p class="ru">Сферы, сущности, Разлом, Делириум, Экспедиция, Ритуал, Бездна, плитки и вставляемые предметы: у каждой занятой ячейки показывается цена за один предмет. Если она ниже порога, появляется серый знак «&lt;».</p>
 <p class="de">Orbs, Essenzen, Breach, Delirium, Expedition, Ritual, Abyss, Tablets und Sockelbares: jedes
 belegte Feld bekommt den Preis je Stück. Ein Feld unter der Schwelle zeigt ein graues „&lt;“.</p>
 <figure><img src="stash.png" width="900" height="914" alt="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-en="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-ru="Вкладка сфер: цены занятых ячеек, знаки порога и отсутствующей цены."><figcaption class="en">Orbs tab: a price at every filled slot.</figcaption>
+<figcaption class="zh">通貨頁：每個有物品的格子都有價格。</figcaption>
 <figcaption class="ru">Вкладка сфер: цена у каждой занятой ячейки.</figcaption><figcaption class="de">Orbs-Tab: ein Preis an jedem belegten Feld.</figcaption></figure>
 <h2 id="waystones"><span class="en">Waystones</span>
+<span class="zh">換界石</span>
 <span class="ru">Путевые камни</span><span class="de">Waystones</span></h2>
 <p class="en">The <strong>Waystones</strong> tab of the program window holds your waystone profiles. A
 profile says what a waystone must have. From it come three things: a <strong>search text</strong>
 for the stash search of the game, the profile's <strong>price</strong> on the trade site, and the
 words in which the <strong>live price</strong> at a waystone's tooltip is asked.</p>
+<p class="zh">程式視窗中的<strong>換界石</strong>分頁用來存放你的換界石設定檔。設定檔說明一顆換界石必須具備什麼條件。由它會產生三樣東西：供遊戲倉庫搜尋使用的<strong>搜尋文字</strong>、設定檔在交易網站上的<strong>價格</strong>，以及在換界石物品說明框處查詢<strong>即時價格</strong>時所用的條件。</p>
 <p class="ru">На вкладке <strong>«Путевые камни»</strong> хранятся профили с нужными характеристиками камней. Профиль используется для трёх задач: создания <strong>строки поиска</strong> для сундука в игре, запроса <strong>цены профиля</strong> на торговой площадке и выбора условий для <strong>цены у подсказки</strong> путевого камня.</p>
 <p class="de">Der Tab <strong>Waystones</strong> des Programmfensters hält deine Waystone-Profile. Ein
 Profil sagt, was ein Waystone haben muss. Daraus entstehen drei Dinge: ein <strong>Suchtext</strong>
 für die Stash-Suche des Spiels, der <strong>Preis</strong> des Profils auf der Trade-Seite, und die
 Worte, in denen der <strong>Live-Preis</strong> am Tooltip eines Waystones gefragt wird.</p>
 <figure><img src="window-waystones.png" width="780" height="775" alt="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-en="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-ru="Русская вкладка «Путевые камни»: профиль, свойства, группа из двух модификаторов и строка поиска." data-src-en="window-waystones.png" data-src-ru="window-waystones-ru.png"><figcaption class="en">The Waystones tab with a profile: properties, one "and" group with two mods, the search text built from it.</figcaption>
+<figcaption class="zh">已有設定檔的換界石分頁：屬性、一個含兩個詞綴的「且」群組，以及由此產生的搜尋文字。</figcaption>
 <figcaption class="ru">Вкладка «Путевые камни»: пример профиля с характеристиками, группой «и» из двух модификаторов и сформированной строкой поиска. Названия модификаторов остаются на языке клиента игры.</figcaption><figcaption class="de">Der Tab Waystones mit einem Profil: Item-Eigenschaften, eine „und“-Gruppe mit zwei Mods, der daraus gebaute Suchtext.</figcaption></figure>
 
 <h3><span class="en">Profiles</span>
+<span class="zh">設定檔</span>
 <span class="ru">Профили</span><span class="de">Profile</span></h3>
 <ul class="en">
   <li>Pick a profile from the list, or type a new name into it to start one.</li>
@@ -331,6 +379,12 @@ Worte, in denen der <strong>Live-Preis</strong> am Tooltip eines Waystones gefra
   <li><strong>Tolerance %</strong>, under the list, lowers the values the live price asks for by that
   much, so that enough listings are found, and lets a value that much under a minimum count as
   met.</li>
+</ul>
+<ul class="zh">
+  <li>從清單中選擇一個設定檔，或在清單中輸入新名稱來建立新的設定檔。</li>
+  <li><strong>✓</strong> 會單獨儲存這個設定檔（不會動到其他設定）；底部的<strong>儲存</strong>則會連同其他所有設定一起儲存。<strong>✕</strong> 會移除設定檔；移除最後一個時，會留下一個空的「default」。</li>
+  <li>當目前顯示的設定檔有尚未儲存的變更，而你切換到另一個設定檔，或按<strong>結束</strong>時，程式會詢問：<em>儲存</em>、<em>捨棄</em>（回到已儲存的狀態）或<em>取消</em>（留在原處）。切換分頁則不會詢問；變更會保留在該分頁中。</li>
+  <li>清單下方的<strong>容許誤差 %</strong>，會把即時價格查詢所要求的數值降低該比例，以便找到足夠的刊登；同時，低於最小值不超過該比例的數值，也會視為已達標。</li>
 </ul>
 <ul class="ru"><li>Выберите профиль из списка или введите новое имя, чтобы создать его.</li><li><strong>✓</strong> сохраняет только профиль; кнопка <strong>«Сохранить»</strong> внизу окна сохраняет его вместе с остальными настройками. <strong>✕</strong> удаляет профиль. После удаления последнего остаётся пустой профиль «default».</li><li>Если при переключении профиля или нажатии <strong>«Выйти»</strong> есть несохранённые изменения, появятся варианты: <em>«Сохранить»</em>, <em>«Не сохранять»</em> (вернуться к сохранённому состоянию) и <em>«Отмена»</em> (остаться). Переключение вкладок не вызывает вопроса: изменения остаются на вкладке.</li><li><strong>«Допуск, %»</strong> уменьшает значения, используемые для поиска цены у подсказки, на указанный процент, чтобы найти больше предложений. Значение ниже минимума профиля в пределах этого допуска тоже считается подходящим.</li></ul>
 <ul class="de">
@@ -347,19 +401,23 @@ Worte, in denen der <strong>Live-Preis</strong> am Tooltip eines Waystones gefra
 </ul>
 
 <h3><span class="en">Properties</span>
+<span class="zh">屬性</span>
 <span class="ru">Свойства</span><span class="de">Item-Eigenschaften</span></h3>
 <p class="en">Item rarity, pack size, monster rarity, monster effectiveness and waystone drop chance are
 each "at least". Tier and revives take a range ("15 to 16"; one side may stay empty). Corrupted:
 any, yes or no. An empty field asks nothing.</p>
+<p class="zh">物品稀有度、怪物群大小、怪物稀有度、怪物強度與換界石掉落機率，都是「至少」。階級與復活次數可填範圍（「15 至 16」；其中一邊可留空）。已汙染：不限、是或否。空白的欄位不加任何條件。</p>
 <p class="ru">Редкость предметов, размер групп, редкость и эффективность монстров, а также выпадение камней задают минимальные значения. Для уровня и возрождений можно указать диапазон, например «15 до 16»; одну из границ можно оставить пустой. Осквернение: любое, осквернён или не осквернён. Пустое поле не добавляет условия.</p>
 <p class="de">Item Rarity, Pack Size, Monster Rarity, Monster Effectiveness und Waystone Drop Chance gelten
 jeweils als „mindestens“. Stufe und Revives nehmen einen Bereich („15 bis 16“; eine Seite darf leer
 bleiben). Corrupted: egal, ja oder nein. Ein leeres Feld fragt nichts.</p>
 
 <h3><span class="en">Mods in groups</span>
+<span class="zh">分組的詞綴</span>
 <span class="ru">Группы модификаторов</span><span class="de">Mods in Gruppen</span></h3>
 <p class="en">Mods stand in groups, as in the stat filters of the trade site. Each group has its kind in its
 head:</p>
+<p class="zh">詞綴以群組方式排列，與交易網站的詞綴篩選相同。每個群組的標題處標有它的種類：</p>
 <p class="ru">Модификаторы объединяются в группы, как фильтры характеристик на торговой площадке. В заголовке группы выбирается правило:</p>
 <p class="de">Mods stehen in Gruppen, wie bei den Stat-Filtern der Trade-Seite. Jede Gruppe hat ihre Art im
 Kopf:</p>
@@ -368,6 +426,12 @@ Kopf:</p>
   <tr><td>and</td><td>every mod of the group, each at least its value</td></tr>
   <tr><td>or</td><td>at least one mod of the group</td></tr>
   <tr><td>not</td><td>none of the group's mods (no value field)</td></tr>
+</table>
+<table class="zh">
+  <tr><th>種類</th><th>換界石必須具備</th></tr>
+  <tr><td>且</td><td>群組中的每一個詞綴，且各自達到至少其數值</td></tr>
+  <tr><td>或</td><td>群組中至少一個詞綴</td></tr>
+  <tr><td>非</td><td>群組中的詞綴一個都不能有（沒有數值欄）</td></tr>
 </table>
 <table class="ru"><tr><th>Правило</th><th>Что требуется от путевого камня</th></tr><tr><td>и</td><td>Все модификаторы группы, каждый — не ниже своего значения.</td></tr><tr><td>или</td><td>Хотя бы один модификатор группы.</td></tr><tr><td>не</td><td>Ни одного модификатора группы; поле значения не используется.</td></tr></table>
 <table class="de">
@@ -386,6 +450,12 @@ Kopf:</p>
   again.</li>
   <li>The value field: the least value; empty, it shows the span the mod rolls.</li>
 </ul>
+<ul class="zh">
+  <li>所有群組必須同時成立。群組 1 為「且」；<strong>新增群組</strong>會在目前群組之後加入一個「或」群組，並附帶它的第一列；群組的種類可在其標題處更改。</li>
+  <li><strong>新增詞綴</strong>會在群組中加入一列；✕ 可移除一列或一個群組。一個群組最多可放八個詞綴（換界石帶有八個），碑牌則是四個。</li>
+  <li>在某一列中輸入文字，清單就會縮小為包含該文字的詞綴。在群組中選過的詞綴，不會在同一個群組中再次出現（同一行詞綴在物品上只會出現一次）；其他群組則可以再次選用。</li>
+  <li>數值欄：填入最小值；留空時，會顯示該詞綴的數值範圍。</li>
+</ul>
 <ul class="ru"><li>Условия всех групп должны выполняться одновременно. Первая группа использует правило «и». Кнопка <strong>«Добавить группу»</strong> создаёт сразу после текущей группу «или» с первой строкой; правило можно изменить в заголовке.</li><li><strong>«Добавить мод.»</strong> добавляет строку в группу; ✕ удаляет строку или группу. В группе путевого камня может быть до восьми модификаторов, плитки — до четырёх.</li><li>Начните вводить текст в строке, чтобы отфильтровать список модификаторов. Уже выбранный модификатор не предлагается повторно в той же группе, но может использоваться в другой.</li><li>В поле значения задаётся минимум. Если оно пустое, показывается возможный диапазон значений модификатора.</li></ul>
 <ul class="de">
   <li>Alle Gruppen müssen zugleich gelten. Gruppe 1 ist „und“; <strong>Neue Gruppe</strong> setzt eine
@@ -401,17 +471,20 @@ Kopf:</p>
 <p class="en">Example: group 1 "and" with more Monster Life ≥ 20; group 2 "or" with Ailment Threshold ≥ 60
 and Stun Threshold ≥ 60; group 3 "not" with Ignited Ground. That is: more life, at least one of the
 two thresholds, and no ignited ground.</p>
+<p class="zh">範例：群組 1「且」含 more Monster Life ≥ 20；群組 2「或」含 Ailment Threshold ≥ 60 與 Stun Threshold ≥ 60；群組 3「非」含 Ignited Ground。意思是：更多怪物生命、兩種門檻至少其中一種，且沒有燃燒地面。</p>
 <p class="ru">Пример: в группе «и» — more Monster Life ≥ 20; в группе «или» — Ailment Threshold ≥ 60 и Stun Threshold ≥ 60; в группе «не» — Ignited Ground. Это означает: больше здоровья монстров, хотя бы один из двух порогов и отсутствие горящей земли. Названия в списке модификаторов следуют языку игры.</p>
 <p class="de">Beispiel: Gruppe 1 „und“ mit more Monster Life ≥ 20; Gruppe 2 „oder“ mit Ailment Threshold ≥ 60
 und Stun Threshold ≥ 60; Gruppe 3 „nicht“ mit Ignited Ground. Das heißt: mehr Leben, mindestens eine
 der beiden Schwellen, und kein entzündeter Boden.</p>
 
 <h3><span class="en">Search text for the stash</span>
+<span class="zh">倉庫搜尋文字</span>
 <span class="ru">Строка поиска для сундука</span><span class="de">Suchtext für den Stash</span></h3>
 <p class="en"><strong>Copy</strong> puts it on the clipboard; paste it into the search box of a stash tab, and
 the waystones that match the profile light up. It is written in the words of your game client
 (English or German). The game's search box takes 250 characters; the counter under the text says
 how many are used, and a text that is too long is marked.</p>
+<p class="zh">按<strong>複製</strong>會把它放到剪貼簿；把它貼到倉庫頁的搜尋框中，符合設定檔的換界石就會亮起。它是以你的遊戲客戶端所使用的語言（英文或德文）寫成的。遊戲的搜尋框上限為 250 個字元；文字下方的計數器會顯示已使用多少，過長的文字會加上標示。</p>
 <p class="ru">Нажмите <strong>«Копировать»</strong> и вставьте текст в поле поиска вкладки сундука: камни, соответствующие профилю, подсветятся. Строка формируется на языке клиента игры (английском или немецком). Поиск в игре допускает 250 символов; счётчик под строкой показывает использованное количество, слишком длинная строка отмечается.</p>
 <p class="de"><strong>Kopieren</strong> legt ihn in die Zwischenablage; füge ihn in das Suchfeld eines Stash-Tabs
 ein, und die Waystones, die zum Profil passen, leuchten auf. Er steht in den Worten deines Spielclients
@@ -419,6 +492,7 @@ ein, und die Waystones, die zum Profil passen, leuchten auf. Er steht in den Wor
 viele belegt sind, und ein zu langer Text wird markiert.</p>
 
 <h3><span class="en">The profile's price</span>
+<span class="zh">設定檔的價格</span>
 <span class="ru">Цена профиля</span><span class="de">Preis des Profils</span></h3>
 <p class="en"><strong>Refresh price</strong> asks the trade site of pathofexile.com for the cheapest waystone the
 profile describes; the answer shows the price, the number of listings and the time it was asked.
@@ -427,6 +501,7 @@ trade site's limit is shared with the live price in the game). An asked price is
 profile while the program runs. Counted are Instant Buyout listings, and with "incl. premium
 stash (online)" in Settings → Prices and display also those of sellers who are online; offline sellers never.
 With four or more listings the second cheapest counts, so that one price fixer does not.</p>
+<p class="zh"><strong>更新價格</strong>會向 pathofexile.com 的交易網站查詢符合設定檔描述的最便宜換界石；回應中會顯示價格、刊登數量與查詢時間。在此之前，畫面上只有一顆崇高石與「→ 更新價格」：程式不會自行查詢（交易網站的頻率限制，與遊戲中的即時價格共用）。查詢到的價格會在程式執行期間為該設定檔保留。計入的是「即時購買」的刊登；若在設定 → 價格與顯示中勾選「含高級倉庫（線上）」，則也包含線上賣家的刊登；離線賣家一律不計。刊登達四筆以上時，採計第二便宜的價格，以免被單一的操縱價格影響。</p>
 <p class="ru">Кнопка <strong>«Узнать цену»</strong> запрашивает на pathofexile.com самые дешёвые путевые камни, соответствующие профилю. Показываются цена, число предложений и время запроса. До запроса стоит подсказка «→ Узнать цену»: автоматически цена профиля не запрашивается, поскольку лимит площадки используется и для цен в игре. Полученная цена хранится у профиля до завершения работы программы. По умолчанию учитывается мгновенный выкуп (Instant Buyout), а с настройкой «Учитывать премиум-вкладки (онлайн)» в разделе «Цены и отображение» — также премиум-вкладки продавцов онлайн. Предложения премиум-вкладок продавцов не в сети не учитываются. При четырёх и более предложениях берётся вторая по дешевизне цена, чтобы одиночное заниженное предложение меньше влияло на результат.</p>
 <p class="de"><strong>Preis abfragen</strong> fragt die Trade-Seite von pathofexile.com nach dem günstigsten
 Waystone, den das Profil beschreibt; die Antwort zeigt den Preis, die Zahl der Angebote und die Uhrzeit
@@ -438,18 +513,21 @@ Verkäufer offline nie. Ab vier Angeboten zählt das zweitgünstigste, damit ein
 nicht zählt.</p>
 
 <h3><span class="en">Live price at the tooltip</span>
+<span class="zh">物品說明框處的即時價格</span>
 <span class="ru">Цена у подсказки предмета</span><span class="de">Live-Preis am Tooltip</span></h3>
 <p class="en">Switched on in Settings → Prices and display ("Live price from the trade site", one switch for waystones
 and tablets), the program reads the tooltip of the waystone under your mouse or cursor (in a stash
 tab, the inventory, anywhere) and writes its price at the right end of the title bar. The "Stash"
 switch of the automatic scan covers the tooltips as well; with it off, <kbd>Alt</kbd>+<kbd>F</kbd>
 shows them.</p>
+<p class="zh">在設定 → 價格與顯示中開啟（「交易網站即時價格」，換界石與碑牌共用一個開關）後，程式會讀取滑鼠或游標所指的換界石物品說明框（無論在倉庫頁、物品欄或任何地方），並把價格寫在標題列的右端。自動掃描的「倉庫」開關也涵蓋物品說明框；關閉時，可用 <kbd>Alt</kbd>+<kbd>F</kbd> 顯示。</p>
 <p class="ru">Включите <strong>«Цена с торговой площадки в подсказке»</strong> в разделе «Настройки → Цены и отображение» — переключатель общий для путевых камней и плиток. Программа прочитает подсказку предмета под мышью или курсором (в сундуке, инвентаре или другом месте) и покажет цену справа в заголовке. Переключатель автосканирования <strong>«Сундук»</strong> действует и для этих подсказок; если он выключен, используйте <kbd>Alt</kbd>+<kbd>F</kbd>.</p>
 <p class="de">In Einstellungen → Preise und Anzeige eingeschaltet („Live-Preis von der Trade-Seite“, ein Schalter für
 Waystones und Tablets), liest das Programm den Tooltip des Waystones unter Maus oder Cursor (im Stash-Tab,
 im Inventar, überall) und schreibt seinen Preis rechts an die Titelleiste. Der Schalter „Truhe“ des
 Auto-Scans gilt auch für die Tooltips; ist er aus, zeigt <kbd>Alt</kbd>+<kbd>F</kbd> sie.</p>
 <figure><img src="waystone.png" width="900" height="435" alt="Waystone tooltip with its price at the right end of the title bar." data-alt-en="Waystone tooltip with its price at the right end of the title bar." data-alt-ru="Подсказка путевого камня с ценой в правой части заголовка."><figcaption class="en">A waystone's tooltip with its live price at the title bar.</figcaption>
+<figcaption class="zh">換界石的物品說明框，即時價格顯示在標題列。</figcaption>
 <figcaption class="ru">Подсказка путевого камня с ценой в заголовке.</figcaption><figcaption class="de">Der Tooltip eines Waystones mit seinem Live-Preis an der Titelleiste.</figcaption></figure>
 <table class="en">
   <tr><th>At the title bar</th><th>Meaning</th></tr>
@@ -457,6 +535,13 @@ Auto-Scans gilt auch für die Tooltips; ist er aus, zeigt <kbd>Alt</kbd>+<kbd>F<
   <tr><td><code>…</code></td><td>The trade site is being asked.</td></tr>
   <tr><td><code>–</code></td><td>No listing. Asked again after a while.</td></tr>
   <tr><td><code>⏳</code></td><td>Not asked: the trade site is busy or not reachable; the status line says how long until it is asked again.</td></tr>
+</table>
+<table class="zh">
+  <tr><th>標題列處</th><th>意義</th></tr>
+  <tr><td>價格</td><td>與這顆換界石相似的最便宜刊登（計算方式同上）。</td></tr>
+  <tr><td><code>…</code></td><td>正在向交易網站查詢。</td></tr>
+  <tr><td><code>–</code></td><td>沒有刊登。過一段時間會再查詢。</td></tr>
+  <tr><td><code>⏳</code></td><td>未查詢：交易網站忙碌中或無法連線；狀態列會顯示還要多久才會再次查詢。</td></tr>
 </table>
 <table class="ru"><tr><th>В заголовке</th><th>Значение</th></tr><tr><td>Цена</td><td>Оценка по самым дешёвым предложениям похожих камней с учётом правил выше.</td></tr><tr><td><code>…</code></td><td>Идёт запрос к торговой площадке.</td></tr><tr><td><code>–</code></td><td>Предложений нет. Через некоторое время запрос повторится.</td></tr><tr><td><code>⏳</code></td><td>Запрос отложен: площадка занята или недоступна. В строке состояния указано время до повторной попытки.</td></tr></table>
 <table class="de">
@@ -473,6 +558,7 @@ minute before it asks again, twice as long after each further failure, ten minut
 <kbd>Alt</kbd>+<kbd>D</kbd> ("Force live price") asks for the waystone under the mouse exactly as it
 is, past the profiles, also while the live price is switched off. When nothing of a tooltip could
 be read (no value, no mod), no price is asked; the status line says "tooltip text not read".</p>
+<p class="zh">價格需要一點時間：交易網站每十秒只允許少數幾次請求，程式會保持在限制之內。查詢結果會保留十分鐘：同一顆換界石在這段時間內再次顯示時，不會重新查詢。網站發生故障（無法連線、錯誤頁面）後，程式會等一分鐘再查詢，之後每再失敗一次就加倍，最長十分鐘。<kbd>Alt</kbd>+<kbd>D</kbd>（「強制即時價格」）會依滑鼠所指的換界石本身的原樣查詢，不採用設定檔，即使即時價格已關閉也一樣。若完全讀不到物品說明框的內容（沒有數值、沒有詞綴），就不會查詢價格；狀態列會顯示「提示框文字無法讀取」。</p>
 <p class="ru">Цена появляется с задержкой: торговая площадка разрешает лишь несколько запросов за десять секунд, и программа соблюдает лимит. Ответ хранится десять минут; повторное наведение на тот же камень в этот срок не создаёт новый запрос. После сбоя площадки программа ждёт минуту, после каждого следующего — вдвое дольше, максимум десять минут. <kbd>Alt</kbd>+<kbd>D</kbd> (<strong>«Запросить точную цену»</strong>) запрашивает камень по всем его значениям и модификаторам, без профилей, даже если автоматическая цена у подсказки выключена. Если не удалось прочитать ни значения, ни модификаторы, цена не запрашивается; в строке состояния появляется сообщение «не удалось прочитать подсказку».</p>
 <p class="de">Der Preis braucht einen Moment: Die Trade-Seite erlaubt wenige Anfragen in zehn Sekunden, und
 das Programm bleibt darunter. Eine Antwort wird zehn Minuten aufgehoben: derselbe Waystone, in dieser
@@ -483,6 +569,7 @@ wie er ist, an den Profilen vorbei, auch bei ausgeschaltetem Live-Preis. Konnte 
 werden (kein Wert, kein Mod), wird nicht gefragt; die Statuszeile sagt „Tooltip-Text nicht gelesen“.</p>
 
 <h3><span class="en">How the question is formed</span>
+<span class="zh">查詢條件如何形成</span>
 <span class="ru">Как формируется запрос</span><span class="de">Wie die Frage entsteht</span></h3>
 <p class="en">The <strong>profile</strong> says <em>what</em> is asked about, the <strong>waystone</strong> gives the numbers. With several
 profiles saved, the one the waystone has most in common with (the most conditions met; an "or" group
@@ -492,6 +579,7 @@ or an excluded mod it has, is left out, so the price is that of this waystone, n
 Without a profile, or when nothing of the profile is left for this waystone, it is asked for
 exactly as it is, every value and every mod; that finds fewer listings, and a strong waystone may
 find none ("–").</p>
+<p class="zh"><strong>設定檔</strong>決定查詢<em>什麼</em>，<strong>換界石</strong>則提供數值。若儲存了多個設定檔，會由與該換界石最相符的那一個（符合的條件最多；一個「或」群組算一項；平手時採用該分頁目前使用的那個）來決定查詢條件：也就是它所列出的屬性與詞綴，每一項都採用換界石本身的數值再扣掉容許誤差。設定檔想要但換界石沒有的詞綴，或設定檔要排除但換界石有的詞綴，都會略過，因此查到的是這顆換界石本身的價格，而不是更好的換界石。沒有設定檔，或設定檔對這顆換界石已沒有任何可用條件時，會依它的原樣查詢，包含每個數值與每個詞綴；這樣找到的刊登較少，強力的換界石甚至可能一筆都找不到（「–」）。</p>
 <p class="ru"><strong>Профиль</strong> определяет, какие свойства и модификаторы учитывать, а <strong>путевой камень</strong> задаёт их значения. Из сохранённых профилей выбирается тот, у которого больше выполненных условий; группа «или» считается одним условием, при равенстве приоритет у выбранного на вкладке профиля. Для указанных свойств и модификаторов берутся значения самого камня, уменьшенные на допуск. Желаемый модификатор, которого на камне нет, или запрещённый модификатор, который на нём есть, не включается в запрос: оценивается этот камень, а не его улучшенный вариант. Без профиля, либо если ни одно его условие не применимо, запрашиваются все значения и модификаторы камня. Такой точный запрос находит меньше предложений; для сильного камня их может не оказаться («–»).</p>
 <p class="de">Das <strong>Profil</strong> sagt, <em>wonach</em> gefragt wird, der <strong>Waystone</strong> liefert die Zahlen. Sind mehrere
 Profile gespeichert, bestimmt das mit den meisten Gemeinsamkeiten (die meisten erfüllten Bedingungen; eine
@@ -503,11 +591,13 @@ dieses Waystones, nicht der eines besseren. Ohne Profil, oder wenn vom Profil f�
 und ein starker Waystone findet womöglich keines („–“).</p>
 
 <h3><span class="en">German game client</span>
+<span class="zh">德文遊戲客戶端</span>
 <span class="ru">Немецкий клиент игры</span><span class="de">Deutscher Spielclient</span></h3>
 <p class="en">Waystone and tablet tooltips are read in English and in German, with <kbd>Alt</kbd> held (the
 title in English) or without. In a German client the search text, the mod lists and the kinds of
 tablets in the program window are German; a profile keeps the English names of its mods and holds
 in both languages.</p>
+<p class="zh">換界石與碑牌的物品說明框可以用英文與德文讀取，無論是否按住 <kbd>Alt</kbd>（標題為英文）。在德文客戶端中，程式視窗中的搜尋文字、詞綴清單與碑牌種類都是德文；設定檔保留詞綴的英文名稱，在兩種語言下都適用。</p>
 <p class="ru">Подсказки путевых камней и плиток читаются на английском и немецком — с зажатой <kbd>Alt</kbd> (английское название) или без неё. В немецком клиенте строки поиска, списки модификаторов и типы плиток в программе будут немецкими. Профиль сохраняет английские названия модификаторов и работает с обоими поддерживаемыми языками игры. Выбор RU в программе не меняет язык распознавания.</p>
 <p class="de">Waystone- und Tablet-Tooltips werden auf Englisch und auf Deutsch gelesen, mit gedrückter
 <kbd>Alt</kbd>-Taste (der Titel englisch) oder ohne. Im deutschen Client sind Suchtext, Mod-Listen und
@@ -517,23 +607,27 @@ beiden Sprachen.</p>
 <p class="en">Nothing is sent to the game for this: the tooltip is read from the picture like every other
 window. The trade site is asked without an account or session; a request holds the profile's or
 the item's values and mods, nothing about you.</p>
+<p class="zh">這個過程不會向遊戲傳送任何東西：物品說明框和其他視窗一樣，是從畫面讀取的。向交易網站查詢時不使用帳號或工作階段；請求中只含設定檔或物品的數值與詞綴，沒有任何與你有關的資料。</p>
 <p class="ru">Для этого программа ничего не отправляет в игру: подсказка считывается из изображения окна, как и остальные окна. Торговая площадка запрашивается без учётной записи и игровой сессии; запрос содержит значения и модификаторы профиля или предмета.</p>
 <p class="de">Dafür wird nichts ins Spiel gesendet: der Tooltip wird wie jedes andere Fenster aus dem Bild
 gelesen. Die Trade-Seite wird ohne Konto oder Sitzung gefragt; eine Anfrage enthält die Werte und Mods des
 Profils oder des Items, nichts über dich.</p>
 
 <h2 id="tablets"><span class="en">Tablets</span>
+<span class="zh">碑牌</span>
 <span class="ru">Плитки</span><span class="de">Tablets</span></h2>
 <p class="en">The <strong>Tablets</strong> tab works like the Waystones tab, with one profile per kind of tablet:
 pick the kind (Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple) and the
 fields below belong to it. A kind with a profile is marked "●" in the list. ✓ saves the kind's
 profile; ✕ clears its fields, and tablets of that kind are then asked for exactly as they are.</p>
+<p class="zh"><strong>碑牌</strong>分頁的運作方式與換界石分頁相同，只是每一種碑牌各有一個設定檔：選擇種類（裂痕、探險、譫妄、祭祀、輻照、總督、深淵、神廟），下方的欄位就屬於該種類。已有設定檔的種類，在清單中會標示「●」。✓ 會儲存該種類的設定檔；✕ 會清空它的欄位，之後該種類的碑牌就依其本身原樣查詢。</p>
 <p class="ru">Вкладка <strong>«Плитки»</strong> устроена так же, как «Путевые камни», но для каждого типа есть один профиль. Выберите тип (Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple); поля ниже относятся к нему. Типы с профилем отмечены в списке символом «●». ✓ сохраняет профиль, ✕ очищает поля; после очистки плитки этого типа оцениваются по точным собственным параметрам.</p>
 <p class="de">Der Tab <strong>Tablets</strong> arbeitet wie der Tab Waystones, mit einem Profil je Art: wähle die Art
 (Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple), und die Felder darunter
 gehören zu ihr. Eine Art mit Profil ist in der Liste mit „●“ markiert. ✓ speichert das Profil der Art;
 ✕ leert ihre Felder, und Tablets dieser Art werden dann exakt gefragt, wie sie sind.</p>
 <figure><img src="window-tablets.png" width="780" height="775" alt="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-en="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-ru="Русская вкладка «Плитки»: профиль Overseer Tablet с применениями и группой «или»." data-src-en="window-tablets.png" data-src-ru="window-tablets-ru.png"><figcaption class="en">The Tablets tab: an Overseer Tablet profile with uses left and an "or" group.</figcaption>
+<figcaption class="zh">碑牌分頁：一個監督者碑牌的設定檔，含剩餘次數與一個「或」群組。</figcaption>
 <figcaption class="ru">Вкладка «Плитки»: профиль Overseer Tablet с оставшимися применениями и группой «или». Типы плиток и модификаторы показаны на языке клиента игры.</figcaption><figcaption class="de">Der Tab Tablets: ein Profil für das Overseer Tablet mit Nutzungen und einer „oder“-Gruppe.</figcaption></figure>
 <ul class="en">
   <li><strong>Uses left</strong> (under Properties): a tablet starts with 10 uses and loses one per map;
@@ -547,6 +641,14 @@ gehören zu ihr. Eine Art mit Profil ist in der Liste mit „●“ markiert. �
   kind without one is asked for exactly as the tablet is.</li>
   <li>On an Overseer Tablet, "an additional Essence" (or Shrine) and "# additional Essences" (or Shrines)
   read alike at 1; a profile that names one is asked for either.</li>
+</ul>
+<ul class="zh">
+  <li><strong>剩餘次數</strong>（在屬性之下）：碑牌一開始有 10 次使用次數，每張地圖消耗一次；設定檔會要求至少剩餘這麼多次。</li>
+  <li><strong>詞綴</strong>：所有碑牌都可能帶有的詞綴行，以及只有這個種類才會出現的詞綴行，分組方式與換界石相同，每組最多四個。</li>
+  <li><strong>搜尋文字</strong>：包含種類名稱、使用次數與詞綴。</li>
+  <li><strong>價格</strong>：符合設定檔描述的該種類最便宜碑牌（不含傳奇），以「更新價格」查詢，計算方式與換界石相同。</li>
+  <li><strong>物品說明框處的即時價格</strong>：與換界石相同；碑牌的種類會決定採用哪個設定檔，沒有設定檔的種類則依碑牌本身原樣查詢。</li>
+  <li>在監督者碑牌上，「an additional Essence」（或 Shrine）與「# additional Essences」（或 Shrines）在數值為 1 時視為相同；設定檔只要指名其中之一，兩種寫法都會查詢。</li>
 </ul>
 <ul class="ru"><li><strong>«Осталось применений»</strong> в разделе «Свойства»: у новой плитки 10 применений, на каждой карте расходуется одно. Профиль задаёт минимум оставшихся применений.</li><li><strong>Модификаторы</strong>: общие для всех плиток и доступные только выбранному типу. Группы работают так же, как у путевых камней; не более четырёх модификаторов в группе.</li><li><strong>Строка поиска</strong> учитывает название типа, применения и модификаторы.</li><li><strong>Цена</strong> запрашивается кнопкой «Узнать цену» по самым дешёвым плиткам нужного типа и профиля (без уникальных). Правила расчёта те же, что для путевых камней.</li><li><strong>Цена у подсказки</strong> работает так же, как у путевых камней. Профиль выбирается по типу плитки; без профиля используются точные параметры предмета.</li><li>У Overseer Tablet строки «an additional Essence» (или Shrine) и «# additional Essences» (или Shrines) при значении 1 читаются одинаково. Если профиль содержит один вариант, поиск учитывает оба.</li></ul>
 <ul class="de">
@@ -563,14 +665,17 @@ gehören zu ihr. Eine Art mit Profil ist in der Liste mit „●“ markiert. �
   Essences“ (oder Shrines) bei 1 gleich; ein Profil, das eines davon nennt, fragt nach beiden.</li>
 </ul>
 <figure><img src="tablet.png" width="900" height="354" alt="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-en="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-ru="Подсказка Overseer Tablet с ценой в правой части заголовка."><figcaption class="en">An Overseer Tablet's tooltip with its live price.</figcaption>
+<figcaption class="zh">監督者碑牌的物品說明框，附即時價格。</figcaption>
 <figcaption class="ru">Подсказка Overseer Tablet с ценой.</figcaption><figcaption class="de">Der Tooltip eines Overseer Tablets mit seinem Live-Preis.</figcaption></figure>
 <h2 id="rumours"><span class="en">Island Rumours</span>
+<span class="zh">島嶼傳言</span>
 <span class="ru">Слухи об островах</span><span class="de">Inselgerüchte</span></h2>
 <p class="en">On the Atlas, the Island Rumours panel of an uncharted island lists the rumours of the island.
 poe2pricer shows a table beside the panel as soon as it has come to rest: for each rumour its
 island, its mods, the community tier (S+ to F) and a note. The ratings and notes come from Gnejs
 PoE Tools (tiers and notes by Jestra1220) and are loaded at run time; the settings window shows
 the source and when it was updated.</p>
+<p class="zh">在異界地圖上，未探索島嶼的島嶼傳言面板會列出該島的傳言。面板一靜止下來，poe2pricer 就會在它旁邊顯示一張表格：每則傳言的島嶼、詞綴、社群評級（S+ 至 F）與備註。評級與備註來自 Gnejs PoE Tools（評級與備註：Jestra1220），並於執行時載入；設定視窗會顯示資料來源與更新時間。</p>
 <p class="ru">Панель Island Rumours на Атласе показывает слухи о неисследованном острове. Когда панель перестаёт двигаться, poe2pricer выводит рядом таблицу: остров, модификаторы, ранг сообщества (от S+ до F) и заметку для каждого слуха. Ранги и заметки поступают с Gnejs PoE Tools (автор оценок и заметок — Jestra1220) во время работы программы. Источник и время обновления видны в настройках. Эти данные сообщества сохраняют исходный язык.</p>
 <p class="de">Im Atlas listet das Inselgerüchte-Fenster einer unerforschten Insel ihre Gerüchte. poe2pricer
 zeigt neben dem Fenster eine Tabelle, sobald es zur Ruhe gekommen ist: je Gerücht die Insel, die
@@ -578,6 +683,7 @@ Mods, die Community-Wertung (S+ bis F) und eine Notiz. Wertungen und Notizen kom
 Tools (Wertungen und Notizen von Jestra1220) und werden zur Laufzeit geladen; das
 Einstellungsfenster zeigt Quelle und Stand.</p>
 <figure><img src="rumours.png" width="900" height="429" alt="Island Rumours: the card beside the panel after two rolls." data-alt-en="Island Rumours: the card beside the panel after two rolls." data-alt-ru="Слухи об островах: ранг экспедиции и таблица слухов после двух обновлений."><figcaption class="en">Island Rumours: the card beside the panel after two rolls — expedition tier, the rumours with their tiers, a new one marked, a rotated one under the line.</figcaption>
+<figcaption class="zh">島嶼傳言：重擲兩次後面板旁的資訊卡——探險評級、各則傳言與其評級、標示為新的傳言，以及線下方被輪替掉的傳言。</figcaption>
 <figcaption class="ru">Слухи об островах после двух обновлений: ранг экспедиции, ранги слухов, отметка нового слуха и ранее увиденный слух под чертой.</figcaption><figcaption class="de">Inselgerüchte: die Karte neben dem Fenster nach zwei Würfen — Expeditionstier, die Gerüchte mit ihren Stufen, ein neues markiert, ein ausrotiertes unter dem Strich.</figcaption></figure>
 <p class="en">The panel shows three rumours at a time; moving an item in the inventory rolls them anew, and
 the panel closes and opens again. poe2pricer recognises the island by the sea chart around its
@@ -594,6 +700,7 @@ zooming the Atlas between two openings, or switching between keyboard and contro
 little of the chart in common — the Atlas is drawn in perspective, a moved map shows the same island
 distorted differently — and the program starts a new collection for the same island; opening the
 panel without moving the Atlas is always recognised.</p>
+<p class="zh">面板一次顯示三則傳言；在物品欄中移動物品會重新擲出傳言，面板會關閉後再開啟。poe2pricer 會依船隻標記周圍的海圖來辨識島嶼，並累積多次重擲所看到的傳言（不移動任何東西就再次開啟面板，看到的是同樣三則，不算一次重擲）：表格下方會顯示該島的<strong>探險評級</strong>，以及已看過的傳言數與重擲次數；其下則是先前看過但面板現在沒有顯示的傳言；在這座島首次出現的傳言會標示<em>新</em>。探險評級是該島所有已看過傳言的評級平均值（優先採用你自己的評級），並以平均值所達到的最高評級表示。面板上少於三則傳言，代表這座島已沒有更多：<em>完整</em>；若有三則，資訊卡會提醒你移動物品以取得更多。累積的資料在程式執行期間保留；值得記住的島嶼，請在遊戲中加上書籤。一項限制：在兩次開啟之間拖曳或縮放異界地圖，或在鍵盤與手把之間切換，可能使海圖的共通部分太少——異界地圖是以透視繪製的，移動過的地圖會讓同一座島呈現不同的變形——此時程式會為同一座島重新開始累積；在不移動異界地圖的情況下開啟面板，則一定能辨識。</p>
 <p class="ru">Панель показывает по три слуха. Перемещение предмета в инвентаре обновляет их: панель закрывается и открывается снова. poe2pricer узнаёт остров по морской карте вокруг значка корабля и собирает слухи между обновлениями. Если просто переоткрыть панель без перемещения предмета, останутся те же три слуха — это не считается обновлением. Под таблицей показывается <strong>ранг экспедиции</strong>, количество увиденных слухов и обновлений. Ниже перечисляются ранее увиденные слухи, которых сейчас нет на панели; впервые увиденный на этом острове слух отмечается как <em>новое</em>. Ранг экспедиции рассчитывается по среднему весу всех увиденных слухов, с приоритетом ваших оценок; показывается высший ранг, порога которого достигает средний вес. Меньше трёх слухов на панели означает <em>собрано всё</em>; при трёх программа напоминает переместить предмет для продолжения. Сбор действует до завершения программы; интересный остров лучше отметить в игре. Перемещение или масштабирование Атласа, а также смена клавиатуры на контроллер могут изменить вид карты настолько, что программа начнёт новый сбор для того же острова. Если Атлас не двигать, повторное открытие панели распознаётся.</p>
 <p class="de">Das Fenster zeigt drei Gerüchte auf einmal; wer einen Gegenstand im Inventar verschiebt, würfelt
 sie neu, das Fenster schließt und öffnet sich wieder. poe2pricer erkennt die Insel an der Seekarte um
@@ -616,6 +723,7 @@ can give a rumour your own tier and a note; your own tier overrides the communit
 marked with * in the game. Rumours the table does not know can be added with "+ Add custom row".
 Below the table stand the weights of the tiers for the expedition tier (S+ 6 … F 1 to begin
 with). Everything is applied on <strong>Save</strong>.</p>
+<p class="zh">設定視窗的<strong>傳言</strong>分頁會列出社群的評級表。你可以在那裡為傳言設定自己的評級與備註；你的評級會覆蓋社群評級，並在遊戲中以 * 標示。表格中沒有的傳言，可用「＋ 新增自訂列」加入。表格下方是計算探險評級時各評級的權重（一開始為 S+ 6 … F 1）。所有變更在按<strong>儲存</strong>時套用。</p>
 <p class="ru">Вкладка <strong>«Слухи»</strong> показывает таблицу сообщества. Здесь можно назначить свой ранг и заметку. Свой ранг заменяет ранг сообщества и отмечается в игре символом *. Слух, которого нет в таблице, можно добавить кнопкой «+ Добавить свою строку». Под таблицей задаются веса рангов для оценки экспедиции (по умолчанию от S+ = 6 до F = 1). Изменения применяются после нажатия <strong>«Сохранить»</strong>.</p>
 <p class="de">Der Tab <strong>Gerüchte</strong> des Einstellungsfensters zeigt die Community-Tabelle. Dort kannst
 du einem Gerücht eine eigene Wertung und eine Notiz geben; die eigene Wertung geht der
@@ -624,8 +732,10 @@ lassen sich mit „+ Eigene Zeile hinzufügen“ anlegen. Unter der Tabelle steh
 Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>Speichern</strong>.</p>
 
 <h2 id="settings"><span class="en">Settings</span>
+<span class="zh">設定</span>
 <span class="ru">Настройки</span><span class="de">Einstellungen</span></h2>
 <figure><img src="window-settings.png" width="780" height="775" alt="The Settings tab of the program window." data-alt-en="The Settings tab of the program window." data-alt-ru="Вкладка «Настройки» на русском языке." data-src-en="window-settings.png" data-src-ru="window-settings-ru.png"><figcaption class="en">The Settings tab.</figcaption>
+<figcaption class="zh">「設定」分頁。</figcaption>
 <figcaption class="ru">Вкладка «Настройки» с русским интерфейсом.</figcaption><figcaption class="de">Der Tab Einstellungen.</figcaption></figure>
 <table class="en">
   <tr><th>Setting</th><th>What it does</th></tr>
@@ -643,6 +753,23 @@ Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>
   <tr><td>Check for updates</td><td>Asks github.com once at every start whether a newer version is out. Installed with the setup: the message names it; a click downloads and installs it and starts poe2pricer again, nothing happens without the click. Unpacked from a zip: the message leads to the download page.</td></tr>
   <tr><td>Game settings file</td><td>The game's options file (poe2_production_Config.ini). The program reads the Popup Size, the UI Text Size and the game language from it; normally it finds the file by itself.</td></tr>
   <tr><td>Program language</td><td>English, German or Russian for the settings window and the messages (independent of the game language).</td></tr>
+</table>
+<table class="zh">
+  <tr><th>設定</th><th>作用</th></tr>
+  <tr><td>聯盟</td><td>顯示哪個聯盟的價格。「自動」會跟隨目前的聯盟。</td></tr>
+  <tr><td>價格單位</td><td>價格在低於一顆神聖石時所用的單位：崇高石（預設）或混沌石（適合聯盟後期崇高石變便宜的時候）。達到一顆神聖石以上時，一律以神聖石表示。</td></tr>
+  <tr><td>隱藏低於此值的價格</td><td>價格下限，單位可為崇高石、混沌石或神聖石。適用於恩惠、殘骸獎勵（整列的價值）與倉庫頁（每件物品的價格）。不影響最高價物品上的標記。</td></tr>
+  <tr><td>僅擷取遊戲視窗</td><td>開啟（預設）：從遊戲自己的視窗讀取畫面，錄影軟體（NVIDIA app、OBS、Game Bar）可錄製桌面並顯示價格。需要 Windows 11；Windows 10 會改讀取螢幕。關閉：改讀取螢幕，價格不會出現在任何錄影中，與 1.2.0 之前相同。讀取視窗也比較省資源。當視窗取不到畫面（或螢幕上看得到遊戲、卻取得全黑的畫面）時，程式會自行改讀取螢幕，並在視窗中顯示一行說明。</td></tr>
+  <tr><td>交易網站即時價格</td><td>在物品說明框處，為滑鼠或游標所指的換界石或碑牌查價（見<a href="#waystones">換界石</a>）。兩者共用一個開關。</td></tr>
+  <tr><td>含高級倉庫（線上）</td><td>每顆換界石與碑牌的價格要計入哪些交易刊登：預設只計入「即時購買」；勾選後，也包含賣家在線上的高級倉庫頁物品。離線賣家一律不計。</td></tr>
+  <tr><td>快捷鍵</td><td>「切換疊加顯示」、「儲存診斷資料」與「強制即時價格」。點一下欄位，再按下按鍵或組合鍵。這些按鍵只在遊戲位於前景時有效。若「強制即時價格」的按鍵與另外兩個之一相同，它會被停用，並附上說明。</td></tr>
+  <tr><td>延伸診斷</td><td>預設關閉。開啟後，程式也會把自行判斷的時刻畫面（目前有：在祭祀視窗偵測到的重擲，以及之後被修正的祭祀視窗初次讀取結果）各保留少量於診斷資料夾，供回報錯誤使用。關閉時，只有按診斷鍵才會寫入。無論開關，都不會傳送任何資料。</td></tr>
+  <tr><td>自動掃描</td><td>哪些視窗在開啟時自動顯示價格：祭祀、探險（傳言）、探險（殘骸：價格與符文）、倉庫（也包含換界石與碑牌的物品說明框）。快捷鍵一律顯示全部。</td></tr>
+  <tr><td>掃描間隔</td><td>在沒有視窗顯示時，以及有視窗顯示時，程式各隔多久查看一次遊戲。若遊戲卡頓，請把兩者都調大。</td></tr>
+  <tr><td>隨 Windows 啟動</td><td>在你登入時，於系統匣中啟動 poe2pricer。儲存時套用或移除。</td></tr>
+  <tr><td>檢查更新</td><td>每次啟動時向 github.com 查詢是否有較新的版本。若是用安裝程式安裝：訊息會顯示版本；點一下就會下載並安裝，然後重新啟動 poe2pricer，沒有點選就不會有任何動作。若是從 zip 解壓縮使用：訊息會帶你前往下載頁面。</td></tr>
+  <tr><td>遊戲設定檔</td><td>遊戲的選項檔（poe2_production_Config.ini）。程式從中讀取彈出視窗大小、介面文字大小與遊戲語言；通常會自行找到這個檔案。</td></tr>
+  <tr><td>程式語言</td><td>設定視窗與訊息所用的語言：英文、德文、俄文或正體中文（與遊戲語言無關）。</td></tr>
 </table>
 <table class="ru settings-table">
   <tr><th>Настройка</th><th>Назначение</th></tr>
@@ -680,17 +807,25 @@ Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>
 </table>
 <p class="en">Closing the window minimises it to the tray; <strong>Exit</strong> quits the program. Settings
 are kept in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
+<p class="zh">關閉視窗會把它縮到系統匣；按<strong>結束</strong>才會離開程式。設定儲存在 <code>%LOCALAPPDATA%\poe2pricer</code>。</p>
 <p class="ru">Закрытие окна сворачивает программу в трей; кнопка <strong>«Выйти»</strong> завершает её работу. Настройки хранятся в <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 <p class="de">Schließen des Fensters minimiert es in den Tray; <strong>Beenden</strong> beendet das Programm.
 Einstellungen liegen in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 
 <h2 id="hotkeys"><span class="en">Hotkeys</span>
+<span class="zh">快捷鍵</span>
 <span class="ru">Горячие клавиши</span><span class="de">Tastenkürzel</span></h2>
 <table class="en">
   <tr><th>Key</th><th>Action</th></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Show or hide the prices for the window that is open in the game.</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Save a diagnosis (a screenshot and what the program made of it) to <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>"Force live price": at a waystone's or tablet's tooltip, ask its price exactly as the item is, every value and every mod, past the profiles, until the mouse or cursor leaves it; also while the live price is switched off.</td></tr>
+</table>
+<table class="zh">
+  <tr><th>按鍵</th><th>動作</th></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>顯示或隱藏遊戲中目前開啟之視窗的價格。</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>儲存診斷資料（螢幕截圖與程式對它的判讀結果）到 <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>。</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>「強制即時價格」：在換界石或碑牌的物品說明框處，依物品本身原樣查詢價格，包含每個數值與每個詞綴，不採用設定檔，直到滑鼠或游標離開它為止；即使即時價格已關閉也有效。</td></tr>
 </table>
 <table class="ru hotkeys-table"><tr><th>Сочетание</th><th>Действие</th></tr><tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Показать или скрыть цены для открытого в игре окна.</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Сохранить диагностику (скриншот и результаты распознавания) в <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr><tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>«Запросить точную цену»: у подсказки путевого камня или плитки запрашивает цену по всем собственным значениям и модификаторам предмета, без профилей. Действует до ухода мыши или курсора с предмета; работает и при выключенной автоматической цене у подсказки.</td></tr></table>
 <table class="de">
@@ -701,11 +836,13 @@ Einstellungen liegen in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 </table>
 <p class="en">All three keys can be changed in the settings window. They work only while the game is in the
 foreground.</p>
+<p class="zh">這三個按鍵都可以在設定視窗中更改。它們只在遊戲位於前景時有效。</p>
 <p class="ru">Все три сочетания можно изменить в настройках. Они работают только при активном окне игры.</p>
 <p class="de">Alle drei Tasten lassen sich im Einstellungsfenster ändern. Sie wirken nur, während das Spiel im
 Vordergrund ist.</p>
 
 <h2 id="trouble"><span class="en">Tips &amp; troubleshooting</span>
+<span class="zh">使用技巧與疑難排解</span>
 <span class="ru">Советы и решение проблем</span><span class="de">Tipps &amp; Fehlersuche</span></h2>
 <ul class="en">
   <li><strong>No prices appear.</strong> The window must be one of those above, the game in
@@ -742,6 +879,17 @@ Vordergrund ist.</p>
   <li><strong>Windows SmartScreen or a virus scanner warns.</strong> The program is not signed.
       Its source is public; the installation of the text recognition runs Windows' own
       <code>dism.exe</code>, no scripts.</li>
+</ul>
+<ul class="zh">
+  <li><strong>沒有出現價格。</strong>視窗必須是上述的其中之一；文字類的視窗，遊戲必須使用英文或德文。換界石與碑牌的物品說明框需要開啟即時價格（設定 → 價格與顯示）與自動掃描的「倉庫」開關，或使用 <kbd>Alt</kbd>+<kbd>F</kbd>。請先按一次 <kbd>Alt</kbd>+<kbd>F</kbd>。<code>%LOCALAPPDATA%\poe2pricer\log.txt</code> 中的記錄會說明程式看到了什麼；以「hidden:」開頭的行會指出原因。</li>
+  <li><strong>含 Shift 的快捷鍵在遊戲中無效。</strong>自 Path of Exile 2 1.0 起，Shift 會跳進目前開啟之視窗的搜尋欄。請在設定 → 快捷鍵中選擇不含 Shift 的組合；自 1.6.0 起，診斷的預設按鍵是 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>。</li>
+  <li><strong>價格出現得很晚，或遊戲卡頓。</strong>請在設定 → 自動掃描中調大兩個掃描間隔，或取消勾選你不需要的視窗；全部關閉時，<kbd>Alt</kbd>+<kbd>F</kbd> 仍然有效。開啟「僅擷取遊戲視窗」時，每次查看約需 2 毫秒，關閉時則約 8 毫秒。</li>
+  <li><strong>錄影中看不到價格，或 NVIDIA app 拒絕錄製桌面。</strong>開啟「僅擷取遊戲視窗」時（Windows 11），價格標籤會成為每段錄影的一部分。在 Windows 10 上，或關閉該開關時，標籤會對擷取隱藏，NVIDIA app 會把它視同受保護的影片：請關閉它的桌面擷取（Alt+Z → 設定 → 影片擷取），只錄製遊戲本身。</li>
+  <li><strong>「poe2pricer 需要 Windows 的英文文字辨識。」</strong>讓程式自行安裝，或自己安裝：Windows 設定 → 時間與語言 → 語言與地區 → 新增語言 → English (United States)，並勾選選用功能「光學字元辨識」。若 Windows 之後要求重新啟動，請從設定 → Windows Update → 立即重新啟動來重開機。</li>
+  <li><strong>設定視窗不見了。</strong>它在系統匣中：點一下通知區域中的 poe2pricer 圖示，或再次啟動 <code>poe2pricer.exe</code>，就會把執行中的那個視窗帶到最前面。</li>
+  <li><strong>按住 Ctrl 時沒有價格。</strong>遊戲的比較檢視（物品說明框並排顯示）會把它們畫成約 85 % 大小，程式無法辨識。請先放開 Ctrl。</li>
+  <li><strong>換界石或碑牌顯示「–」。</strong>交易網站上沒有像它這樣的刊登；依原樣查詢的換界石（沒有符合的設定檔）很少找得到。為這類換界石建立設定檔，就只會查詢設定檔所列出的條件。</li>
+  <li><strong>Windows SmartScreen 或防毒軟體發出警告。</strong>這個程式沒有簽章。它的原始碼是公開的；安裝文字辨識時，執行的是 Windows 自己的 <code>dism.exe</code>，沒有任何指令碼。</li>
 </ul>
 <ul class="ru">
   <li><strong>Цены не появляются.</strong> Окно должно быть одним из описанных выше; для окон с распознаванием текста нужен английский или немецкий клиент игры. Для подсказок путевых камней и плиток включите цену с торговой площадки («Настройки → Цены и отображение») и автосканирование сундука либо нажмите <kbd>Alt</kbd>+<kbd>F</kbd>. В файле <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> записано, что увидела программа; строки с <code>hidden:</code> называют причину скрытия.</li>
@@ -795,9 +943,11 @@ Vordergrund ist.</p>
 </ul>
 
 <h2 id="thirdparty"><span class="en">Third-party tools and GGG</span>
+<span class="zh">第三方工具與 GGG</span>
 <span class="ru">Сторонние программы и GGG</span><span class="de">Drittprogramme und GGG</span></h2>
 <p class="en">poe2pricer is a third-party tool, and Grinding Gear Games approves none. What they have said about
 such tools, in their words:</p>
+<p class="zh">poe2pricer 是第三方工具，而 Grinding Gear Games 並未核可任何第三方工具。以下是他們對這類工具說過的話，以原話呈現：</p>
 <p class="ru">poe2pricer — сторонняя программа, а Grinding Gear Games не одобряет никакие сторонние программы. Вот что представители GGG сообщали о таких инструментах:</p>
 <p class="de">poe2pricer ist ein Drittprogramm, und Grinding Gear Games gibt keines frei. Was sie zu solchen
 Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein Zitat mehr wäre):</p>
@@ -814,6 +964,11 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
   <li>The <a href="https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy">Terms of Use</a>, clause 7,
   forbid modifying the client or its data, "automated software or bots" in relation to the services, and
   connecting to the servers through anything but the game client.</li>
+</ul>
+<ul class="zh">
+  <li>2020 年由 Bex_GGG 轉述的政策：「You may not run programs that interact with the Path of Exile game client. It's okay to run things that are entirely external to the game.」（<a href="https://devtrackers.gg/pathofexile/p/cdea4d78-psa-waves-of-players-being-banned-for-use-of-third-party-tool-poe-overlay">來源</a>，為 Reddit 討論串的鏡像）</li>
+  <li>客服 Sian_GGG，2024 年 11 月：「we cannot comment on the legality of third-party tools, as we aren't able to thoroughly and accurately check exactly how they work」，並建議避免使用「any programs that automates or does more than one action with a keystroke or mouse click as well as anything that interacts with the game client to provide an advantage over other players or provide information that isn't normally visible.」（<a href="https://www.pathofexile.com/forum/view-thread/3584808">來源</a>）</li>
+  <li><a href="https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy">使用條款</a>第 7 條，禁止修改客戶端或其資料、禁止與服務相關的「automated software or bots」，也禁止透過遊戲客戶端以外的任何方式連線到伺服器。</li>
 </ul>
 <ul class="ru">
   <li>Правило, переданное Bex_GGG в 2020 году: нельзя запускать программы, взаимодействующие с игровым клиентом Path of Exile; полностью внешние по отношению к игре инструменты допустимы. (<a href="https://devtrackers.gg/pathofexile/p/cdea4d78-psa-waves-of-players-being-banned-for-use-of-third-party-tool-poe-overlay">Источник</a> — копия обсуждения на Reddit.)</li>
@@ -835,6 +990,7 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
   die Dienste und die Verbindung zu den Servern über etwas anderes als den Spiel-Client.</li>
 </ul>
 <p class="en">Where poe2pricer stands to that, so you can judge for yourself:</p>
+<p class="zh">以下是 poe2pricer 相對於上述規定的立場，供你自行判斷：</p>
 <p class="ru">Как работает poe2pricer в контексте этих правил — чтобы вы могли оценить это самостоятельно:</p>
 <p class="de">Wo poe2pricer dazu steht, damit du selbst urteilen kannst:</p>
 <ul class="en">
@@ -848,6 +1004,12 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
   the rumour sources and GitHub.</li>
   <li>It shows prices from outside the game, as every price checker does. That is the "information that isn't
   normally visible" part, and it applies to all of them alike.</li>
+</ul>
+<ul class="zh">
+  <li>它不會向遊戲傳送任何輸入：沒有按鍵、沒有點擊，也沒有任何定時動作。「每次按鍵只做一個動作」的規則針對的是輸入，而這個工具不產生任何輸入，無論是自動掃描或是按 <kbd>Alt</kbd>+<kbd>F</kbd> 觸發。</li>
+  <li>它透過桌面合成器（Windows.Graphics.Capture）或從螢幕（GDI）讀取遊戲畫面。兩者都不會向遊戲傳送訊息、開啟它的處理程序，或讀取它的記憶體。</li>
+  <li>它絕不連線到遊戲伺服器。它的請求只送往 poe.ninja、交易網站（遵守該網站在每次回應中所述的限制，撰寫本文時為「10 秒內 5 次請求」，遭拒絕後也只在它指定的暫停時間過後才再請求；並使用標明程式名稱、版本與儲存庫的 User-Agent）、poecdn、傳言資料來源與 GitHub。</li>
+  <li>它顯示的是來自遊戲之外的價格，所有查價工具都是如此。這就是「information that isn't normally visible」的部分，且對所有查價工具一視同仁。</li>
 </ul>
 <ul class="ru">
   <li>Программа не отправляет в игру команды ввода: ни клавиш, ни щелчков, ни действий по таймеру. Правило «одно действие на нажатие» относится к вводу; poe2pricer не выполняет его ни при автоматическом сканировании, ни по <kbd>Alt</kbd>+<kbd>F</kbd>.</li>
@@ -873,6 +1035,7 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
 The one documented action against such a tool, in 2020, concerned a tool that flooded the trade site with
 millions of failed requests, not the reading of the screen. The switches for the scans and the hotkeys are in
 Settings, and the program says all this once, before its first start.</p>
+<p class="zh">沒有人能保證 GGG 會一直容忍價格疊加顯示；條款讓他們可以不經通知就採取行動。2020 年唯一有記錄的針對這類工具的行動，針對的是一個對交易網站送出數百萬次失敗請求的工具，而不是讀取螢幕畫面這件事。掃描與快捷鍵的開關都在設定中，程式也會在第一次啟動之前，把這一切說明一次。</p>
 <p class="ru">Никто не может обещать, что GGG продолжит допускать оверлеи с ценами: условия использования позволяют компании принимать меры без предупреждения. Единственный задокументированный случай мер против такого инструмента в 2020 году касался миллионов неудачных запросов к торговому сайту, а не считывания экрана. Переключатели сканирования и горячие клавиши находятся в настройках; перед первым запуском программа один раз показывает уведомление обо всём этом.</p>
 <p class="de">Niemand kann versprechen, dass GGG Preis-Overlays weiter duldet; die Nutzungsbedingungen erlauben
 ein Vorgehen ohne Ankündigung. Der eine belegte Fall gegen ein solches Programm, 2020, betraf ein Programm, das
@@ -881,11 +1044,13 @@ Schalter für die Scans und die Tasten stehen in den Einstellungen, und das Prog
 seinem ersten Start.</p>
 
 <h2 id="bug"><span class="en">Report a bug</span>
+<span class="zh">回報錯誤</span>
 <span class="ru">Сообщить об ошибке</span><span class="de">Fehler melden</span></h2>
 <p class="en">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> while the wrong price is on screen, then
 open an issue at <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
 with the files from <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> and the relevant lines
 of <code>log.txt</code>. The diagnosis picture shows your game as it was at that moment; the file next to it holds your settings (without file paths) and what was read.</p>
+<p class="zh">在畫面上出現錯誤價格時按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>，然後到 <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a> 開一個 issue，附上 <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> 中的檔案，以及 <code>log.txt</code> 的相關行。診斷圖片會呈現當下你的遊戲畫面；旁邊的檔案則記錄了你的設定（不含檔案路徑）與讀取到的內容。</p>
 <p class="ru">Пока неверная цена видна на экране, нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>. Затем создайте обращение на <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a> и приложите файлы из <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> и относящиеся к проблеме строки <code>log.txt</code>. Снимок диагностики показывает игру в момент нажатия; соседний файл содержит настройки без путей к файлам и результаты распознавания. Журналы и диагностические данные сохраняют английский язык, чтобы автору было проще разобрать ошибку.</p>
 <p class="de"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> drücken, solange der falsche Preis zu sehen ist,
 dann ein Issue unter <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
@@ -893,6 +1058,7 @@ anlegen, mit den Dateien aus <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> 
 Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in dem Moment war; die Datei daneben enthält deine Einstellungen (ohne Dateipfade) und das Gelesene.</p>
 
 <p class="tagline foot en">poe2pricer is not affiliated with Grinding Gear Games or poe.ninja.</p>
+<p class="tagline foot zh">poe2pricer 與 Grinding Gear Games 或 poe.ninja 沒有任何關聯。</p>
 <p class="tagline foot ru">poe2pricer не связан с Grinding Gear Games или poe.ninja.</p>
 <p class="tagline foot de">poe2pricer steht in keiner Verbindung zu Grinding Gear Games oder poe.ninja.</p>
 
@@ -926,15 +1092,15 @@ Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in de
   (function () {
     var root = document.documentElement;
     var buttons = document.querySelectorAll(".switch button");
-    var languages = ["en", "de", "ru"];
+    var languages = ["en", "de", "ru", "zh-TW"];
     function known(lang) { return languages.indexOf(lang) !== -1; }
     function set(lang) {
       lang = known(lang) ? lang : "en";
       root.setAttribute("data-lang", lang);
       root.setAttribute("lang", lang);
-      document.title = { en: "poe2pricer — Guide", de: "poe2pricer — Anleitung", ru: "poe2pricer — Справка" }[lang];
-      document.querySelector(".switch").setAttribute("aria-label", { en: "Language", de: "Sprache", ru: "Язык" }[lang]);
-      document.getElementById("version-label").textContent = lang === "ru" ? "Версия" : "Version";
+      document.title = { en: "poe2pricer — Guide", de: "poe2pricer — Anleitung", ru: "poe2pricer — Справка", "zh-TW": "poe2pricer — 使用說明" }[lang];
+      document.querySelector(".switch").setAttribute("aria-label", { en: "Language", de: "Sprache", ru: "Язык", "zh-TW": "語言" }[lang]);
+      document.getElementById("version-label").textContent = { ru: "Версия", "zh-TW": "版本" }[lang] || "Version";
       for (var i = 0; i < buttons.length; i++)
         buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set") === lang ? "true" : "false");
       var pictures = document.querySelectorAll("figure:not(.lightbox) img");
@@ -947,6 +1113,7 @@ Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in de
     }
     var asked = new URLSearchParams(location.search).get("lang") || location.hash.slice(1);
     var browser = (navigator.language || "").toLowerCase().split("-")[0];
+    if (browser === "zh") browser = "zh-TW";
     set(known(asked) ? asked : known(browser) ? browser : "en");
     for (var i = 0; i < buttons.length; i++)
       buttons[i].addEventListener("click", function () { set(this.getAttribute("data-set")); });
