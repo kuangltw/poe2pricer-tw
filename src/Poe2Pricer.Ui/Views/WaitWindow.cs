@@ -29,7 +29,7 @@ public sealed class WaitWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Topmost = false;
         PricerChrome.DarkTitleBar(this);
-        FontFamily = new FontFamily("Segoe UI");
+        FontFamily = new FontFamily("Segoe UI, Microsoft JhengHei UI");
         FontSize = 13;
         Background = (Brush)look["Back"];
         var button = new Button { Content = cancel, Style = (Style)look["PlainButton"], HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0), IsCancel = true };

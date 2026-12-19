@@ -31,7 +31,7 @@ public sealed class AskWindow : Window
         }
         else
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        FontFamily = new FontFamily("Segoe UI");
+        FontFamily = new FontFamily("Segoe UI, Microsoft JhengHei UI");
         FontSize = 13;
         UseLayoutRounding = true;
         SnapsToDevicePixels = true;
@@ -74,7 +74,7 @@ public sealed class AskWindow : Window
         var look = PricerTheme.Load();
         var body = Body(look, caption, text, width, answers, _ => { });
         body.Resources = look;
-        System.Windows.Documents.TextElement.SetFontFamily(body, new FontFamily("Segoe UI"));
+        System.Windows.Documents.TextElement.SetFontFamily(body, new FontFamily("Segoe UI, Microsoft JhengHei UI"));
         System.Windows.Documents.TextElement.SetFontSize(body, 13);
         System.Windows.Documents.TextElement.SetForeground(body, (Brush)look["Text"]);
         body.UseLayoutRounding = true;

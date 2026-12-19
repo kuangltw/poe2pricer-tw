@@ -718,7 +718,7 @@
     <Setter Property="Background" Value="{StaticResource Panel}"/>
     <Setter Property="BorderBrush" Value="{StaticResource LineLight}"/>
     <Setter Property="Foreground" Value="{StaticResource Text}"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="Segoe UI, Microsoft JhengHei UI"/>
     <Setter Property="FontSize" Value="13"/>
     <Setter Property="HasDropShadow" Value="True"/>
     <Setter Property="SnapsToDevicePixels" Value="True"/>

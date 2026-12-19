@@ -20,7 +20,7 @@ public static class Texts
     public static string DecimalSeparator => culture.NumberFormat.NumberDecimalSeparator;
 
     // The languages there is a file for; the first is the main language.
-    public static IReadOnlyList<string> Languages { get; } = [Default, "de", "ru"];
+    public static IReadOnlyList<string> Languages { get; } = [Default, "de", "ru", "zh-TW"];
 
     // The window shows its texts anew; a status line already written stays as it is.
     public static event Action? Changed;
