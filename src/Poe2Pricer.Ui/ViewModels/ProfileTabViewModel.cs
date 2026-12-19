@@ -23,11 +23,19 @@ public sealed record ModChoice(string Kind, string ModText, bool HasValue, int? 
 
     private static readonly IReadOnlyList<ModChoice> WaystonesDe = Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.De)));
 
-    public static IReadOnlyList<ModChoice> ForWaystones(string language) => language == GameLanguage.German ? WaystonesDe : Waystones;
+    // With the window set to 繁中 (and a client that is not German, whose words the list must
+    // show): the lines in the Chinese client's words (ChineseNames), display only.
+    private static readonly Lazy<IReadOnlyList<ModChoice>> WaystonesZh = new(() => Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, ChineseNames.Line(m.Text)))));
+
+    public static IReadOnlyList<ModChoice> ForWaystones(string language) =>
+        language == GameLanguage.German ? WaystonesDe : ChineseNames.Shown ? WaystonesZh.Value : Waystones;
 
     // The lines a tablet of this kind can carry: the generic ones and the kind's own.
     public static IReadOnlyList<ModChoice> Tablets(TabletKind kind, string language = GameLanguage.English) =>
-        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, language == GameLanguage.German ? m.De : null)));
+        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, ShownIn(m.Text, m.De, language))));
+
+    private static string? ShownIn(string text, string? de, string language) =>
+        language == GameLanguage.German ? de : ChineseNames.Shown ? ChineseNames.Line(text) : null;
 
     private static ModChoice[] Ordered(IEnumerable<ModChoice> choices) => choices.OrderBy(c => c.Kind == "prefix" ? 0 : 1).ThenBy(c => c.Shown ?? c.ModText).ToArray();
 }
@@ -481,14 +489,20 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
             if (value == gameLanguage)
                 return;
             gameLanguage = value;
-            // The mod lists in the new words; each row keeps its mod and what was entered (review
-            // before 1.2.0: rebuilt rows lost an empty row, a minimum not yet a number and the price).
-            foreach (var group in Groups)
-                foreach (var row in group.Rules)
-                    row.Reword(Choices);
-            ClientWorded();
+            RewordMods();
             Search = BuildSearch(Profile());
         }
+    }
+
+    // The mod lists in the new words; each row keeps its mod and what was entered (review
+    // before 1.2.0: rebuilt rows lost an empty row, a minimum not yet a number and the price).
+    // On a change of the client's language, and of the window's (繁中 shows Chinese lines).
+    private void RewordMods()
+    {
+        foreach (var group in Groups)
+            foreach (var row in group.Rules)
+                row.Reword(Choices);
+        ClientWorded();
     }
 
     // A change of the game client's language (not the window's, Reworded) for what else the
@@ -814,6 +828,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
 
     protected virtual void Reworded()
     {
+        RewordMods();
         foreach (var group in Groups)
             group.Reword();
         OnPropertyChanged(nameof(SearchLength));

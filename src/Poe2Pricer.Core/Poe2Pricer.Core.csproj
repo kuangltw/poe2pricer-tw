@@ -14,6 +14,8 @@
     <!-- Built into the assembly: no loose file beside the program, nothing fetched at run time. -->
     <EmbeddedResource Include="../../data/fonts/Caveat-Bold.ttf" LogicalName="Caveat-Bold.ttf" />
     <EmbeddedResource Include="../../data/names/de.json" LogicalName="Names.de.json" />
+    <!-- Traditional Chinese wording for the Waystones and Tablets tabs (ChineseNames). -->
+    <EmbeddedResource Include="../../data/names/zh-TW-ui.json" LogicalName="Names.zh-TW-ui.json" />
     <EmbeddedResource Include="../../data/waystones/mods.json" LogicalName="Waystones.mods.json" />
     <EmbeddedResource Include="../../data/tablets/mods.json" LogicalName="Tablets.mods.json" />
   </ItemGroup>

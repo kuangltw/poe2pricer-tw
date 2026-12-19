@@ -857,7 +857,7 @@ GGG 對第三方工具說過什麼（附出處），以及這對本程式代表�
     <value>詞綴「{0}」已不在遊戲的清單中；該列會保持空白。請重新選擇後儲存。</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>無法讀取遊戲語言「{0}」：價格功能需要英文或德文遊戲客戶端。</value>
+    <value>遊戲語言為「{0}」：祭祀與倉庫頁可正常標價；物品說明框、換界石、碑牌與探險需英文或德文客戶端。</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
     <value>探險（傳聞）</value>

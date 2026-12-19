@@ -534,3 +534,34 @@ the file:** the project `Poe2Pricer.App` removes it from the output folder after
    See the License for the specific language governing permissions and
    limitations under the License.
 ```
+
+## ExileAppraiser data (Traditional Chinese wording)
+
+`data/names/zh-TW-ui.json` is derived by `tools/zh_tw_ui_text.py` from the `data/poe2/cmn-Hant`
+files of ExileAppraiser (https://github.com/Hsiung-Shao/exile-appraiser, commit b87009c), which
+in turn come from Exiled Exchange 2 (https://github.com/Kvan7/Exiled-Exchange-2, MIT) and the
+game. Game texts are material of Grinding Gear Games.
+
+```
+MIT License
+
+Copyright (c) 2026 Hsiung-Shao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
