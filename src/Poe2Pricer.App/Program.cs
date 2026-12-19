@@ -644,7 +644,7 @@ public static class Program
                 Warn(new("GameSettingsNotFound", gameConfig.File));
             toldNotFound = missing;
             model.Warn("gameconfig", missing ? new("GameSettingsNotFound", gameConfig.File) : null);
-            bool supported = language == client;
+            bool supported = language == client && !GameLanguage.Partly(language);
             if (!supported && client != toldLanguage)
                 Warn(new("GameLanguageNotRead", client));
             toldLanguage = client;

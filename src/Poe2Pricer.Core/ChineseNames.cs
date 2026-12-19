@@ -22,6 +22,46 @@ public static class ChineseNames
     // The Chinese wording of an English mod line ("#% increased Monster Damage"); null without one.
     public static string? Line(string english) => Data.Value.Lines.GetValueOrDefault(english);
 
+    // Island rumours, islands and Expedition runes (data/names/zh-TW-expedition.json,
+    // tools/zh_tw_poe2db.py, from poe2db.tw).
+    private sealed record Expedition(Dictionary<string, string> Islands, Dictionary<string, string> Rumours, Dictionary<string, (string Name, string[]? Effect)> Runes);
+
+    private static readonly Lazy<Expedition> Expeditions = new(LoadExpedition);
+
+    // The island by its English name ("Castaway" → "漂流者之所"); null without one.
+    public static string? Island(string english) => Expeditions.Value.Islands.GetValueOrDefault(english.Trim());
+
+    // The rumour of an island, as the Chinese client writes it ("閃光的未必是金……"), found by
+    // the island's English name: the rumour table names a rumour in its own words, which
+    // differ from the game's now and then; the island it hints at does not.
+    public static string? RumourOf(string island) =>
+        RumourTexts.All.FirstOrDefault(t => string.Equals(t.Island, island.Trim(), StringComparison.OrdinalIgnoreCase)) is { } t
+            ? Expeditions.Value.Rumours.GetValueOrDefault(t.Text)
+            : null;
+
+    // A rune's Chinese name and effect lines by its id ("Fire"); null without them.
+    public static string? RuneName(string id) => Expeditions.Value.Runes.TryGetValue(id, out var r) ? r.Name : null;
+
+    public static string[]? RuneEffect(string id) => Expeditions.Value.Runes.TryGetValue(id, out var r) ? r.Effect : null;
+
+    private static Expedition LoadExpedition()
+    {
+        using var stream = typeof(ChineseNames).Assembly.GetManifestResourceStream("Names.zh-TW-expedition.json");
+        if (stream is null)
+            return new([], [], []);
+        var root = JsonDocument.Parse(stream).RootElement;
+        static Dictionary<string, string> Of(JsonElement root, string name) =>
+            root.TryGetProperty(name, out var e)
+                ? e.EnumerateObject().Where(p => p.Value.ValueKind == JsonValueKind.String).ToDictionary(p => p.Name, p => p.Value.GetString()!)
+                : [];
+        var runes = new Dictionary<string, (string, string[]?)>();
+        if (root.TryGetProperty("runes", out var all))
+            foreach (var rune in all.EnumerateObject())
+                if (rune.Value.TryGetProperty("name", out var name) && name.GetString() is { } n)
+                    runes[rune.Name] = (n, rune.Value.TryGetProperty("effect", out var effect) ? effect.EnumerateArray().Select(l => l.GetString() ?? "").ToArray() : null);
+        return new(Of(root, "islands"), Of(root, "rumours"), runes);
+    }
+
     private static (Dictionary<string, string>, Dictionary<string, string>) Load()
     {
         using var stream = typeof(ChineseNames).Assembly.GetManifestResourceStream("Names.zh-TW-ui.json");

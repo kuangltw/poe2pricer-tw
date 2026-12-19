@@ -66,8 +66,10 @@ public sealed class RuneBook : IDisposable
                 Rare = r.Rare,
                 Class = ClassOf(r.Class),
                 Default = ClassOf(r.Class),
-                Names = r.Name,
-                Effects = r.Effect,
+                // With the Chinese name and effect (poe2db.tw) beside the game's languages, for
+                // a window set to 繁中; a rune without a Chinese effect keeps the English one.
+                Names = ChineseNames.RuneName(r.Id) is { } zhName ? new Dictionary<string, string>(r.Name) { [ChineseNames.Language] = zhName } : r.Name,
+                Effects = ChineseNames.RuneEffect(r.Id) is { } zhEffect ? new Dictionary<string, string[]>(r.Effect) { [ChineseNames.Language] = zhEffect } : r.Effect,
                 Glyphs = Tune.GlyphSizes.Select(size => Glyph(picture, size)).ToArray(),
             });
         }

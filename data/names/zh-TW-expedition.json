@@ -1,0 +1,299 @@
+{
+ "source": "poe2db.tw (流亡2編年史, CC BY-NC-SA 3.0; game texts by Grinding Gear Games), tools/zh_tw_poe2db.py",
+ "islands": {
+  "Castaway": "漂流者之所",
+  "Untainted Paradise": "純淨樂園",
+  "Moment of Zen": "禪意時刻",
+  "The Fractured Lake": "破裂迷湖",
+  "The Jade Isles": "翠玉群島",
+  "Barren Atoll": "貧瘠環礁",
+  "Sprawling Jungle": "蔓延叢林",
+  "Mournful Cliffside": "哀泣崖壁",
+  "Secluded Temple": "隱密神廟",
+  "Obscure Island": "幽隱島嶼",
+  "Stagnant Basin": "靜滯盆地",
+  "Exhumed Ruins": "廢棄挖掘場",
+  "Sloughed Gully": "滑塌溪谷",
+  "Moor of Fallen Skies": "殞空荒原",
+  "Craggy Peninsula": "崎嶇半島",
+  "Grazed Prairie": "闊牧遼原",
+  "Bleached Shoals": "白化淺灘",
+  "Lush Isle": "蓊鬱群島",
+  "Frigid Bluffs": "寒風峭壁",
+  "Scorched Cay": "焦灼孤島"
+ },
+ "rumours": {
+  "All that glitters...": "閃光的未必是金……",
+  "Almost paradise.": "近乎天堂。",
+  "A good fellow...": "好人一個……",
+  "Reflective waters...": "映照水域……",
+  "Crazed Chieftain...": "瘋狂酋長……",
+  "Somethin' fishy...": "有點可疑……",
+  "End of the circle...": "圓環的終點……",
+  "The last to fall...": "最後倒下者……",
+  "Stardrinker...": "飲星者……",
+  "Origin of the fall...": "墮落的起源……",
+  "Nothin' to drink...": "沒東西可喝……",
+  "Unknown ruins...": "未知的遺跡……",
+  "It's dry at least...": "至少很乾燥……",
+  "Fallen stars...": "殞落群星……",
+  "Endless cliffs...": "無盡懸崖……",
+  "Warm but risky...": "溫暖但危險……",
+  "Bleak and awful...": "荒涼又糟糕……",
+  "Wild roaming free...": "野性自由遊蕩……",
+  "Cold as ice...": "冷如寒冰……",
+  "Sulphite!": "硫酸！"
+ },
+ "runes": {
+  "Fire": {
+   "name": "火焰符文",
+   "effect": [
+    "怪物獲得：",
+    "額外火焰傷害"
+   ]
+  },
+  "Cold": {
+   "name": "冰冷符文",
+   "effect": [
+    "怪物獲得：",
+    "額外冰冷傷害"
+   ]
+  },
+  "Lightning": {
+   "name": "閃電符文",
+   "effect": [
+    "怪物獲得：",
+    "額外閃電傷害"
+   ]
+  },
+  "Tempest": {
+   "name": "風暴符文",
+   "effect": [
+    "怪物獲得：",
+    "無法被感電或冰緩",
+    "所有傷害都會貢獻至感電和冰緩幅度"
+   ]
+  },
+  "Momentum": {
+   "name": "動能符文",
+   "effect": [
+    "怪物獲得：",
+    "增加移動速度",
+    "移動速度無法被減緩至基礎值以下"
+   ]
+  },
+  "Bloodletting": {
+   "name": "放血符文",
+   "effect": [
+    "怪物獲得：",
+    "生命偷取",
+    "生命無法被偷取",
+    "擊中時施加腐化之血"
+   ]
+  },
+  "Stone": {
+   "name": "岩石符文",
+   "effect": [
+    "怪物獲得：",
+    "護甲",
+    "增加暈眩門檻",
+    "大地牢獄"
+   ]
+  },
+  "Adaptive": {
+   "name": "適應符文",
+   "effect": [
+    "怪物獲得：",
+    "適應"
+   ]
+  },
+  "Arcane": {
+   "name": "祕法符文",
+   "effect": [
+    "怪物獲得：",
+    "額外能量護盾",
+    "當能量護盾耗盡時觸發暈眩新星"
+   ]
+  },
+  "Toxic": {
+   "name": "劇毒符文",
+   "effect": [
+    "怪物獲得：",
+    "擊中時機率施加中毒",
+    "死亡時創造中毒易爆體",
+    "所有傷害都會貢獻至中毒幅度"
+   ]
+  },
+  "Electrocuting": {
+   "name": "電刑符文",
+   "effect": [
+    "怪物獲得：",
+    "額外閃電傷害",
+    "閃電傷害施加觸電",
+    "感電地面蹤跡"
+   ]
+  },
+  "Protective": {
+   "name": "守護符文",
+   "effect": [
+    "怪物獲得：",
+    "間歇性的獲得維里西姆防護罩"
+   ]
+  },
+  "Cyclonic": {
+   "name": "旋風符文",
+   "effect": [
+    "怪物獲得：",
+    "擊中時機率施加曝曬",
+    "擊中時破壞護甲",
+    "擊中時施加凋零"
+   ]
+  },
+  "Vision": {
+   "name": "視界符文",
+   "effect": [
+    "怪物獲得：",
+    "反射詛咒",
+    "機率反射感電",
+    "機率反射冰緩"
+   ]
+  },
+  "Tidal": {
+   "name": "浪潮符文",
+   "effect": [
+    "遺物獲得：",
+    "引導浪潮"
+   ]
+  },
+  "Rebirth": {
+   "name": "重生符文",
+   "effect": [
+    "怪物獲得：",
+    "死亡時機率重生"
+   ]
+  },
+  "Prismatic": {
+   "name": "稜彩符文",
+   "effect": [
+    "怪物獲得：",
+    "所有傷害都可以感電",
+    "所有傷害都可以冰緩",
+    "所有傷害都可以點燃",
+    "增加全元素抗性"
+   ]
+  },
+  "Gasp": {
+   "name": "火山符文"
+  },
+  "Moon": {
+   "name": "月亮符文",
+   "effect": [
+    "遺物獲得：",
+    "引導映月光束"
+   ]
+  },
+  "Celestial": {
+   "name": "星界符文",
+   "effect": [
+    "怪物獲得：",
+    "死亡時機率生成火焰爆炸",
+    "死亡時機率生成冰冷爆炸",
+    "死亡時機率生成閃電爆炸"
+   ]
+  },
+  "Opulent": {
+   "name": "奢華符文",
+   "effect": [
+    "怪物獲得：",
+    "增加怪物稀有度"
+   ]
+  },
+  "Rage": {
+   "name": "憤怒符文",
+   "effect": [
+    "怪物獲得：",
+    "週期性激怒"
+   ]
+  },
+  "Wisdom": {
+   "name": "智慧符文",
+   "effect": [
+    "怪物獲得：",
+    "增加經驗值"
+   ]
+  },
+  "Sky": {
+   "name": "天空符文",
+   "effect": [
+    "遺物獲得：",
+    "引導元素龍捲風"
+   ]
+  },
+  "Earth": {
+   "name": "大地符文",
+   "effect": [
+    "遺物獲得：",
+    "引導大地尖塔"
+   ]
+  },
+  "Life": {
+   "name": "生命符文",
+   "effect": [
+    "怪物獲得：",
+    "共享生命"
+   ]
+  },
+  "Bond": {
+   "name": "羈絆符文",
+   "effect": [
+    "怪物獲得：",
+    "稀有怪物死亡時可能轉移一條詞綴",
+    "遺物獲得：",
+    "機率生成稀有怪物群",
+    "稀有怪物擁有更多怪物詞綴機率"
+   ]
+  },
+  "Ward": {
+   "name": "保護符文",
+   "effect": [
+    "怪物獲得：",
+    "擁有符文保護"
+   ]
+  },
+  "Soul": {
+   "name": "靈魂符文",
+   "effect": [
+    "怪物獲得：",
+    "聚魂"
+   ]
+  },
+  "Death": {
+   "name": "死亡符文",
+   "effect": [
+    "怪物獲得：",
+    "被擊殺的怪物會匯聚成更強大的怪物"
+   ]
+  },
+  "Oath": {
+   "name": "效忠符文",
+   "effect": [
+    "怪物獲得：",
+    "一名怪物將召喚友方"
+   ]
+  },
+  "Time": {
+   "name": "時間符文",
+   "effect": [
+    "怪物獲得：",
+    "被擊殺的怪物偶爾會以更高稀有度重生"
+   ]
+  },
+  "Power": {
+   "name": "力量符文",
+   "effect": [
+    "符文獲得：",
+    "已強化"
+   ]
+  }
+ }
+}

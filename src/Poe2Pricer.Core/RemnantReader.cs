@@ -98,24 +98,41 @@ public sealed partial class RemnantReader : IDisposable
     // A reward is the line that ends at the list's right edge: the game writes the name
     // right-aligned, the rune symbols stand on the left and read as noise ("ezeü"). Most rewards
     // are "Nx Name"; some stand without a count ("Unique Belt").
-    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window)
+    // reader: the text recognition of the client's language (Pipeline.TitlesFor), the English
+    // one when not given. language: the client's; a Chinese line ("1x 高階蛻變石") comes with a
+    // space between every two characters or none after the count, and its names are short
+    // ("未切割的寶石"): its own pattern.
+    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window, TitleReader? reader = null, string language = GameLanguage.English)
     {
-        var lines = await ocr.ReadRegionAsync(bgr, window.List.Rect());
+        bool chinese = language == GameLanguage.Chinese;
+        var lines = await (reader ?? ocr).ReadRegionAsync(bgr, window.List.Rect());
         var rows = new List<RemnantRow>();
-        foreach (var (text, y, _, right) in lines)
+        foreach (var (read, y, _, right) in lines)
         {
             if (right < window.List.Right - Tune.RightAligned)
                 continue;
-            var m = RowPattern().Match(text);
+            string text = chinese ? Joined(read) : read;
+            var m = (chinese ? ChineseRowPattern() : RowPattern()).Match(text);
             var digits = new string(m.Groups[1].Value.Select(Digit).ToArray());
             var picture = RowPicture.Of(bgr, window.List, y);
             if (m.Success && int.TryParse(digits, out int count) && count > 0)
                 rows.Add(new(count, m.Groups[2].Value.Trim(), y, picture));
-            else if (text.Count(char.IsLetter) >= 3)
+            else if (text.Count(char.IsLetter) >= (chinese ? 2 : 3))
                 rows.Add(new(1, text.Trim(), y, picture));
         }
         return rows.OrderBy(r => r.CenterY).ToArray();
     }
+
+    // The count before a Chinese name: no space needed after the "x".
+    [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzSsB]{1,3})\s*[xX×]\s*(\S.+)$")]
+    private static partial Regex ChineseRowPattern();
+
+    // Windows' Chinese recognition writes a space between every two characters ("高 階 蛻 變 石"):
+    // gone between two characters that are not Latin, kept after the count ("1x 高階蛻變石").
+    [GeneratedRegex(@"(?<=[^\x00-\x7F])\s+(?=[^\x00-\x7F])")]
+    private static partial Regex WideSpaces();
+
+    public static string Joined(string read) => WideSpaces().Replace(read, "");
 
     private static char Digit(char read) =>
         read switch

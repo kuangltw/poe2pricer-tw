@@ -68,6 +68,8 @@ public sealed class RumoursViewModel : ObservableObject
 
     private void Sourced()
     {
+        foreach (var row in Rows)
+            row.Reworded();
         Source = Texts.Get(
             "Source",
             Texts.Get(book.Source.Length > 0 ? book.Source : "SourceNone"),

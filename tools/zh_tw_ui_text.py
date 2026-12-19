@@ -79,6 +79,17 @@ def main():
         "names": dict(sorted(names.items())),
         "lines": dict(sorted(lines.items())),
     }
+    # The item names of the Chinese client by their English names, as data/names/de.json for
+    # the German one (GameNames): what the remnant list and omen tooltips are read against.
+    # Skill gems left out (a remnant's "Skill Level 20: …" row has no market).
+    client = {}
+    for item in items:
+        if item.get("namespace") != "GEM" and item.get("refName") and item.get("name"):
+            client.setdefault(item["refName"], item["name"])
+    names_file = ROOT / "data/names/zh-TW.json"
+    names_file.write_text(json.dumps(dict(sorted(client.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{names_file.relative_to(ROOT)}: {len(client)} item names")
+
     target = ROOT / "data/names/zh-TW-ui.json"
     target.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{target.relative_to(ROOT)}: {len(names)} names, {len(lines)} lines")

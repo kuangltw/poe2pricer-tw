@@ -16,7 +16,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Subtitle" xml:space="preserve">
-    <value>poe.ninja 市場價格 · 恩惠 · 殘骸 · 島嶼傳聞 · 倉庫頁 · 換界石 · 碑牌</value>
+    <value>poe.ninja 市場價格 · 恩惠 · 殘骸 · 島嶼傳言 · 倉庫頁 · 換界石 · 碑牌</value>
   </data>
   <data name="TipClose" xml:space="preserve">
     <value>關閉</value>
@@ -43,7 +43,7 @@
     <value>設定</value>
   </data>
   <data name="TabRumours" xml:space="preserve">
-    <value>傳聞</value>
+    <value>傳言</value>
   </data>
   <data name="League" xml:space="preserve">
     <value>聯盟</value>
@@ -154,10 +154,10 @@
     <value>無法下載版本 {0}：{1}。下次啟動時會再次提示。</value>
   </data>
   <data name="GroupIslandRumours" xml:space="preserve">
-    <value>島嶼傳聞</value>
+    <value>島嶼傳言</value>
   </data>
   <data name="ColumnRumour" xml:space="preserve">
-    <value>傳聞</value>
+    <value>傳言</value>
   </data>
   <data name="ColumnIsland" xml:space="preserve">
     <value>島嶼</value>
@@ -250,10 +250,10 @@
     <value>無法儲存設定（{0}）</value>
   </data>
   <data name="CustomTiersNotSaved" xml:space="preserve">
-    <value>設定已儲存，但無法儲存自訂傳聞評級（{0}）</value>
+    <value>設定已儲存，但無法儲存自訂傳言評級（{0}）</value>
   </data>
   <data name="CustomTiersNotSavedKept" xml:space="preserve">
-    <value>設定已儲存。自訂傳聞評級未儲存，因為啟動時無法讀取該檔案：{0}</value>
+    <value>設定已儲存。自訂傳言評級未儲存，因為啟動時無法讀取該檔案：{0}</value>
   </data>
   <data name="StartupNotChanged" xml:space="preserve">
     <value>無法變更 Windows 啟動項目：{0}</value>
@@ -262,7 +262,7 @@
     <value>找不到 Path of Exile 2</value>
   </data>
   <data name="NoWindowDetected" xml:space="preserve">
-    <value>未偵測到恩惠、殘骸或傳聞視窗，也沒有倉庫頁</value>
+    <value>未偵測到恩惠、殘骸或傳言視窗，也沒有倉庫頁</value>
   </data>
   <data name="DiagnosticsNeedForeground" xml:space="preserve">
     <value>診斷需要 Path of Exile 2 位於前景</value>
@@ -343,7 +343,7 @@
     <value>{0} 是空的</value>
   </data>
   <data name="CannotDrawRumourLines" xml:space="preserve">
-    <value>無法繪製傳聞文字列：{0}</value>
+    <value>無法繪製傳言文字列：{0}</value>
   </data>
   <data name="FontMissing" xml:space="preserve">
     <value>缺少內嵌字型</value>
@@ -421,7 +421,7 @@
     <value>殘骸 · {0} · {1} · {2}</value>
   </data>
   <data name="RumourStatus" xml:space="preserve">
-    <value>傳聞 · {0}</value>
+    <value>傳言 · {0}</value>
   </data>
   <data name="SettingsUnreadableBackup" xml:space="preserve">
     <value>無法讀取設定，改用預設值。備份已儲存：{0}</value>
@@ -436,13 +436,13 @@
     <value>無法從設定讀取按鍵「{0}」，改用 {1}。</value>
   </data>
   <data name="CustomTiersUnreadableBackup" xml:space="preserve">
-    <value>無法讀取自訂傳聞評級。備份已儲存：{0}</value>
+    <value>無法讀取自訂傳言評級。備份已儲存：{0}</value>
   </data>
   <data name="CustomTiersUnreadableNoBackup" xml:space="preserve">
-    <value>無法讀取自訂傳聞評級，且備份失敗（{0}）。已停用儲存。檔案：{1}</value>
+    <value>無法讀取自訂傳言評級，且備份失敗（{0}）。已停用儲存。檔案：{1}</value>
   </data>
   <data name="CustomTiersLocked" xml:space="preserve">
-    <value>無法讀取自訂傳聞評級（{0}）。本次執行已停用儲存。檔案：{1}</value>
+    <value>無法讀取自訂傳言評級（{0}）。本次執行已停用儲存。檔案：{1}</value>
   </data>
   <data name="StartFailed" xml:space="preserve">
     <value>poe2pricer 無法啟動：{0}
@@ -564,10 +564,10 @@
     <value>探險</value>
   </data>
   <data name="ExpeditionRumours_one" xml:space="preserve">
-    <value>{0} 則傳聞</value>
+    <value>{0} 則傳言</value>
   </data>
   <data name="ExpeditionRumours_other" xml:space="preserve">
-    <value>{0} 則傳聞</value>
+    <value>{0} 則傳言</value>
   </data>
   <data name="ExpeditionRolls_one" xml:space="preserve">
     <value>{0} 次重擲</value>
@@ -579,7 +579,7 @@
     <value>可能已完整</value>
   </data>
   <data name="OverlayRollHint" xml:space="preserve">
-    <value>在物品欄移動物品可看到更多傳聞</value>
+    <value>在物品欄移動物品可看到更多傳言</value>
   </data>
   <data name="ExpeditionComplete" xml:space="preserve">
     <value>完整</value>
@@ -588,7 +588,7 @@
     <value>探險評級權重</value>
   </data>
   <data name="ExpeditionTierHint" xml:space="preserve">
-    <value>島嶼的探險評級，是在該島看過的所有傳聞權重的平均值（自訂評級優先計算），並以平均值所達到的最高評級顯示。儲存時套用。</value>
+    <value>島嶼的探險評級，是在該島看過的所有傳言權重的平均值（自訂評級優先計算），並以平均值所達到的最高評級顯示。儲存時套用。</value>
   </data>
   <data name="TabletStatus" xml:space="preserve">
     <value>{0} · {1}</value>
@@ -821,7 +821,7 @@
 • 它讀取遊戲視窗的畫面並在上面繪製價格：在其中一個視窗開啟時自動顯示，或依你在設定中的指定，按 Alt+F 顯示。
 • 它不會按任何按鍵，也不會點擊任何東西。
 • 它不會開啟遊戲的處理程序、讀取其記憶體或更改其檔案。唯一讀取的檔案是遊戲的設定檔，用來取得文字大小與語言。
-• 它絕不連線到遊戲伺服器。它的請求會送往 poe.ninja 與 poecdn（價格與物品圖片）、交易網站、社群傳聞表（gnejs.app 與公開的 Google 試算表）以及 GitHub。
+• 它絕不連線到遊戲伺服器。它的請求會送往 poe.ninja 與 poecdn（價格與物品圖片）、交易網站、社群傳言表（gnejs.app 與公開的 Google 試算表）以及 GitHub。
 • Grinding Gear Games 並未核可任何第三方工具，並可自行決定對任何帳號採取行動。沒有人能保證某個工具會一直被容忍。使用風險由你自行承擔。
 
 GGG 對第三方工具說過什麼（附出處），以及這對本程式代表什麼：說明 → 「第三方工具與 GGG」。</value>
@@ -857,10 +857,10 @@ GGG 對第三方工具說過什麼（附出處），以及這對本程式代表�
     <value>詞綴「{0}」已不在遊戲的清單中；該列會保持空白。請重新選擇後儲存。</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>遊戲語言為「{0}」：祭祀與倉庫頁可正常標價；物品說明框、換界石、碑牌與探險需英文或德文客戶端。</value>
+    <value>遊戲語言為「{0}」：祭祀、倉庫頁與探險殘骸可標價；換界石、碑牌說明框與島嶼傳言需英文或德文客戶端。</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
-    <value>探險（傳聞）</value>
+    <value>探險（傳言）</value>
   </data>
   <data name="SwitchRemnant" xml:space="preserve">
     <value>探險（殘骸）</value>

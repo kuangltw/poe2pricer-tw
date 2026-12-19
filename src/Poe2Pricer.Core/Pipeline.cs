@@ -14,6 +14,13 @@ public sealed class Pipeline : IDisposable
     public OccluderDetector Occluders { get; }
     public SelectionDetector Selection { get; }
     public TitleReader Titles { get; }
+
+    // Windows' Chinese (Traditional) text recognition, for a client in zh-TW; null where Windows
+    // does not have it (then the English one reads, and finds nothing).
+    public TitleReader? ChineseTitles { get; }
+
+    // The text recognition for the language the client runs in.
+    public TitleReader TitlesFor(string language) => language == GameLanguage.Chinese && ChineseTitles is { } chinese ? chinese : Titles;
     public NumberGlyphs Glyphs { get; }
     public RemnantReader Remnants { get; }
     public RumourReader Rumours { get; }
@@ -41,6 +48,7 @@ public sealed class Pipeline : IDisposable
         Occluders = new OccluderDetector(uiDirectory);
         Selection = new SelectionDetector(uiDirectory);
         Titles = new TitleReader();
+        ChineseTitles = TitleReader.Available(GameLanguage.ChineseRecognition) ? new TitleReader(GameLanguage.ChineseRecognition) : null;
         Glyphs = new NumberGlyphs(uiDirectory);
         Remnants = new RemnantReader(uiDirectory, Titles);
         Rumours = new RumourReader(uiDirectory, Titles, rumourShapes);

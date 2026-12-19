@@ -105,8 +105,8 @@
             <ColumnDefinition Width="3*"/>
             <ColumnDefinition Width="24"/>
           </Grid.ColumnDefinitions>
-          <TextBlock x:Name="name" Grid.Column="0" Text="{Binding Name}" ToolTip="{Binding NameTip}" Foreground="{StaticResource Text}" Style="{StaticResource RumourLabel}"/>
-          <TextBlock Grid.Column="1" Text="{Binding Map}" ToolTip="{Binding Map}" Foreground="{StaticResource Muted}" Style="{StaticResource RumourLabel}"/>
+          <TextBlock x:Name="name" Grid.Column="0" Text="{Binding ShownName}" ToolTip="{Binding NameTip}" Foreground="{StaticResource Text}" Style="{StaticResource RumourLabel}"/>
+          <TextBlock Grid.Column="1" Text="{Binding ShownMap}" ToolTip="{Binding Map}" Foreground="{StaticResource Muted}" Style="{StaticResource RumourLabel}"/>
           <TextBlock Grid.Column="2" Text="{Binding Mods}" ToolTip="{Binding Mods}" Foreground="{StaticResource Muted}" Style="{StaticResource RumourLabel}"/>
           <Border Grid.Column="3" ToolTip="{Binding RemarkTip}" Style="{StaticResource RatingChip}">
             <TextBlock Text="{Binding Rating}" Foreground="{Binding Rating, Converter={StaticResource RatingBrush}}" Style="{StaticResource RatingChipText}"/>

@@ -537,10 +537,15 @@ the file:** the project `Poe2Pricer.App` removes it from the output folder after
 
 ## ExileAppraiser data (Traditional Chinese wording)
 
-`data/names/zh-TW-ui.json` is derived by `tools/zh_tw_ui_text.py` from the `data/poe2/cmn-Hant`
+`data/names/zh-TW-ui.json` and `data/names/zh-TW.json` (item names of the Chinese client) are
+derived by `tools/zh_tw_ui_text.py` from the `data/poe2/cmn-Hant`
 files of ExileAppraiser (https://github.com/Hsiung-Shao/exile-appraiser, commit b87009c), which
 in turn come from Exiled Exchange 2 (https://github.com/Kvan7/Exiled-Exchange-2, MIT) and the
 game. Game texts are material of Grinding Gear Games.
+
+`data/names/zh-TW-expedition.json` (Chinese names of the islands, island rumours and Expedition
+runes) is derived by `tools/zh_tw_poe2db.py` from poe2db.tw (流亡2編年史, https://poe2db.tw,
+content under CC BY-NC-SA 3.0).
 
 ```
 MIT License

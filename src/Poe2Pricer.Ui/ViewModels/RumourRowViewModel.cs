@@ -53,6 +53,20 @@ public sealed class RumourRowViewModel : ObservableObject
         set => SetProperty(ref map, value);
     }
 
+    // What a row of the sheet shows (not a row of the player's own, whose text is typed): with
+    // the window set to 繁中, the rumour and the island in the Chinese client's words
+    // (ChineseNames), found by the island; otherwise, or without a Chinese name, as the sheet has them.
+    public string ShownName => !Custom && ChineseNames.Shown && ChineseNames.RumourOf(entry.Map) is { } zh ? zh : Name;
+
+    public string ShownMap => !Custom && ChineseNames.Shown && ChineseNames.Island(entry.Map) is { } zh ? zh : Map;
+
+    // The window's language changed.
+    public void Reworded()
+    {
+        OnPropertyChanged(nameof(ShownName));
+        OnPropertyChanged(nameof(ShownMap));
+    }
+
     public string Mods
     {
         get => mods;
