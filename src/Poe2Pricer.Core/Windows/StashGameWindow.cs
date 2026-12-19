@@ -21,11 +21,11 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
 
     private PriceBook? iconsFor;
 
-    public bool IsThere(GameCapture.Frame frame) => Pipeline.Stash.Locate(frame.Image) is not null;
+    public bool IsThere(GameCapture.Frame frame) => Pipeline.Stash.Locate(frame.Image, lost: frame.Lost) is not null;
 
     public async Task<IOpenWindow?> LookAsync(GameCapture.Frame frame, LookContext context)
     {
-        if (Pipeline.Stash.Locate(frame.Image, StashTabReader.MinimumScore) is not { } tab)
+        if (Pipeline.Stash.Locate(frame.Image, StashTabReader.MinimumScore, lost: frame.Lost) is not { } tab)
             return null;
         var slots = Read(frame.Image, tab, frame.Popup);
         context.Log(Invariant($"stash tab {tab.Kind} {tab.AnchorScore:0.00}, {slots.Count(s => s.Present)} occupied, {slots.Count(s => s.Covered)} covered"));
@@ -150,10 +150,10 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
 
         private Glance TabGlance(Mat frame, LookContext context)
         {
-            var now = Kind.Pipeline.Stash.Locate(frame, StashTabReader.MinimumScore);
+            var now = Kind.Pipeline.Stash.Locate(frame, StashTabReader.MinimumScore, lost: Tab.Lost);
             if (now is null)
             {
-                if (!Kind.Pipeline.Stash.IsBlank(frame))
+                if (!Kind.Pipeline.Stash.IsBlank(frame, Tab.Lost))
                 {
                     Tooltip?.Drop();
                     return new Glance.Gone("stash tab no longer detected");
@@ -177,11 +177,11 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
         public async Task<IOpenWindow?> FollowAsync(GameCapture.Frame frame, LookContext context)
         {
             var watch = System.Diagnostics.Stopwatch.StartNew();
-            var tab = Kind.Pipeline.Stash.Locate(frame.Image, StashTabReader.MinimumScore);
+            var tab = Kind.Pipeline.Stash.Locate(frame.Image, StashTabReader.MinimumScore, lost: frame.Lost);
             if (tab is null)
             {
                 // The bare ground between two tabs (Glance): kept without labels.
-                if (Kind.Pipeline.Stash.IsBlank(frame.Image))
+                if (Kind.Pipeline.Stash.IsBlank(frame.Image, frame.Lost))
                 {
                     blank.Seen = true;
                     context.Log("stash tab bare, kept");

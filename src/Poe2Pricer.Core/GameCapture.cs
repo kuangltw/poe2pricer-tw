@@ -29,7 +29,7 @@ public static class GameCapture
     // better at the game's own size than at the reference's: the digits of the explosives
     // counter (Runes.ExplosivesReader), which the game draws anew for every window height.
     // Null with a capture of a part.
-    public sealed record Frame(Mat Image, Box ScreenBounds, (int X, int Y)? Pointer = null, double Scale = 1, double Popup = GameConfig.StandardPopup, string Language = GameLanguage.English, string TextSize = GameConfig.StandardTextSize, Mat? Native = null) : IDisposable
+    public sealed record Frame(Mat Image, Box ScreenBounds, (int X, int Y)? Pointer = null, double Scale = 1, double Popup = GameConfig.StandardPopup, string Language = GameLanguage.English, string TextSize = GameConfig.StandardTextSize, Mat? Native = null, int Lost = 0) : IDisposable
     {
         public void Dispose()
         {
@@ -119,7 +119,8 @@ public static class GameCapture
             popup,
             language,
             textSize,
-            whole ? part : null
+            whole ? part : null,
+            view.Lost
         );
     }
 
@@ -232,7 +233,7 @@ public static class GameCapture
     {
         var view = GameView.Of(client.Width, client.Height);
         var native = area is null ? new Mat(client, view.Game).Clone() : null;
-        return new Frame(view.Read(client, area), new Box(view.Game.X, view.Game.Y, view.Game.Width, view.Game.Height), view.Point(pointer), view.Scale, popup, language, textSize, native);
+        return new Frame(view.Read(client, area), new Box(view.Game.X, view.Game.Y, view.Game.Width, view.Game.Height), view.Point(pointer), view.Scale, popup, language, textSize, native, view.Lost);
     }
 
     [StructLayout(LayoutKind.Sequential)]

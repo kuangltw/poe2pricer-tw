@@ -21,13 +21,18 @@ public sealed class GameView
     // The reference picture's size.
     public Size Reference { get; }
 
+    // Reference pixels of the game's width left off at the right to make whole steps (Of): the
+    // game still lays out centred parts (the controller UI's stash tab) by its whole width.
+    public int Lost { get; }
+
     private readonly int up,
         down;
 
-    private GameView(Rect game, Size reference, int up, int down)
+    private GameView(Rect game, Size reference, int up, int down, int lost = 0)
     {
         Game = game;
         Reference = reference;
+        Lost = lost;
         this.up = up;
         this.down = down;
     }
@@ -53,15 +58,17 @@ public sealed class GameView
         // the whole width is read (cut to whole steps, a window of 1920×1009 — windowed mode
         // with a title bar — would be left as a square, and most odd heights would lose more
         // than 2 % of their width).
-        int reference;
+        int reference,
+            lost = 0;
         if (down <= Tuning.Screen.LongestStep)
         {
+            lost = (int)Math.Round(shown % up * (double)down / up);
             shown -= shown % up;
             reference = shown / up * down;
         }
         else
             reference = (int)Math.Round(shown * (double)down / up);
-        return new(new Rect(left, 0, shown, height), new Size(reference, up == down ? height : ReferenceHeight), up, down);
+        return new(new Rect(left, 0, shown, height), new Size(reference, up == down ? height : ReferenceHeight), up, down, lost);
     }
 
     // The reference picture of a picture of the whole client area. area: only this part of the

@@ -4,7 +4,8 @@ using Tune = Poe2Pricer.Core.Tuning.Stash;
 
 namespace Poe2Pricer.Core;
 
-public sealed record StashTabWindow(string Kind, UiMode Mode, int OffsetX, int OffsetY, double AnchorScore);
+// Lost: GameView.Lost of the frame it was found on, for the glances that follow.
+public sealed record StashTabWindow(string Kind, UiMode Mode, int OffsetX, int OffsetY, double AnchorScore, int Lost = 0);
 
 // Present: the slot shows the item on the blue cell ground; an empty slot shows a grey
 // silhouette of its item on a dark ground. Name: from the tab's table, else from the symbol
@@ -59,9 +60,11 @@ public sealed class StashTabReader
     // of tab buttons. The controller UI has no second row: the folder's name is a small line
     // above the tab's title bar and the tab stays where it is (Orbs tab in a folder: found at
     // the usual place, .80).
-    private (UiMode Mode, int Dx, int Dy)[] Placements(int width)
+    // lost: GameView.Lost; the picture is that much narrower than the game, which centres the
+    // controller UI's tab by its whole width (1918×1000 window: 26 px, the tab missed at .07).
+    private (UiMode Mode, int Dx, int Dy)[] Placements(int width, int lost)
     {
-        int wider = width - Tune.ReferenceWidth;
+        int wider = width + lost - Tune.ReferenceWidth;
         int shift = wider >= 0 ? wider / 2 : Tune.ControllerNarrower;
         return
         [
@@ -154,15 +157,15 @@ public sealed class StashTabReader
     // either UI: the frame the game draws while it changes from one tab to another — the
     // content goes before the next tab is drawn (StashGameWindow.Open.Glance). The score:
     // the better ground, against Tuning.Stash.BlankScore.
-    public bool IsBlank(Mat bgr) => BlankScore(bgr) >= Tune.BlankScore;
+    public bool IsBlank(Mat bgr, int lost = 0) => BlankScore(bgr, lost) >= Tune.BlankScore;
 
-    public double BlankScore(Mat bgr)
+    public double BlankScore(Mat bgr, int lost = 0)
     {
         if (Math.Abs(bgr.Height - Tuning.Screen.ReferenceHeight) > Tuning.Screen.HeightTolerance)
             return 0;
         var a = layout.TemplateArea;
         double best = 0;
-        foreach (var (_, dx, dy) in Placements(bgr.Width))
+        foreach (var (_, dx, dy) in Placements(bgr.Width, lost))
         {
             var area = new Rect(a.X + dx, a.Y + dy, a.Width, a.Height);
             if (area.Right > bgr.Width || area.Bottom > bgr.Height)
@@ -194,13 +197,13 @@ public sealed class StashTabReader
     }
 
     // Best tab and UI mode; `kind` limits the search to one tab (the check while shown).
-    public StashTabWindow? Locate(Mat bgr, double minimumScore = MinimumScore, string? kind = null)
+    public StashTabWindow? Locate(Mat bgr, double minimumScore = MinimumScore, string? kind = null, int lost = 0)
     {
         if (Math.Abs(bgr.Height - Tuning.Screen.ReferenceHeight) > Tuning.Screen.HeightTolerance)
             return null; // other heights are brought to the reference height first (GameView)
         var a = layout.TemplateArea;
         StashTabWindow? best = null;
-        foreach (var (mode, dx, dy) in Placements(bgr.Width))
+        foreach (var (mode, dx, dy) in Placements(bgr.Width, lost))
         {
             var area = new Rect(a.X + dx, a.Y + dy, a.Width, a.Height);
             if (area.Right > bgr.Width || area.Bottom > bgr.Height)
@@ -234,7 +237,7 @@ public sealed class StashTabReader
                 }
                 if (rank <= (best?.AnchorScore ?? 0))
                     continue;
-                best = new(tab.Spec.Kind, mode, dx, dy, rank);
+                best = new(tab.Spec.Kind, mode, dx, dy, rank, lost);
             }
         }
         return best;
