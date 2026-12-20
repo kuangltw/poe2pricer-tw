@@ -46,4 +46,8 @@ public interface ITradePrices
     Task<TradeAnswer> ForAsync(WaystoneReading reading, WaystoneProfile? profile, int tolerance, string league, CancellationToken token = default);
 
     Task<TradeAnswer> ForAsync(TabletReading reading, TabletProfile? profile, int tolerance, string league, CancellationToken token = default);
+
+    // Any question as the site takes it (/api/trade2/search JSON): the skill gems of the
+    // remnant list (GemPrices).
+    Task<TradeAnswer> PriceAsync(System.Text.Json.Nodes.JsonObject query, string league, CancellationToken token = default);
 }

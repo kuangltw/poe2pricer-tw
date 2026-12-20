@@ -22,6 +22,36 @@ public static class ChineseNames
     // The Chinese wording of an English mod line ("#% increased Monster Damage"); null without one.
     public static string? Line(string english) => Data.Value.Lines.GetValueOrDefault(english);
 
+    // Skill gems: the English name for the Chinese one as the OCR reads it ("天墜" → "Skyfall"),
+    // spaces left out; one character off at most for names of four and more. null: none.
+    public static string? GemEnglish(string chinese)
+    {
+        string key = new(chinese.Where(c => !char.IsWhiteSpace(c)).ToArray());
+        if (key.Length == 0)
+            return null;
+        var gems = Gems.Value;
+        if (gems.TryGetValue(key, out var english))
+            return english;
+        if (key.Length < 4)
+            return null;
+        var near = gems.Where(g => Math.Abs(g.Key.Length - key.Length) <= 1 && TitleReader.Distance(g.Key, key) <= 1).Take(2).ToArray();
+        return near.Length == 1 ? near[0].Value : null;
+    }
+
+    private static readonly Lazy<Dictionary<string, string>> Gems = new(() =>
+    {
+        using var stream = typeof(ChineseNames).Assembly.GetManifestResourceStream("Names.zh-TW-ui.json");
+        if (stream is null)
+            return [];
+        var root = JsonDocument.Parse(stream).RootElement;
+        var gems = new Dictionary<string, string>();
+        if (root.TryGetProperty("gems", out var all))
+            foreach (var p in all.EnumerateObject())
+                if (p.Value.GetString() is { } zh)
+                    gems.TryAdd(zh, p.Name);
+        return gems;
+    });
+
     // Island rumours, islands and Expedition runes (data/names/zh-TW-expedition.json,
     // tools/zh_tw_poe2db.py, from poe2db.tw).
     private sealed record Expedition(Dictionary<string, string> Islands, Dictionary<string, string> Rumours, Dictionary<string, (string Name, string[]? Effect)> Runes);

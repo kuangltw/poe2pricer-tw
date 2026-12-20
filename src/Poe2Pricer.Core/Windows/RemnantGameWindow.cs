@@ -7,10 +7,12 @@ namespace Poe2Pricer.Core;
 
 // The remnant reward list ("Runeshape Combinations"): rows read by OCR, priced by name; game
 // tooltips in the band beside the list (keyboard UI) turn the labels light.
-public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGameWindow
+// gems: the trade site's prices of the skill gem rows (null: none asked, the rows show "?").
+public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain, GemPrices? gems = null) : IGameWindow
 {
     internal Pipeline Pipeline { get; } = pipeline;
     public RuneChain Chain { get; } = chain;
+    internal GemPrices? Gems { get; } = gems;
 
     private bool toldOff;
     // Pictures kept as evidence this run, at most KeptLooks of a kind (encoding a whole picture
@@ -377,7 +379,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
     // Moving: the last picture of the list that differed from the reading, kept until the
     // list rests (NeedsReread). Shared by every copy of this record: a glance may not relabel
     // just to remember a picture, that would log and draw twenty times a second.
-    private sealed record Open(RemnantGameWindow Kind, RemnantWindow List, RemnantRow[] Rows, double[] Signature, Box[] Tooltips, int Height, RemnantList Whole, double Popup, RuneTile[][] Runes, int Hover, bool Occluded = false, Open.Motion? Moving = null, (int X, int Y)? Pointer = null) : IOpenWindow
+    private sealed record Open(RemnantGameWindow Kind, RemnantWindow List, RemnantRow[] Rows, double[] Signature, Box[] Tooltips, int Height, RemnantList Whole, double Popup, RuneTile[][] Runes, int Hover, bool Occluded = false, Open.Motion? Moving = null, (int X, int Y)? Pointer = null, int GemsSeen = -1) : IOpenWindow
     {
         public IGameWindow Window => Kind;
 
@@ -552,6 +554,9 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
                 return new Glance.Gone("Remnant window no longer detected");
             if (ready is null)
                 return Core.Glance.Unchanged;
+            // A gem price came in since the labels were drawn: labelled anew.
+            if (Kind.Gems is { } gemPrices && gemPrices.Version != GemsSeen)
+                return new Glance.Relabel(this with { GemsSeen = gemPrices.Version });
             var tooltips = Kind.Pipeline.RemnantTooltips(frame, List, Popup);
             if (NeedsReread(frame, List, tooltips))
                 return new Glance.Reread(this, ClearNow: false);
@@ -612,7 +617,8 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
             var book = await prices;
             var settings = context.Settings;
             // Prices and runes together: the remnant switch of the automatic scan covers both.
-            var labels = Labels.ForRows(Rows, List, book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), Tooltips, Whole.Trusted, frame.Language, settings.PriceUnit);
+            var gemPrices = Kind.Gems;
+            var labels = Labels.ForRows(Rows, List, book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), Tooltips, Whole.Trusted, frame.Language, settings.PriceUnit, gemPrices is null ? null : text => gemPrices.For(text, frame.Language, book.League));
             var marks = RuneLabels(labels, frame.Language);
             return new Picture(
                 this,

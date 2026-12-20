@@ -84,7 +84,8 @@ public static class Labels
     // whole: the list as far as it has been seen (RemnantList). The top price holds for all of
     // it; when the best reward is scrolled out of view, nothing in view is green and an arrow
     // with its price stands at the list's upper or lower edge.
-    public static Label[] ForRows(IEnumerable<RemnantRow> rows, RemnantWindow window, PriceBook prices, decimal floorDivine, IEnumerable<Box>? tooltips = null, RemnantList? whole = null, string language = GameLanguage.English, string unit = "ex")
+    // gems: the trade site's price of a skill gem row (GemPrices.For; "…" while it is asked).
+    public static Label[] ForRows(IEnumerable<RemnantRow> rows, RemnantWindow window, PriceBook prices, decimal floorDivine, IEnumerable<Box>? tooltips = null, RemnantList? whole = null, string language = GameLanguage.English, string unit = "ex", Func<string, (bool Pending, TradePrice? Price)?>? gems = null)
     {
         var labels = new List<(Label Label, decimal Divine)>();
         var covers = (tooltips ?? []).ToArray();
@@ -100,6 +101,18 @@ public static class Labels
             }
             if (prices.Match(row.Text, language) is not { } m)
             {
+                if (gems?.Invoke(row.Text) is { } gem)
+                {
+                    if (gem.Price is { } found)
+                    {
+                        var price = new Price(found.Divine * row.Count, prices.ExaltedPerDivine, found.Listings, "Gem") { ChaosPerDivine = prices.ChaosPerDivine };
+                        if (!BelowFloor(price, floorDivine, unit))
+                            labels.Add((new(box, price.TextIn(unit), null, price.UnitIn(unit), TierOf(price.Divine), false, true, controller, light), price.Divine));
+                        continue;
+                    }
+                    labels.Add((new(box, null, gem.Pending ? "…" : "?", "ex", Tier.Normal, false, true, controller, light), -1));
+                    continue;
+                }
                 labels.Add((new(box, null, "?", "ex", Tier.Normal, false, true, controller, light), -1));
                 continue;
             }

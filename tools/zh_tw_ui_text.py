@@ -81,18 +81,21 @@ def main():
     }
     # The item names of the Chinese client by their English names, as data/names/de.json for
     # the German one (GameNames): what the remnant list and omen tooltips are read against.
-    # Skill gems left out (a remnant's "Skill Level 20: …" row has no market).
-    client = {}
+    # Skill gems left out of it (no poe.ninja price to match them against): they go to their
+    # own list, the English name of the gem a remnant row "技能等級 20：天墜" gives, for its
+    # trade search (Market/GemPrices).
+    client, gems = {}, {}
     for item in items:
-        if item.get("namespace") != "GEM" and item.get("refName") and item.get("name"):
-            client.setdefault(item["refName"], item["name"])
+        if item.get("refName") and item.get("name"):
+            (gems if item.get("namespace") == "GEM" else client).setdefault(item["refName"], item["name"])
+    out["gems"] = dict(sorted(gems.items()))
     names_file = ROOT / "data/names/zh-TW.json"
     names_file.write_text(json.dumps(dict(sorted(client.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{names_file.relative_to(ROOT)}: {len(client)} item names")
 
     target = ROOT / "data/names/zh-TW-ui.json"
     target.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{target.relative_to(ROOT)}: {len(names)} names, {len(lines)} lines")
+    print(f"{target.relative_to(ROOT)}: {len(names)} names, {len(lines)} lines, {len(gems)} gems")
     for text in missing:
         print("not worded:", text)
 

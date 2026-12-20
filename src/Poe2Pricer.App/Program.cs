@@ -197,7 +197,7 @@ public static class Program
         // The game's explosives counter, for the chain's expedition boundaries (RuneChain.Complete).
         using var explosives = new ExplosivesReader(ui);
         FileLog.Write($"Rune chain: the explosives counter's digits are known for screens {string.Join(", ", explosives.DigitHeights)} px high (the controller block's line and the keyboard button's box)");
-        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
+        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain, FileLog.Write), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
         chain.Changed += engine.ChainChanged;
         using var chainTracker = new ChainTracker(chain, FileLog.Write);
         // A rumour panel read before the lines were drawn has lines without a name, and on a
@@ -787,7 +787,7 @@ public static class Program
             else
                 chain.Guess($"guide-{i}", runes);
         }
-        var windows = GameWindows.Standard(pipeline, trade, chain);
+        var windows = GameWindows.Standard(pipeline, trade, chain, Console.WriteLine);
         IOpenWindow? open = null;
         // As the overlay does: the first picture is looked at, each further one glanced at and
         // followed (the rumour panel shows its tiers only once a glance found it at rest).
