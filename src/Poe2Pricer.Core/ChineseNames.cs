@@ -22,6 +22,26 @@ public static class ChineseNames
     // The Chinese wording of an English mod line ("#% increased Monster Damage"); null without one.
     public static string? Line(string english) => Data.Value.Lines.GetValueOrDefault(english);
 
+    // Every Chinese wording of an English mod line: the game files hold several for some
+    // ("增加#%經驗獲得", "增加#%地圖內所獲取的經驗量"), and the client shows one of them (the
+    // tablet tooltip of 21.12.2026 the last). Tooltip lines are read against all of them, the
+    // stash search asks for any. Empty without a wording.
+    public static IReadOnlyList<string> Variants(string english) =>
+        Variant.Value.TryGetValue(english, out var all) ? all : Line(english) is { } one ? [one] : [];
+
+    private static readonly Lazy<Dictionary<string, string[]>> Variant = new(() =>
+    {
+        using var stream = typeof(ChineseNames).Assembly.GetManifestResourceStream("Names.zh-TW-ui.json");
+        if (stream is null)
+            return [];
+        var root = JsonDocument.Parse(stream).RootElement;
+        var variants = new Dictionary<string, string[]>();
+        if (root.TryGetProperty("variants", out var all))
+            foreach (var p in all.EnumerateObject())
+                variants[p.Name] = p.Value.EnumerateArray().Select(v => v.GetString()).OfType<string>().ToArray();
+        return variants;
+    });
+
     // Skill gems: the English name for the Chinese one as the OCR reads it ("天墜" → "Skyfall"),
     // spaces left out; one character off at most for names of four and more. null: none.
     public static string? GemEnglish(string chinese)

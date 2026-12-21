@@ -45,6 +45,13 @@
   "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%": "每有一個已關閉的坑洞，增加#%深淵怪物效用，最多100%",
   "Abysses in Map have #% increased chance to lead to an Abyssal Depths": "增加#%深淵通往無盡深淵的機率",
   "Abysses in Map spawn #% increased Monsters": "增加#%深淵生成的怪物數量",
+  "Adds Abysses to a Map": "在地圖內加入一個深淵",
+  "Adds Irradiated to a Map": "在地圖內加入照耀區域",
+  "Adds Ritual Altars to a Map": "在地圖內加入祭祀神壇",
+  "Adds Vaal Beacons to a Map": "在地圖內加入瓦爾烽塔",
+  "Adds a Kalguuran Expedition to a Map": "在地圖內加入一個卡爾葛墓地",
+  "Adds a Mirror of Delirium to a Map": "在地圖內加入一個譫妄之鏡",
+  "Adds an Otherworldy Breach to a Map": "在地圖內加入一個裂痕",
   "Area has patches of Chilled Ground": "區域會有多塊冰緩地面",
   "Area has patches of Ignited Ground": "區域中有多個點燃地面",
   "Area has patches of Shocked Ground": "區域會有多塊感電地面",
@@ -57,6 +64,7 @@
   "Delirium Fog in Map spawns #% increased Fracturing Mirrors": "增加#%地圖內的譫妄生成破碎之鏡",
   "Delirium Fog in Map spawns #% increased Mirror Shards": "地圖中的譫妄迷霧增加#%裂鏡碎片的生成量",
   "Delirium Monsters in Map have #% increased Pack Size": "增加#%地圖內的譫妄怪物怪物群大小",
+  "Empowers the Map Boss of a Map": "強化地圖的頭目",
   "Expeditions contain # Additional Bosses encased in ice in Map": "地圖中的探險含有1個額外封存於冰霜中的頭目",
   "Expeditions contain # Additional Verisium Sentries in Map": "地圖中的探險含有1個額外維里西姆守望",
   "Expeditions contain # Vaal Relics in Map": "地圖中的探險含有#個瓦爾遺物",
@@ -131,6 +139,413 @@
   "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised": "不穩定裂痕在穩定後會生成#名額外稀有怪物",
   "Verisium Remnants have +#% chance to add an additional Runic Modifier in Map": "有#%機率額外添加一個符文詞綴",
   "Wombgifts have #% chance to drop one Level higher in Map": "有#%機率掉落高一等級的胎贈"
+ },
+ "variants": {
+  "# additional Rare Monsters are spawned from Abysses in Map": [
+   "深淵生成#隻額外稀有怪物",
+   "地圖內的深淵生成#隻額外稀有怪物"
+  ],
+  "#% increased Effectiveness of Rare Breach Monsters in Map": [
+   "增加#%稀有裂痕怪物的效用",
+   "增加#%地圖內稀有裂痕怪物的效用"
+  ],
+  "#% increased Experience gain in Map": [
+   "增加#%經驗獲得",
+   "增加#%你地圖內獲得的經驗",
+   "增加#%地圖內所獲取的經驗量"
+  ],
+  "#% increased Gold found in Map": [
+   "增加#%你地圖內金幣的掉落量",
+   "增加#%本區域中金幣的掉落量",
+   "增加#%地圖內所獲取的金幣數量"
+  ],
+  "#% increased Monster Damage": [
+   "增加#%怪物傷害",
+   "增加#%怪物造成的傷害"
+  ],
+  "#% increased Pack Size in Map": [
+   "增加#%怪物群大小",
+   "增加#%地圖內的怪物群大小",
+   "增加 #% 地圖內的怪物群大小"
+  ],
+  "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map": [
+   "增加#%符文怪物掉落的探險日誌數量",
+   "增加#%符文怪物掉落探險日誌的數量",
+   "增加#%地圖內的探險事件所生成的符文怪物掉落的探險日誌數量",
+   "增加#%地圖中的符文怪物所掉落的探險日誌數量"
+  ],
+  "#% increased Quantity of Hiveblood found in Map": [
+   "增加#%找到的巢裔之血數量",
+   "增加#%地圖內找到的巢裔之血數量"
+  ],
+  "#% increased Quantity of Items dropped by Map Bosses": [
+   "增加#%地圖頭目掉落物品數量",
+   "增加#%地圖頭目的掉落物品數量"
+  ],
+  "#% increased Quantity of Waystones dropped by Map Bosses": [
+   "增加#%地圖頭目掉落的換界石數量",
+   "增加#%區域中的地圖頭目掉落換界石數量"
+  ],
+  "#% increased Quantity of Waystones found in Map": [
+   "增加#%找到的換界石數量",
+   "增加#%地圖內找到的換界石數量",
+   "增加#%此區域找到的換界石"
+  ],
+  "#% increased Quantity of Wombgifts found in Map": [
+   "增加#%找到的胎贈數量",
+   "增加#%地圖內找到的胎贈數量"
+  ],
+  "#% increased Rarity of Items dropped by Map Bosses": [
+   "增加#%地圖頭目掉落物品的稀有度",
+   "增加#%你地圖內地圖頭目掉落物品的稀有度"
+  ],
+  "#% increased Rarity of Items found in Map": [
+   "增加#%找到的物品稀有度",
+   "增加#%地圖內找到的物品稀有度",
+   "增加#%物品稀有度"
+  ],
+  "#% increased Stack size of Simulacrum Splinters found in Map": [
+   "增加#%地圖內掉落的幻像斷片數量",
+   "增加#%你地圖內掉落幻像斷片的堆疊數量",
+   "增加#%區域中所發現幻像斷片的堆疊大小"
+  ],
+  "#% increased chance Vaal Beacons summon additional Monsters in Map": [
+   "增加#%瓦爾烽塔召喚額外怪物的機率",
+   "增加#%地圖內的瓦爾烽塔召喚額外怪物的機率"
+  ],
+  "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers": [
+   "增加#%深淵怪物擁有深淵詞綴的機率",
+   "地圖內的深淵怪物增加#%擁有深淵詞綴的機率"
+  ],
+  "#% increased chance for Desecrated Currency from Abysses in Map": [
+   "增加#%找到褻瀆通貨的機率",
+   "增加#%來自地圖內深淵的褻瀆通貨掉落機率"
+  ],
+  "Abyss Pits in Map are twice as likely to have Rewards": [
+   "地圖內的深淵坑洞有1%更少機率不含有獎勵",
+   "區域中的深淵坑洞有1%更少機率不含有獎勵",
+   "地圖內的深淵坑洞總是含有獎勵",
+   "區域中的深淵坑洞總是含有獎勵",
+   "地圖內的深淵坑洞有兩倍機率含有獎勵",
+   "區域中的深淵坑洞有兩倍機率含有獎勵"
+  ],
+  "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%": [
+   "每有一個已關閉的坑洞，增加#%深淵怪物效用，最多100%",
+   "每有一個關閉了的坑洞，即增加#%深淵怪物效用，最多1000%",
+   "每有一個已關閉的坑洞，增加#%深淵怪物效用",
+   "每有一個關閉了的坑洞，即增加#%深淵怪物效用"
+  ],
+  "Abysses in Map have #% increased chance to lead to an Abyssal Depths": [
+   "增加#%深淵通往無盡深淵的機率",
+   "地圖內的深淵增加有#%機率前往無盡深淵",
+   "區域中的深淵增加有#%機率前往無盡深淵"
+  ],
+  "Abysses in Map spawn #% increased Monsters": [
+   "增加#%深淵生成的怪物數量",
+   "增加#%地圖內的深淵生成的怪物數量"
+  ],
+  "Area has patches of Chilled Ground": [
+   "區域會有多塊冰緩地面",
+   "地圖含有冰緩地面"
+  ],
+  "Area has patches of Shocked Ground": [
+   "區域會有多塊感電地面",
+   "區域中有數道感電地面"
+  ],
+  "Breaches in Map have #% increased Pack Size": [
+   "裂痕增加#%怪物密度",
+   "增加#%裂痕怪物群大小",
+   "增加#%地圖內裂痕的怪物群大小"
+  ],
+  "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute": [
+   "減少#%在祭祀神壇推遲恩惠所需的貢禮",
+   "減少#%地圖內的祭祀神壇所需的貢禮數量",
+   "減少#%區域中祭祀神壇推遲恩惠的貢禮消耗"
+  ],
+  "Delirium Encounters in Map are #% more likely to spawn Unique Bosses": [
+   "地圖內的譫妄有#%更多機率生成傳奇頭目",
+   "增加#%譫妄迷霧中生成額外傳奇頭目碎片的機率"
+  ],
+  "Delirium Fog in Map applies #% increased Deliriousness to Players": [
+   "區域內的譫妄會增加#%玩家的譫妄程度",
+   "你地圖中的譫妄會增加#%玩家的譫妄程度",
+   "地圖中的譫妄會增加#%玩家的譫妄程度"
+  ],
+  "Delirium Fog in Map dissipates #% slower": [
+   "增加#%譫妄迷霧消散速度",
+   "區域中譫妄之霧消散加快#%",
+   "增加#%地圖內的譫妄迷霧消散速度"
+  ],
+  "Delirium Fog in Map lasts # additional seconds before dissipating": [
+   "區域中譫妄之霧消散前額外持續#秒",
+   "你地圖內的譫妄迷霧在消散前持續額外#秒",
+   "地圖內的譫妄迷霧在消散前會額外持續#秒",
+   "地圖內含有的譫妄迷霧會在消散前額外持續#秒"
+  ],
+  "Delirium Fog in Map spawns #% increased Fracturing Mirrors": [
+   "增加#%地圖內的譫妄生成破碎之鏡",
+   "增加#%區域中譫妄之霧產生的破裂之鏡",
+   "增加#%在譫妄迷霧中顯現的破裂之鏡數量"
+  ],
+  "Delirium Monsters in Map have #% increased Pack Size": [
+   "增加#%地圖內的譫妄怪物怪物群大小",
+   "增加#%區域中譫妄怪物的怪物群大小",
+   "你地圖內的譫妄怪物增加#%怪物群大小"
+  ],
+  "Expeditions contain # Additional Bosses encased in ice in Map": [
+   "地圖中的探險含有1個額外封存於冰霜中的頭目",
+   "地圖中的探險含有#個額外封存於冰霜中的頭目"
+  ],
+  "Expeditions contain # Additional Verisium Sentries in Map": [
+   "地圖中的探險含有1個額外維里西姆守望",
+   "地圖中的探險含有#個額外維里西姆守望"
+  ],
+  "Expeditions contain # Vaal Relics in Map": [
+   "地圖中的探險含有#個瓦爾遺物",
+   "地圖中的探險含有1個瓦爾遺物"
+  ],
+  "Expeditions contain # buried Strongboxes in Map": [
+   "地圖中的探險含有1個埋藏的保險箱",
+   "地圖中的探險含有#個埋藏的保險箱"
+  ],
+  "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map": [
+   "探險擁有+#%滿溢機率複製地圖中的符文怪物",
+   "探險擁有#%滿溢機率複製地圖中的符文怪物"
+  ],
+  "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant": [
+   "探險擁有+#%滿溢機率含有額外一個維里西姆遺物",
+   "探險擁有#%滿溢機率含有額外一個維里西姆遺物"
+  ],
+  "Favours Deferred at Ritual Altars in Map reappear #% sooner": [
+   "區域中祭祀神壇推遲的恩惠再次出現的速度加快#%",
+   "於祭祀神壇推遲的恩惠之物會加快#%再次出現的時間",
+   "地圖內的祭祀神壇所延遲的恩惠之物出現速度加快#%"
+  ],
+  "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute": [
+   "地圖內的祭祀神壇有#%機率不消耗貢禮",
+   "在你地圖內祭祀神壇重骰恩賜之物，有#%機率不消耗貢禮",
+   "在區域中祭祀神壇重骰恩惠時，增加#%不消耗貢禮的機率"
+  ],
+  "Map contains # additional Azmeri Spirit": [
+   "區域含有#個額外阿茲莫里魂靈",
+   "地圖內含有#個額外阿茲莫里魂靈"
+  ],
+  "Map contains # additional Azmeri Spirits": [
+   "區域含有#個額外阿茲莫里魂靈",
+   "地圖內含有#個額外阿茲莫里魂靈"
+  ],
+  "Map contains # additional Essences": [
+   "區域含有#個額外精髓",
+   "你的地圖含有#個額外精髓",
+   "地圖內含有額外的#個精髓",
+   "具有地圖頭目的地區內含#個額外的精髓",
+   "區域含有1個額外精髓",
+   "你的地圖含有1個額外精髓",
+   "地圖內含有額外的一個精髓",
+   "具有地圖頭目的地區內含1個額外的精髓"
+  ],
+  "Map contains # additional Rare Chests": [
+   "區域含有#個額外稀有箱子",
+   "你的地圖含有#個額外稀有箱子",
+   "地圖內含有額外的#個稀有箱子",
+   "區域含有1個額外稀有箱子",
+   "你的地圖含有1個額外稀有箱子",
+   "地圖內含有額外的一個稀有箱子"
+  ],
+  "Map contains # additional Shrines": [
+   "區域含有#個額外神殿",
+   "你的地圖含有#個額外神殿",
+   "地圖內含有額外的#個神殿",
+   "具有地圖頭目的地區內含#座額外的神殿",
+   "區域含有1個額外神殿",
+   "你的地圖含有1個額外神殿",
+   "地圖內含有額外的一個神殿",
+   "具有地圖頭目的地區內含1座額外的神殿"
+  ],
+  "Map contains # additional Strongboxes": [
+   "區域含有#個額外保險箱",
+   "你的地圖含有額外#個保險箱",
+   "地圖內含有額外的#個保險箱",
+   "具有地圖頭目的地區內含#個額外的保險箱",
+   "區域含有1個額外保險箱",
+   "你的地圖含有額外一個保險箱",
+   "地圖內含有額外的一個保險箱",
+   "具有地圖頭目的地區內含1個額外的保險箱"
+  ],
+  "Map contains #% increased number of Runic Monster Markers": [
+   "增加#%符文怪物標記的數量",
+   "區域增加#%符文怪物印記的數量",
+   "增加#%地圖內含有的符文怪物印記的數量",
+   "增加 #% 地圖中含有的符文怪物印記的數量"
+  ],
+  "Map contains an additional Abyss": [
+   "地圖內含有額外1道深淵",
+   "區域中含有額外1道深淵",
+   "你的地圖含有1個額外深淵",
+   "地圖內含有額外一道深淵",
+   "區域中含有額外一道深淵"
+  ],
+  "Map contains an additional Essence": [
+   "區域含有1個額外精髓",
+   "你的地圖含有1個額外精髓",
+   "地圖內含有額外的1個精髓",
+   "具有地圖頭目的地區內含1個額外的精髓",
+   "地圖內含有額外的一個精髓"
+  ],
+  "Map contains an additional Shrine": [
+   "區域含有1個額外神殿",
+   "你的地圖含有1個額外神殿",
+   "地圖內含有額外的1個神殿",
+   "具有地圖頭目的地區內含1座額外的神殿",
+   "地圖內含有額外的一個神殿"
+  ],
+  "Map contains an additional Strongbox": [
+   "區域含有1個額外保險箱",
+   "你的地圖含有額外1個保險箱",
+   "地圖內含有額外的1個保險箱",
+   "具有地圖頭目的地區內含1個額外的保險箱",
+   "你的地圖含有額外一個保險箱",
+   "地圖內含有額外的一個保險箱"
+  ],
+  "Map contains an additional Summoning Circle": [
+   "地圖內含有額外的1個召喚法陣",
+   "區域含有一個召喚法陣",
+   "地圖內含有額外的一個召喚法陣"
+  ],
+  "Map has # additional random Modifier": [
+   "地圖有#個額外詞綴",
+   "地圖有#個額外變動詞綴",
+   "你的地圖有#個額外變動詞綴",
+   "地圖有#個額外隨機詞綴"
+  ],
+  "Map has #% chance to contain four additional Abysses": [
+   "深淵有#%機率含有額外4個坑洞",
+   "地圖有#%機率包含4道額外深淵",
+   "區域有#%機率包含4道額外深淵",
+   "地圖包含4道額外深淵",
+   "區域包含4道額外深淵"
+  ],
+  "Map has #% increased Magic Monsters": [
+   "增加#%魔法怪物",
+   "增加#%地圖含有的魔法怪物",
+   "增加#%魔法怪物的數量"
+  ],
+  "Map has #% increased Monster Rarity": [
+   "地圖增加#%怪物稀有度",
+   "增加#%怪物稀有度"
+  ],
+  "Map has #% increased chance to contain Azmeri Spirits": [
+   "增加#%阿茲莫里魂靈機率",
+   "增加#%區域中含有阿茲莫里魂靈的機率",
+   "增加#%地圖內有含有阿茲莫里魂靈的機率"
+  ],
+  "Map has #% increased chance to contain Essences": [
+   "增加#%精髓機率",
+   "增加#%地圖內含有精髓的機率",
+   "增加#%區域中含有精髓的機率"
+  ],
+  "Map has #% increased chance to contain Rogue Exiles": [
+   "增加#%盜賊流亡者機率",
+   "增加#%地圖內含有盜賊流亡者的機率",
+   "增加#%區域中含有盜賊流亡者的機率"
+  ],
+  "Map has #% increased chance to contain Shrines": [
+   "增加#%神殿機率",
+   "增加#%地圖內含有神殿的機率",
+   "增加#%區域中含有神殿的機率"
+  ],
+  "Map has #% increased chance to contain Strongboxes": [
+   "增加#%保險箱機率",
+   "增加#%區域中含有保險箱的機率",
+   "增加#%地圖內有含有保險箱的機率"
+  ],
+  "Map has #% increased chance to contain a Summoning Circle": [
+   "增加#%召喚法陣機率",
+   "增加#%地圖內有含有召喚法陣的機率",
+   "區域中有#%增加含有額外的召喚法陣的機率"
+  ],
+  "Map has #% increased number of Rare Monsters": [
+   "增加#%稀有怪物",
+   "增加#%地圖含有的稀有怪物數量",
+   "增加#%稀有怪物的數量"
+  ],
+  "Map is inhabited by # additional Rogue Exile": [
+   "地圖含有額外#個盜賊流亡者",
+   "地圖內含有#名額外盜賊流亡者",
+   "你的地圖含有額外#個盜賊流亡者"
+  ],
+  "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute": [
+   "區域中被獻祭至祭祀神壇的怪物，增加#%貢禮",
+   "增加#%於祭祀神壇獻祭的怪物所提供的貢禮數量",
+   "增加#%在地圖內的祭祀神壇所獻祭的怪物提供的貢禮數量"
+  ],
+  "Monsters have #% increased Effectiveness": [
+   "你地圖內的怪物增加#%效用",
+   "增加#%怪物的效用"
+  ],
+  "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute": [
+   "減少#%於祭祀神壇重骰恩惠之物消耗的恩惠",
+   "減少#%地圖內的祭祀神壇重骰所需的貢禮數量",
+   "減少#%在區域中祭祀神壇重骰恩惠的貢禮消耗"
+  ],
+  "Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic": [
+   "增加#%祭祀神壇中被復活的怪物為魔法的機率",
+   "增加#%區域中祭祀神壇將怪物復甦為魔法怪物的機率",
+   "地圖內的祭祀神壇所復活的怪物增加#%為魔法怪物的機率"
+  ],
+  "Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare": [
+   "增加#%祭祀神壇中被復活的怪物為稀有的機率",
+   "增加#%區域中祭祀神壇將怪物復甦為稀有怪物的機率",
+   "地圖內的祭祀神壇所復活的怪物增加#%為稀有怪物的機率"
+  ],
+  "Ritual Altars in Map allow rerolling Favours # additional times": [
+   "祭祀神壇允許額外重骰恩惠之物#次",
+   "地圖內的祭祀神壇可以額外重骰#次",
+   "區域中的祭祀神壇可以重骰恩賜之物額外#次",
+   "祭祀神壇允許額外重骰恩惠之物一次",
+   "地圖內的祭祀神壇可以額外重骰一次",
+   "區域中的祭祀神壇可以重骰恩賜之物額外1次"
+  ],
+  "Ritual Favours in Map have #% increased chance to be Omens": [
+   "增加#%區域中祭祀恩惠含有徵兆的機率",
+   "增加#%你地圖內的祭祀恩惠含有徵兆的機率",
+   "增加#%地圖內的祭祀神壇獎勵為預兆的機率"
+  ],
+  "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds": [
+   "地圖內的譫妄迷霧在擊殺稀有怪物時會暫停#秒",
+   "擊殺區域中稀有怪物會使譫妄之鏡的計時器暫停#秒",
+   "擊殺你地圖內的稀有怪物會使譫妄之鏡的計時器暫停#秒",
+   "地圖內的譫妄迷霧在擊殺稀有怪物時會暫停1秒",
+   "擊殺區域中稀有怪物會使譫妄之鏡的計時器暫停1秒",
+   "擊殺你地圖內的稀有怪物會使譫妄之鏡的計時器暫停1秒"
+  ],
+  "The first # unearthed Runic Monsters will be Rare Monsters in Map": [
+   "地圖中首名出土的符文怪物會是稀有怪物",
+   "地圖中前#名出土的符文怪物會是稀有怪物"
+  ],
+  "Unique Monsters have # additional Rare Modifier": [
+   "傳奇怪物會擁有#個額外的詞綴",
+   "你地圖內的傳奇怪物會擁有#個額外的詞綴"
+  ],
+  "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht": [
+   "增加#%不穩定裂痕包含烈許的統領．弗倫的機率",
+   "增加#%地圖內的不穩定裂痕含有烈許的統領．弗倫的機率"
+  ],
+  "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised": [
+   "不穩定裂痕在穩定後會生成#名額外稀有怪物",
+   "地圖內的不穩定裂痕會在穩定後生成#名額外稀有怪物",
+   "不穩定裂痕在穩定後會生成一名額外稀有怪物",
+   "地圖內的不穩定裂痕會在穩定後生成一名額外稀有怪物"
+  ],
+  "Verisium Remnants have +#% chance to add an additional Runic Modifier in Map": [
+   "有#%機率額外添加一個符文詞綴",
+   "地圖中的維里西姆遺物擁有+#%機率添加一條額外符文詞綴",
+   "地圖中的維里西姆遺物擁有#%機率添加一條額外符文詞綴"
+  ],
+  "Wombgifts have #% chance to drop one Level higher in Map": [
+   "有#%機率掉落高一等級的胎贈",
+   "地圖內有#%機率掉落高一等級的胎贈"
+  ]
  },
  "gems": {
   "Abiding Hex": "永久咒術",

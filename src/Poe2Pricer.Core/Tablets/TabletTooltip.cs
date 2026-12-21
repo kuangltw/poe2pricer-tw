@@ -52,13 +52,15 @@ public static partial class TabletTooltip
             return null;
         string titleLine = lines[title].Trim();
         string titleKey = WaystoneMods.KeyOf(titleLine);
-        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name) || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de));
+        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name) || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de))
+            || (TabletMods.Chinese(kind) is { } zh && titleKey == WaystoneMods.KeyOf(zh));
         string name = baseOnly && title > 0 ? lines[title - 1].Trim() : titleLine;
         int? uses = null, itemLevel = null;
         var mods = new List<TabletModReading>();
         var unread = new List<string>();
         bool ended = false, unidentified = false;
-        string implicitKey = WaystoneMods.KeyOf(kind.Implicit[0]), implicitKeyDe = WaystoneMods.KeyOf((kind.ImplicitDe ?? kind.Implicit)[0]);
+        string implicitKey = WaystoneMods.KeyOf(kind.Implicit[0]), implicitKeyDe = WaystoneMods.KeyOf((kind.ImplicitDe ?? kind.Implicit)[0]),
+            implicitKeyZh = WaystoneMods.KeyOf(ChineseNames.Line(kind.Implicit[0]) ?? kind.Implicit[0]);
         bool afterImplicit = false;
         foreach (var raw in lines.Skip(title + 1))
         {
@@ -82,16 +84,23 @@ public static partial class TabletTooltip
                 continue;
             }
             if (key.StartsWith("canbeusedinapersonalmapdevice") || key.StartsWith("modifierstoamap")
-                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte"))
+                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte")
+                || key.StartsWith("可以使用於個人的地圖裝置"))
             {
                 ended = true;
                 break;
             }
             // "Tablet: Item Level 81", German "Tafel: Gegenstandsstufe 81".
-            if (key.StartsWith("tablet") || key.StartsWith("tafel"))
+            if (key.StartsWith("tablet") || key.StartsWith("tafel") || key.StartsWith("碑牌"))
             {
                 if (ItemLevel().Match(line) is { Success: true } level)
                     itemLevel = int.Parse(level.Groups[1].Value);
+                continue;
+            }
+            // The Chinese "剩餘10次使用次數" (or "剩餘10次使用") holds the number inside.
+            if (ChineseUses().Match(line) is { Success: true } chineseLeft)
+            {
+                uses = int.Parse(chineseLeft.Groups[1].Value);
                 continue;
             }
             if (UsesLeft().Match(line) is { Success: true } left && (Near(key, "usesremaining") || Near(key, "nutzungenubrig")))
@@ -99,7 +108,7 @@ public static partial class TabletTooltip
                 uses = int.Parse(left.Groups[1].Value);
                 continue;
             }
-            if (Near(key, implicitKey) || Near(key, implicitKeyDe))
+            if (Near(key, implicitKey) || Near(key, implicitKeyDe) || Near(key, implicitKeyZh))
             {
                 afterImplicit = true;
                 continue;
@@ -126,7 +135,8 @@ public static partial class TabletTooltip
     private static bool Near(string key, string expected) =>
         Math.Abs(key.Length - expected.Length) <= WaystoneMods.Tolerance(expected.Length) && TitleReader.Distance(key, expected) <= WaystoneMods.Tolerance(expected.Length);
 
-    [GeneratedRegex(@"^\s*(IMPLICIT|IMPLIZIT|PREFIX|SUFFIX|PR\w?FIX)\b\s*", RegexOptions.IgnoreCase)]
+    // The Chinese labels with Alt held ("固定", "前綴", "後綴"), when the OCR joins them to the line.
+    [GeneratedRegex(@"^\s*(?:(IMPLICIT|IMPLIZIT|PREFIX|SUFFIX|PR\w?FIX)\b|固定|前綴|後綴)\s*", RegexOptions.IgnoreCase)]
     private static partial Regex Affix();
 
     [GeneratedRegex(@"\s*[—–-]+\s*Unscalable(\s*Value)?\s*$", RegexOptions.IgnoreCase)]
@@ -139,6 +149,9 @@ public static partial class TabletTooltip
     // on its letters.
     [GeneratedRegex(@"^\s*(\d{1,2})\b")]
     private static partial Regex UsesLeft();
+
+    [GeneratedRegex(@"剩餘\s*(\d{1,2})\s*次")]
+    private static partial Regex ChineseUses();
 
     [GeneratedRegex(@"^\W*(\d{1,2})\W*$")]
     private static partial Regex BareNumber();

@@ -19,11 +19,12 @@ public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min
 
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
 
-    // The line as the Traditional Chinese client writes it (ChineseNames.Line), null without one.
-    public string? KeyZh { get; } = ChineseNames.Line(Text) is { } zh ? WaystoneMods.KeyOf(zh) : null;
+    // The line as the Traditional Chinese client writes it, in each of its wordings
+    // (ChineseNames.Variants).
+    public string[] KeysZh { get; } = ChineseNames.Variants(Text).Select(WaystoneMods.KeyOf).Distinct().ToArray();
 
     // Every wording an OCR line is compared with.
-    public string[] Keys => KeyZh is null ? [Key, KeyDe] : [Key, KeyDe, KeyZh];
+    public string[] Keys => [Key, KeyDe, .. KeysZh];
 
     public override string ToString() => Text;
 }

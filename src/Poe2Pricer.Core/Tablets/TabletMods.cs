@@ -26,6 +26,11 @@ public sealed record TabletMod(string Kind, string? Tablet, string Text, string 
     // The line as the German client writes it (WaystoneMod.KeyDe).
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
 
+    // The line as the Traditional Chinese client writes it (WaystoneMod.KeysZh).
+    public string[] KeysZh { get; } = ChineseNames.Variants(Text).Select(WaystoneMods.KeyOf).Distinct().ToArray();
+
+    public string[] Keys => [Key, KeyDe, .. KeysZh];
+
     // The same thing said twice: a generic prefix ("Map contains an additional Essence") and
     // an Overseer suffix ("Map contains # additional Essences") have different stats and
     // trade ids, and on an Overseer Tablet the line at 1 reads like the prefix. A profile
@@ -111,15 +116,41 @@ public static partial class TabletMods
             if (Kinds.FirstOrDefault(k => k.De is { } de && WaystoneMods.KeyOf(de.Split(' ', '-')[0]) == word) is { } kind)
                 return kind;
         }
-        return null;
+        return ChineseKind(line);
     }
 
     public static bool IsTitle(string line) => KindOf(line) is not null;
 
     // The mod of this kind an OCR line stands for, as WaystoneMods.Match: nearest key within
     // the tolerance, letters only.
+    // A twin pair the Chinese client words alike ("區域含有#個額外精髓" for both "an additional
+    // Essence" and "# additional Essences") ties, which leaves the line unread: then the
+    // wording with the number is taken, its value read from the line (one for the other twin).
     public static (TabletMod Mod, int Distance)? Match(string line, TabletKind kind) =>
-        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => [m.Key, m.KeyDe]);
+        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => m.Keys)
+        ?? WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind).Where(m => m.Twin is null || m.HasValue), m => m.Keys)
+        // Two lines the Chinese client words exactly alike ("Azmeri Spirit", "Azmeri Spirits"):
+        // the first of them.
+        ?? WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind).DistinctBy(m => m.KeysZh.Length > 0 ? string.Join("|", m.KeysZh) : m.Text), m => m.Keys);
+
+    // The kind's name in the Traditional Chinese client ("神廟碑牌"), null without one.
+    public static string? Chinese(TabletKind kind) => ChineseNames.Name(kind.Name);
+
+    // A Chinese title: the line holds a kind's name ("高架的神廟碑牌"), or one character of the
+    // two before "碑牌" off (the OCR), when that fits one kind only. Not "碑牌: 物品等級 80",
+    // which has nothing before "碑牌".
+    private static TabletKind? ChineseKind(string line)
+    {
+        string key = WaystoneMods.KeyOf(line);
+        int at = key.IndexOf("碑牌", StringComparison.Ordinal);
+        if (at < 2)
+            return null;
+        if (Kinds.FirstOrDefault(k => Chinese(k) is { } zh && key.Contains(zh, StringComparison.Ordinal)) is { } named)
+            return named;
+        string stem = key[(at - 2)..at];
+        var near = Kinds.Where(k => Chinese(k) is { Length: 4 } zh && TitleReader.Distance(stem, zh[..2]) <= 1).ToArray();
+        return near.Length == 1 ? near[0] : null;
+    }
 
     [GeneratedRegex(@"\b(Abyss|Breach|Delirium|Expedition|Irradiated|Overseer|Ritual|Temple)\W{1,3}Tablet\b", RegexOptions.IgnoreCase)]
     private static partial Regex Title();

@@ -25,24 +25,30 @@ public static class TabletSearch
     public static IReadOnlyList<string> PoolDe { get; } =
         [.. LabelsDe, .. TabletMods.Kinds.Select(k => k.De ?? k.Name), .. TabletMods.Kinds.Select(k => (k.ImplicitDe ?? k.Implicit)[0]), .. TabletMods.All.Select(m => m.De ?? m.Text)];
 
-    // The Traditional Chinese client's words: the kinds' names ("裂痕碑牌") and the mod lines from
-    // ChineseNames; its label lines and implicits are not known yet (no tablet tooltip of the
-    // Chinese client seen), the English ones stand in the pool for them. Uses: null, the line's
-    // wording not known — a minimum of uses is left out of the search.
-    public static readonly string[] LabelsZh = ["碑牌", .. Labels[1..]];
+    // The Traditional Chinese client's words, as its tooltip of 21.12.2026 wrote them ("碑牌:
+    // 物品等級 80", "剩餘10次使用次數", the closing line); the kinds' names ("神廟碑牌"), implicits
+    // and mod lines from ChineseNames. The uses line has the number inside ("剩餘#次使用", some
+    // kinds add "次數"): its term is built apart (Build).
+    public static readonly string[] LabelsZh =
+    [
+        "碑牌", "碑牌: 物品等級 #", "剩餘#次使用次數", "可以使用於個人的地圖裝置來增加地圖的詞綴。",
+    ];
 
     private static string KindZh(TabletKind k) => ChineseNames.Name(k.Name) ?? k.Name;
+
+    private static string ImplicitZh(TabletKind k) => ChineseNames.Line(k.Implicit[0]) ?? k.Implicit[0];
 
     private static string TextZh(TabletMod m) => ChineseNames.Line(m.Text) ?? m.Text;
 
     public static IReadOnlyList<string> PoolZh { get; } =
-        [.. LabelsZh, .. TabletMods.Kinds.Select(KindZh), .. TabletMods.Kinds.Select(k => k.Implicit[0]), .. TabletMods.All.Select(TextZh)];
+        [.. LabelsZh, .. TabletMods.Kinds.Select(KindZh), .. TabletMods.Kinds.Select(ImplicitZh),
+            .. TabletMods.All.SelectMany(m => ChineseNames.Variants(m.Text) is { Count: > 0 } all ? all : [m.Text]).Distinct()];
 
     private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<TabletKind, string> Kind, Func<TabletKind, string> Implicit, Func<TabletMod, string> Text, string? Uses);
 
     private static readonly Wording English = new(Labels, Pool, k => k.Name, k => k.Implicit[0], m => m.Text, " use"),
         German = new(LabelsDe, PoolDe, k => k.De ?? k.Name, k => (k.ImplicitDe ?? k.Implicit)[0], m => m.De ?? m.Text, " Nutz"),
-        ZhTw = new(LabelsZh, PoolZh, KindZh, k => k.Implicit[0], TextZh, null);
+        ZhTw = new(LabelsZh, PoolZh, KindZh, ImplicitZh, TextZh, null);
 
     private static Wording In(string language) =>
         language == GameLanguage.German ? German : language == GameLanguage.Chinese ? ZhTw : English;
@@ -56,8 +62,9 @@ public static class TabletSearch
         var terms = new List<string>();
         if (profile.KindOf() is { } kind)
             terms.Add(SearchRegex.Quote(w.Kind(kind)));
-        if (profile.UsesMin is { } uses && w.Uses is not null)
-            terms.Add(SearchRegex.Quote("^" + SearchRegex.AtLeast(uses, 10) + w.Uses));
+        if (profile.UsesMin is { } uses)
+            terms.Add(w.Uses is null ? SearchRegex.Quote("剩餘" + SearchRegex.AtLeast(uses, 10) + "次")
+                : SearchRegex.Quote("^" + SearchRegex.AtLeast(uses, 10) + w.Uses));
         var paired = profile.Groups.Paired();
         terms.AddRange(profile.Groups.SearchTerms((r, withMinimum) => r.Mod is { } mod ? Pattern(mod, withMinimum ? r.Min : null, w, withTwin: !paired.Contains(r)) : null));
         return string.Join(" ", terms);
@@ -68,10 +75,12 @@ public static class TabletSearch
     // when the group holds the twin as a row of its own (TabletGroups.Paired).
     private static string Pattern(TabletMod mod, int? minimum, Wording w, bool withTwin)
     {
-        string own = SearchRegex.ModPattern(w.Text(mod), mod.Max, minimum, w.Pool);
+        string Of(TabletMod m, int? min) => w == ZhTw ? SearchRegex.ChinesePattern(m.Text, m.Max, min, w.Pool) : SearchRegex.ModPattern(w.Text(m), m.Max, min, w.Pool);
+        string own = Of(mod, minimum);
         if (!withTwin || mod.Twin is not { } twin || (!twin.HasValue && minimum is > 1))
             return own;
-        return own + "|" + SearchRegex.ModPattern(w.Text(twin), twin.Max, twin.HasValue ? minimum : null, w.Pool);
+        string other = Of(twin, twin.HasValue ? minimum : null);
+        return other == own ? own : own + "|" + other;
     }
 
     // The lines of a tablet's text as the game's search sees them, from a tooltip reading.

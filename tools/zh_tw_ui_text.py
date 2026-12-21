@@ -43,18 +43,22 @@ def main():
     lower_words = re.compile(r"\b(less|reduced|fewer)\b", re.IGNORECASE)
     higher_words = re.compile(r"\b(more|increased)\b", re.IGNORECASE)
 
-    def wording_for(entry, english):
+    # Every wording of that sign, in the entry's order: some lines have several ("增加#%經驗獲得",
+    # "增加#%你地圖內獲得的經驗", "增加#%地圖內所獲取的經驗量" — the tablet tooltip of 21.12.2026
+    # showed the last), and the program reads and searches with all of them ("variants").
+    def wordings_for(entry, english):
         strings = [(m["string"], bool(m.get("negate"))) for m in entry.get("matchers", []) if isinstance(m.get("string"), str)]
-        if not strings:
-            return None
         wanted = ("更少", "減少", "較少") if lower_words.search(english) else ("更多", "增加") if higher_words.search(english) else ()
-        for text, _ in strings:
-            if wanted and any(w in text for w in wanted):
-                return text
-        for text, negate in strings:
-            if not negate:
-                return text
-        return None
+        # Not wordings: English left in the list, a stray "]", two lines in one.
+        strings = [(text, negate) for text, negate in strings if not re.search(r"[A-Za-z\]\n]", text)]
+        found = [text for text, _ in strings if wanted and any(w in text for w in wanted)]
+        if not found:
+            found = [text for text, negate in strings if not negate]
+        return list(dict.fromkeys(found))
+
+    def wording_for(entry, english):
+        found = wordings_for(entry, english)
+        return found[0] if found else None
 
     by_ref, by_trade, by_stat = {}, {}, {}
     for e in stats:
@@ -67,7 +71,7 @@ def main():
             for trade_id in ids:
                 by_trade.setdefault(trade_id, e)
 
-    lines, missing = {}, []
+    lines, variants, missing = {}, {}, []
     for path in ("data/waystones/mods.json", "data/tablets/mods.json"):
         data = json.loads((ROOT / path).read_text(encoding="utf-8"))
         for mod in data["mods"]:
@@ -78,14 +82,31 @@ def main():
                 if wording:
                     # "an additional Shrine": the English line has no number, the shared
                     # Chinese wording has one ("#個額外神殿"); it is one.
+                    all_wordings = wordings_for(entry, text)
                     if "#" not in text:
                         wording = wording.replace("#", "1")
+                        all_wordings = list(dict.fromkeys(w.replace("#", "1") for w in all_wordings))
                     lines[text] = wording
+                    if len(all_wordings) > 1:
+                        variants[text] = all_wordings
                 else:
                     missing.append(text)
 
+    # The kinds' implicit lines ("Adds Vaal Beacons to a Map"): an entry holds the implicit and
+    # the uses line together ("Adds Vaal Beacons to a Map \n# use remaining" →
+    # "在地圖內加入瓦爾烽塔\n剩餘#次使用次數"); the first line of each is the implicit's wording.
+    kinds = json.loads((ROOT / "data/tablets/mods.json").read_text(encoding="utf-8"))["kinds"]
+    for kind in kinds:
+        implicit = kind["implicit"][0]
+        for e in stats:
+            if str(e.get("ref", "")).split("\n")[0].strip() == implicit and e.get("matchers"):
+                lines[implicit] = e["matchers"][0]["string"].split("\n")[0].strip()
+                break
+        else:
+            missing.append(implicit)
+
     names = {}
-    wanted = {k["name"] for k in json.loads((ROOT / "data/tablets/mods.json").read_text(encoding="utf-8"))["kinds"]}
+    wanted = {k["name"] for k in kinds}
     for item in items:
         if item.get("refName") in wanted and item.get("name"):
             names.setdefault(item["refName"], item["name"])
@@ -95,6 +116,7 @@ def main():
         "source": f"ExileAppraiser {PIN[:7]} data/poe2/cmn-Hant (MIT), tools/zh_tw_ui_text.py",
         "names": dict(sorted(names.items())),
         "lines": dict(sorted(lines.items())),
+        "variants": dict(sorted(variants.items())),
     }
     # The item names of the Chinese client by their English names, as data/names/de.json for
     # the German one (GameNames): what the remnant list and omen tooltips are read against.

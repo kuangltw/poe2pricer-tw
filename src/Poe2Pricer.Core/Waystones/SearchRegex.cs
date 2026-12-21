@@ -52,9 +52,28 @@ public static partial class SearchRegex
         "可用於地圖裝置以進入地圖。每個換界石只能被使用一次。",
     ];
 
-    public static IReadOnlyList<string> PoolZh { get; } = [.. LabelsZh, .. WaystoneMods.All.Select(Chinese)];
+    public static IReadOnlyList<string> PoolZh { get; } = [.. LabelsZh, .. WaystoneMods.All.SelectMany(m => Wordings(m.Text))];
 
     private static string Chinese(WaystoneMod m) => ChineseNames.Line(m.Text) ?? m.Text;
+
+    // A Chinese line's wordings (ChineseNames.Variants), the English text without one.
+    private static IReadOnlyList<string> Wordings(string english) => ChineseNames.Variants(english) is { Count: > 0 } all ? all : [english];
+
+    // The pattern of a mod for the Chinese client: one per wording, joined by "|" (the same
+    // pattern only once), each unique against the pool without the mod's own wordings — they
+    // say the same thing.
+    public static string ChinesePattern(string english, int? max, int? minimum, IReadOnlyList<string> pool)
+    {
+        // With a minimum above one, only wordings that hold the number ("區域含有1個額外精髓",
+        // "生成一名額外稀有怪物" say one); at one they are what the game shows.
+        var own = Wordings(english);
+        if (minimum is > 1 && english.Contains('#') && own.Where(t => t.Contains('#')).ToArray() is { Length: > 0 } numbered)
+            own = numbered;
+        var others = OthersOf.GetOrAdd((english, pool), key => key.Pool.Except(Wordings(key.English)).ToArray());
+        return string.Join("|", own.Select(t => ModPattern(t, max, minimum, others)).Distinct());
+    }
+
+    private static readonly ConcurrentDictionary<(string English, IReadOnlyList<string> Pool), IReadOnlyList<string>> OthersOf = new();
 
     // What one language of the client brings: its labels, its pool, a mod's template in it.
     private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<WaystoneMod, string> Text);
@@ -99,7 +118,9 @@ public static partial class SearchRegex
         else if (profile.Corrupted == CorruptedChoice.No)
             terms.Add("!" + corrupted);
 
-        terms.AddRange(profile.Groups.SearchTerms((r, withMinimum) => r.Mod is { } mod ? ModPattern(w.Text(mod), mod.Max, withMinimum ? r.Min : null, w.Pool) : null));
+        terms.AddRange(profile.Groups.SearchTerms((r, withMinimum) => r.Mod is not { } mod ? null
+            : w == ZhTw ? ChinesePattern(mod.Text, mod.Max, withMinimum ? r.Min : null, w.Pool)
+            : ModPattern(w.Text(mod), mod.Max, withMinimum ? r.Min : null, w.Pool)));
         return string.Join(" ", terms);
     }
 

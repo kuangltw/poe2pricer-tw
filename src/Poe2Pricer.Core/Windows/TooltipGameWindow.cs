@@ -195,6 +195,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             titleLines = Lines(await Pipeline.TitlesFor(language).ReadLinesAsync(bgr, titleArea)).Select(RemnantReader.Joined).ToArray();
             whole = string.Join(" ", titleLines);
             waystone = titleLines.Any(WaystoneTooltip.IsTitle) || WaystoneTooltip.IsTitle(whole);
+            tablet = !waystone && (titleLines.Any(TabletTooltip.IsTitle) || TabletTooltip.IsTitle(whole));
         }
         if (!waystone && !tablet)
         {
@@ -206,8 +207,6 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             }
             return null;
         }
-        // A Chinese tablet's lines are not known yet: its tooltip is read as before.
-        chinese = chinese && waystone;
         var body = new Rect(box.X, box.Y, width, Px(Tune.BodyHeight, popup));
         var readings = new List<OcrLine[]>();
         foreach (var prep in new[] { TextPrep.Binarised, TextPrep.Plain, TextPrep.Undimmed })
@@ -237,12 +236,12 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         else
         {
             TabletReading? reading = null;
-            foreach (var parsed in texts.Select(TabletTooltip.Parse))
+            foreach (var parsed in texts.Select(t => TabletTooltip.Parse(t) ?? (chinese ? TabletTooltip.Parse([.. titleLines, .. t]) : null)))
                 if (parsed is not null)
                     reading = reading is null ? parsed : parsed.Kind == reading.Kind ? reading.Merge(parsed) : reading;
             if (reading is null)
                 return null;
-            if (reading.Mods.Any(m => m.Mod.HasValue && m.Value is null))
+            if (!chinese && reading.Mods.Any(m => m.Mod.HasValue && m.Value is null))
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
