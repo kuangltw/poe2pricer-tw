@@ -519,6 +519,33 @@ public static class Program
         };
         tray.OpenSettings += () => { window.Show(); window.Activate(); };
         model.Quit += () => app.Shutdown();
+        // A build staged beside the program: its button, looked for now and every ten seconds.
+        // The click starts the installer, which waits for the end, and ends the program.
+        var staged = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        // A build newly staged is named in the tray as well; a click there is the button's.
+        staged.Tick += (_, _) =>
+        {
+            bool was = model.LocalUpdateReady;
+            model.LocalUpdateReady = LocalUpdate.Ready;
+            if (!was && model.LocalUpdateReady)
+                tray.Notify(Texts.Get("LocalUpdateReadyTray"), () => app.Dispatcher.BeginInvoke(() => model.LocalUpdateCommand.Execute(null)));
+        };
+        staged.Start();
+        model.LocalUpdateReady = LocalUpdate.Ready;
+        bool updatingLocally = false;
+        model.LocalUpdate += () =>
+        {
+            if (updatingLocally || !LocalUpdate.Ready)
+                return;
+            if (!LocalUpdate.Start(FileLog.Write))
+            {
+                Told(StatusMessage.Error(Texts.Get("LocalUpdateFailed")));
+                return;
+            }
+            // Ended as by "Exit": the tray icon goes with the program's normal end.
+            updatingLocally = true;
+            app.Shutdown();
+        };
         // The outcome of a load the user waits for; a load replaced by another league says nothing.
         void Report(Task<PriceBook> load) =>
             _ = load.ContinueWith(t =>

@@ -909,4 +909,13 @@ What GGG has said about third-party tools, with the sources, and what that means
   <data name="RunesNotSaved" xml:space="preserve">
     <value>The rune classes could not be written: {0}</value>
   </data>
+  <data name="LocalUpdate" xml:space="preserve">
+    <value>Update &amp; restart</value>
+  </data>
+  <data name="LocalUpdateFailed" xml:space="preserve">
+    <value>The new build could not be installed: the installer did not start (see the log).</value>
+  </data>
+  <data name="LocalUpdateReadyTray" xml:space="preserve">
+    <value>A new build is ready. Click to update and restart poe2pricer.</value>
+  </data>
 </root>

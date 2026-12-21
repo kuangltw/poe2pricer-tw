@@ -912,4 +912,13 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Die Runen-Klassen konnten nicht geschrieben werden: {0}</value>
   </data>
+  <data name="LocalUpdate" xml:space="preserve">
+    <value>Aktualisieren &amp; neu starten</value>
+  </data>
+  <data name="LocalUpdateFailed" xml:space="preserve">
+    <value>Der neue Build konnte nicht installiert werden: das Installationsprogramm startete nicht (siehe Log).</value>
+  </data>
+  <data name="LocalUpdateReadyTray" xml:space="preserve">
+    <value>Ein neuer Build ist bereit. Klicken, um zu aktualisieren und poe2pricer neu zu starten.</value>
+  </data>
 </root>

@@ -907,4 +907,13 @@ GGG 對第三方工具說過什麼（附出處），以及這對本程式代表�
   <data name="RunesNotSaved" xml:space="preserve">
     <value>無法寫入符文類別：{0}</value>
   </data>
+  <data name="LocalUpdate" xml:space="preserve">
+    <value>更新並重新啟動</value>
+  </data>
+  <data name="LocalUpdateFailed" xml:space="preserve">
+    <value>無法安裝新版：安裝程式沒有啟動（詳見記錄檔）。</value>
+  </data>
+  <data name="LocalUpdateReadyTray" xml:space="preserve">
+    <value>新版已準備好，按這裡即可更新並重新啟動 poe2pricer。</value>
+  </data>
 </root>

@@ -163,6 +163,22 @@ public sealed class MainViewModel : ObservableObject
 
     public event Action? Quit;
 
+    // A build staged beside the program (Core.LocalUpdate): its button shows, and a click asks
+    // about profiles not saved as "Exit" does, then installs it and starts the program again.
+    private bool localUpdateReady;
+    public bool LocalUpdateReady
+    {
+        get => localUpdateReady;
+        set => SetProperty(ref localUpdateReady, value);
+    }
+    public IRelayCommand LocalUpdateCommand => localUpdateCommand ??= new RelayCommand(() =>
+    {
+        if (Waystones.Quitting() && Tablets.Quitting())
+            LocalUpdate?.Invoke();
+    });
+    private IRelayCommand? localUpdateCommand;
+    public event Action? LocalUpdate;
+
     // The status line: its text and what it says about the program (the dot before it, red
     // text for an error). May be set from any thread: the overlay control reports from its own.
     public void Report(StatusMessage message)

@@ -934,4 +934,13 @@
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Не удалось записать классы рун: {0}</value>
   </data>
+  <data name="LocalUpdate" xml:space="preserve">
+    <value>Обновить и перезапустить</value>
+  </data>
+  <data name="LocalUpdateFailed" xml:space="preserve">
+    <value>Не удалось установить новую сборку: установщик не запустился (см. журнал).</value>
+  </data>
+  <data name="LocalUpdateReadyTray" xml:space="preserve">
+    <value>Новая сборка готова. Нажмите, чтобы обновить и перезапустить poe2pricer.</value>
+  </data>
 </root>

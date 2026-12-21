@@ -198,6 +198,9 @@
       <Button DockPanel.Dock="Left" Content="{views:Text Exit}" Command="{Binding QuitCommand}" Style="{StaticResource PlainButton}" Margin="0"/>
       <!-- The guide shipped with the program, in the browser. -->
       <Button DockPanel.Dock="Left" Content="{views:Text Help}" Click="OpenGuide" Style="{StaticResource PlainButton}" Margin="10,0,0,0"/>
+      <!-- Only while a build is staged beside the program (LocalUpdate). -->
+      <Button DockPanel.Dock="Left" Content="{views:Text LocalUpdate}" Command="{Binding LocalUpdateCommand}" Style="{StaticResource PlainButton}" Margin="10,0,0,0"
+              Visibility="{Binding LocalUpdateReady, Converter={StaticResource Visible}}"/>
       <Button DockPanel.Dock="Right" Content="{views:Text Save}" Command="{Binding Settings.SaveCommand}" Style="{StaticResource SaveButton}"/>
       <!-- A dot in the colour of what the line says: green — loaded, saved; red — an error or
            a refused input, then the text is red too; grey otherwise. -->
