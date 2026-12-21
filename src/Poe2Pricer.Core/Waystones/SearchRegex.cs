@@ -41,12 +41,28 @@ public static partial class SearchRegex
 
     public static IReadOnlyList<string> PoolDe { get; } = [.. LabelsDe, .. WaystoneMods.All.Select(m => m.De ?? m.Text)];
 
+    // The Traditional Chinese client's words, as its tooltip of 21.12.2026 wrote them ("換界石
+    // （階級 15）", "可用的復活數: 1", "物品稀有度: +14%"); the pack size's label was not on it
+    // (WaystoneTooltip). The mod lines from ChineseNames.Line.
+    public static readonly string[] LabelsZh =
+    [
+        "換界石（階級 #）", "可用的復活數: #", "物品稀有度: +#%", "怪物群大小: +#%", "怪物稀有度: +#%",
+        "怪物效能: +#%", "換界石掉落機率: +#%", "已汙染",
+        "可用於地圖裝置以進入地圖。每個換界石只能被使用一次。",
+    ];
+
+    public static IReadOnlyList<string> PoolZh { get; } = [.. LabelsZh, .. WaystoneMods.All.Select(Chinese)];
+
+    private static string Chinese(WaystoneMod m) => ChineseNames.Line(m.Text) ?? m.Text;
+
     // What one language of the client brings: its labels, its pool, a mod's template in it.
     private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<WaystoneMod, string> Text);
 
-    private static readonly Wording English = new(Labels, Pool, m => m.Text), German = new(LabelsDe, PoolDe, m => m.De ?? m.Text);
+    private static readonly Wording English = new(Labels, Pool, m => m.Text), German = new(LabelsDe, PoolDe, m => m.De ?? m.Text),
+        ZhTw = new(LabelsZh, PoolZh, Chinese);
 
-    private static Wording In(string language) => language == GameLanguage.German ? German : English;
+    private static Wording In(string language) =>
+        language == GameLanguage.German ? German : language == GameLanguage.Chinese ? ZhTw : English;
 
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
@@ -63,14 +79,17 @@ public static partial class SearchRegex
         // lines in a mixed tab too (review before 1.2.0). A minimum above the maximum counts as
         // the other way round.
         int low = profile.TierMin ?? 1, high = profile.TierMax ?? 16;
-        terms.Add(Quote(NumberAnchor(w.Labels[0], w.Pool) + Range(Math.Min(low, high), Math.Max(low, high)) + @"\)"));
+        // The Chinese title: whether a space stands before the number and which bracket closes
+        // it is not sure, so up to two non-digits before it and one after.
+        terms.Add(w == ZhTw ? @"階級\D{0,2}" + Range(Math.Min(low, high), Math.Max(low, high)) + @"\D"
+            : Quote(NumberAnchor(w.Labels[0], w.Pool) + Range(Math.Min(low, high), Math.Max(low, high)) + @"\)"));
         if (profile.RevivesMin is not null || profile.RevivesMax is not null)
             terms.Add(Quote(NumberAnchor(w.Labels[1], w.Pool) + Range(profile.RevivesMin ?? 0, profile.RevivesMax ?? 9) + "$"));
         foreach (var (label, minimum) in Summary(w.Labels, profile.ItemRarity, profile.PackSize, profile.MonsterRarity, profile.Effectiveness, profile.DropChance))
             if (minimum is { } n)
                 terms.Add(Quote(Fragment(label, w.Pool) + ".*" + AtLeast(n) + "%"));
         // The whole line: "corrupted" stands in other text too.
-        string corrupted = "^" + w.Labels[7].ToLowerInvariant() + "$";
+        string corrupted = w == ZhTw ? "^已[汙污]染$" : "^" + w.Labels[7].ToLowerInvariant() + "$";
         if (profile.Corrupted == CorruptedChoice.Yes)
             terms.Add(corrupted);
         else if (profile.Corrupted == CorruptedChoice.No)
