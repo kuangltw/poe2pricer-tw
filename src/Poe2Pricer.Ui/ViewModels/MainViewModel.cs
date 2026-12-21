@@ -10,7 +10,7 @@ namespace Poe2Pricer.Ui.ViewModels;
 // hold it ("en", "de") and what stands beside the flag ("EN", "DE").
 public sealed record LanguageChoice(string Code)
 {
-    public string Label => Code == "zh-TW" ? "繁中" : Code.ToUpperInvariant();
+    public string Label => Code == "zh-TW" ? "TW" : Code.ToUpperInvariant();
 }
 
 public sealed class MainViewModel : ObservableObject
