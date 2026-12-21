@@ -19,6 +19,12 @@ public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min
 
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
 
+    // The line as the Traditional Chinese client writes it (ChineseNames.Line), null without one.
+    public string? KeyZh { get; } = ChineseNames.Line(Text) is { } zh ? WaystoneMods.KeyOf(zh) : null;
+
+    // Every wording an OCR line is compared with.
+    public string[] Keys => KeyZh is null ? [Key, KeyDe] : [Key, KeyDe, KeyZh];
+
     public override string ToString() => Text;
 }
 
@@ -71,20 +77,24 @@ public static partial class WaystoneMods
         string plain = SlashPerCent().Replace(Plain(line), "$1%");
         foreach (Match m in Number().Matches(plain))
         {
-            bool letterBefore = m.Index > 0 && char.IsLetter(plain[m.Index - 1]);
-            bool letterAfter = m.Index + m.Length < plain.Length && char.IsLetter(plain[m.Index + m.Length]);
+            // Only a Latin word holds a misread digit: a Chinese line writes its number between
+            // characters ("深淵生成3隻額外稀有怪物").
+            bool letterBefore = m.Index > 0 && WordLetter(plain[m.Index - 1]);
+            bool letterAfter = m.Index + m.Length < plain.Length && WordLetter(plain[m.Index + m.Length]);
             if (!(letterBefore && letterAfter))
                 return int.Parse(m.Groups[1].Value);
         }
         return null;
     }
 
+    private static bool WordLetter(char c) => char.IsLetter(c) && c < '\u2E80';
+
     // The mod an OCR line stands for, and how far the OCR went from its text: at most
     // Tolerance of the letters may differ (the Windows OCR turns "have" into "ÅAV€S" and loses
     // a letter here and there, which the letters-only key absorbs for the most part). Among
     // the four "Monsters deal #% of Damage as Extra <element>" lines the nearest wins; a
     // garble would have to hit the element's letters alone to cross over.
-    public static (WaystoneMod Mod, int Distance)? Match(string line) => Nearest(KeyOf(line), All, m => [m.Key, m.KeyDe]);
+    public static (WaystoneMod Mod, int Distance)? Match(string line) => Nearest(KeyOf(line), All, m => m.Keys);
 
     // The item whose text a line's key stands for. First the whole line, within Tolerance of
     // the letters. Failing that, a part of a line: the OCR now and then loses the first words

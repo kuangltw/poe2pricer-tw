@@ -99,7 +99,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         }
         foreach (var box in boxes)
         {
-            var reading = await ReadAsync(frame.Image, box, frame.Popup);
+            var reading = await ReadAsync(frame.Image, box, frame.Popup, frame.Language);
             if (reading is null)
                 continue;
             context.Log($"{reading.What} tooltip at {box.X},{box.Y}: {reading.Title}, {reading.ModCount} mods" + (reading.Unidentified ? ", unidentified" : "") + (reading.UnreadCount > 0 ? $", {reading.UnreadCount} lines unread" : "") + (hosted ? ", with the stash" : inventory is null ? ", no inventory panel" : ""));
@@ -162,8 +162,13 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             return rejected.TryGetValue((box.X, box.Y, width), out double seen) && seen == look;
     }
 
-    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup)
+    // language: the client's. The Chinese client's tooltip is read with the Chinese text
+    // recognition, its lines without the spaces it puts between characters (RemnantReader.Joined);
+    // its title is English while Alt is held (the hotkey's Alt too), Chinese otherwise, so the
+    // English reading of the title comes first and the Chinese one after it.
+    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup, string language = GameLanguage.English)
     {
+        bool chinese = language == GameLanguage.Chinese;
         int width = Math.Min(box.Width, Px(Tune.MaxWidth, popup));
         var titleArea = new Rect(box.X, box.Y, width, Px(Tuning.Titles.TwoLines, popup)).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
         if (titleArea.Width <= 0 || titleArea.Height <= 0)
@@ -184,6 +189,13 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         string whole = string.Join(" ", Lines(title));
         bool waystone = title.Any(l => WaystoneTooltip.IsTitle(l.Text)) || WaystoneTooltip.IsTitle(whole),
             tablet = !waystone && (title.Any(l => TabletTooltip.IsTitle(l.Text)) || TabletTooltip.IsTitle(whole));
+        string[] titleLines = Lines(title);
+        if (!waystone && !tablet && chinese)
+        {
+            titleLines = Lines(await Pipeline.TitlesFor(language).ReadLinesAsync(bgr, titleArea)).Select(RemnantReader.Joined).ToArray();
+            whole = string.Join(" ", titleLines);
+            waystone = titleLines.Any(WaystoneTooltip.IsTitle) || WaystoneTooltip.IsTitle(whole);
+        }
         if (!waystone && !tablet)
         {
             lock (rejecting)
@@ -194,20 +206,25 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             }
             return null;
         }
+        // A Chinese tablet's lines are not known yet: its tooltip is read as before.
+        chinese = chinese && waystone;
         var body = new Rect(box.X, box.Y, width, Px(Tune.BodyHeight, popup));
         var readings = new List<OcrLine[]>();
         foreach (var prep in new[] { TextPrep.Binarised, TextPrep.Plain, TextPrep.Undimmed })
-            readings.Add(await Pipeline.Titles.ReadLinesAsync(bgr, body, prep: prep));
-        var texts = readings.Select(Lines).ToArray();
+            readings.Add(await (chinese ? Pipeline.TitlesFor(language) : Pipeline.Titles).ReadLinesAsync(bgr, body, prep: prep));
+        var texts = readings.Select(Lines).Select(t => chinese ? t.Select(RemnantReader.Joined).ToArray() : t).ToArray();
         if (waystone)
         {
+            // A Chinese body read without its title (an English one, Alt held, may not come out
+            // of the Chinese recognition): the title as read above goes before it.
             WaystoneReading? reading = null;
-            foreach (var parsed in texts.Select(WaystoneTooltip.Parse))
+            foreach (var parsed in texts.Select(t => WaystoneTooltip.Parse(t) ?? (chinese ? WaystoneTooltip.Parse([.. titleLines, .. t]) : null)))
                 if (parsed is not null)
                     reading = reading is null ? parsed : parsed.Tier == reading.Tier ? reading.Merge(parsed) : reading;
             if (reading is null)
                 return null;
-            if (reading.Mods.Any(m => m.Mod.HasValue && m.Value is null))
+            // The glyph reading knows the English and German line layout only.
+            if (!chinese && reading.Mods.Any(m => m.Mod.HasValue && m.Value is null))
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
@@ -399,7 +416,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 context.Log($"{hidden}{Reading.What.ToLowerInvariant()} tooltip gone");
                 return null;
             }
-            var reading = await Kind.ReadAsync(frame.Image, box, frame.Popup);
+            var reading = await Kind.ReadAsync(frame.Image, box, frame.Popup, frame.Language);
             if (reading is null)
             {
                 Fetch?.Cancel.Cancel();

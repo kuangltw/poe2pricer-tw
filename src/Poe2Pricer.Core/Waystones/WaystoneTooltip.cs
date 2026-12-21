@@ -67,7 +67,7 @@ public static partial class WaystoneTooltip
     // "Unidentified" / "Nicht identifiziert" as the OCR may render it, a letter or two off
     // ("Unidentifed", review 08.11.2026): the key within distance 2 of the word.
     public static bool IsUnidentified(string key) =>
-        key.Length >= 9 && (TitleReader.Distance(key, "unidentified") <= 2 || TitleReader.Distance(key, "nichtidentifiziert") <= 2);
+        key == "未鑑定" || key.Length >= 9 && (TitleReader.Distance(key, "unidentified") <= 2 || TitleReader.Distance(key, "nichtidentifiziert") <= 2);
 
     // lines: the tooltip's text lines from top to bottom, as the OCR gives them. null: no
     // waystone title among them.
@@ -108,12 +108,13 @@ public static partial class WaystoneTooltip
                 continue;
             }
             if (key.StartsWith("canbeusedinamapdevice") || key.StartsWith("waystonescanonlybeusedonce")
-                || key.StartsWith("kannineinemkartenapparat") || key.StartsWith("wegsteinekonnennureinmal"))
+                || key.StartsWith("kannineinemkartenapparat") || key.StartsWith("wegsteinekonnennureinmal")
+                || key.StartsWith("可用於地圖裝置") || key.StartsWith("每個換界石只能"))
             {
                 ended = true;
                 break;
             }
-            if (key is "corrupted" or "verderbt")
+            if (key is "corrupted" or "verderbt" or "已汙染" or "已污染")
             {
                 corrupted = true;
                 continue;
@@ -164,15 +165,23 @@ public static partial class WaystoneTooltip
     // gives them).
     private static bool Summary(string line, string key, string[] labels, int minimum, int limit, ref int? value)
     {
-        if (!labels.Any(label => Math.Abs(key.Length - label.Length) <= 2 && TitleReader.Distance(key.Length > label.Length + 2 ? key[..(label.Length + 2)] : key, label) <= 2))
+        if (!labels.Any(label => Near(key, label)))
             return false;
-        int colon = line.IndexOf(':');
+        int colon = line.IndexOfAny([':', '：']);
         string after = PerCent().Replace(colon >= 0 ? line[(colon + 1)..] : line, "$1%").Trim();
         if (SummaryValue().Match(after) is { Success: true } m && int.Parse(m.Groups[1].Value) is var v && v >= minimum && v <= limit)
             value = v;
         else if (minimum == 0 && after.TrimEnd('%') is "O" or "o" or "0")
             value = 0;
         return true;
+    }
+
+    // A label two letters off at most; a Chinese one, a few characters long, one character off
+    // at most ("怪物稀有度" and "物品稀有度" are two apart).
+    private static bool Near(string key, string label)
+    {
+        int off = label.Any(c => c >= '\u2E80') ? 1 : 2;
+        return Math.Abs(key.Length - label.Length) <= off && TitleReader.Distance(key.Length > label.Length + off ? key[..(label.Length + off)] : key, label) <= off;
     }
 
     public const int SummaryLimit = 300, RevivesLimit = 9;
@@ -183,17 +192,20 @@ public static partial class WaystoneTooltip
 
     // The summary labels, English and German ("Wiederbelebungen verfügbar", "Monstergruppengröße",
     // "Monster-Schlagkraft", "Chance auf fallen gelassene Wegsteine").
-    private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe"],
-        Revives = ["revivesavailable", "wiederbelebungenverfugbar"],
-        ItemRarity = ["itemrarity", "gegenstandsseltenheit"],
-        PackSize = ["packsize", "monstergruppengrosse"],
-        MonsterRarity = ["monsterrarity", "monsterseltenheit"],
-        Effectiveness = ["monstereffectiveness", "monsterschlagkraft"],
-        DropChance = ["waystonedropchance", "chanceauffallengelassenewegsteine"];
+    // The Traditional Chinese ones as the client of 21.12.2026 showed them ("怪物等級: 79",
+    // "可用的復活數: 1", "換界石掉落機率: +70%"); the pack size's was not on that tooltip and
+    // is the game's usual wording.
+    private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe", "怪物等級"],
+        Revives = ["revivesavailable", "wiederbelebungenverfugbar", "可用的復活數"],
+        ItemRarity = ["itemrarity", "gegenstandsseltenheit", "物品稀有度"],
+        PackSize = ["packsize", "monstergruppengrosse", "怪物群大小"],
+        MonsterRarity = ["monsterrarity", "monsterseltenheit", "怪物稀有度"],
+        Effectiveness = ["monstereffectiveness", "monsterschlagkraft", "怪物效能"],
+        DropChance = ["waystonedropchance", "chanceauffallengelassenewegsteine", "換界石掉落機率"];
 
-    // "Waystone (Tier 15)", in the German client "Wegstein (Level 15)" — with Alt held the game
-    // writes the English name there too.
-    [GeneratedRegex(@"(?:WAYSTONE\W*T?IER|WEGSTEIN\W*L?EVEL)\s*(\d{1,2})", RegexOptions.IgnoreCase)]
+    // "Waystone (Tier 15)", in the German client "Wegstein (Level 15)", in the Chinese one
+    // "換界石（階級 15）" — with Alt held the game writes the English name there too.
+    [GeneratedRegex(@"(?:WAYSTONE\W*T?IER|WEGSTEIN\W*L?EVEL|換界石\W*階級)\s*(\d{1,2})", RegexOptions.IgnoreCase)]
     private static partial Regex Title();
 
     // "PREFIX"/"SUFFIX" ("PRÄFIX") at the start of a line with Alt held, when the OCR joins the
