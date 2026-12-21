@@ -25,12 +25,27 @@ public static class TabletSearch
     public static IReadOnlyList<string> PoolDe { get; } =
         [.. LabelsDe, .. TabletMods.Kinds.Select(k => k.De ?? k.Name), .. TabletMods.Kinds.Select(k => (k.ImplicitDe ?? k.Implicit)[0]), .. TabletMods.All.Select(m => m.De ?? m.Text)];
 
-    private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<TabletKind, string> Kind, Func<TabletKind, string> Implicit, Func<TabletMod, string> Text, string Uses);
+    // The Traditional Chinese client's words: the kinds' names ("裂痕碑牌") and the mod lines from
+    // ChineseNames; its label lines and implicits are not known yet (no tablet tooltip of the
+    // Chinese client seen), the English ones stand in the pool for them. Uses: null, the line's
+    // wording not known — a minimum of uses is left out of the search.
+    public static readonly string[] LabelsZh = ["碑牌", .. Labels[1..]];
+
+    private static string KindZh(TabletKind k) => ChineseNames.Name(k.Name) ?? k.Name;
+
+    private static string TextZh(TabletMod m) => ChineseNames.Line(m.Text) ?? m.Text;
+
+    public static IReadOnlyList<string> PoolZh { get; } =
+        [.. LabelsZh, .. TabletMods.Kinds.Select(KindZh), .. TabletMods.Kinds.Select(k => k.Implicit[0]), .. TabletMods.All.Select(TextZh)];
+
+    private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<TabletKind, string> Kind, Func<TabletKind, string> Implicit, Func<TabletMod, string> Text, string? Uses);
 
     private static readonly Wording English = new(Labels, Pool, k => k.Name, k => k.Implicit[0], m => m.Text, " use"),
-        German = new(LabelsDe, PoolDe, k => k.De ?? k.Name, k => (k.ImplicitDe ?? k.Implicit)[0], m => m.De ?? m.Text, " Nutz");
+        German = new(LabelsDe, PoolDe, k => k.De ?? k.Name, k => (k.ImplicitDe ?? k.Implicit)[0], m => m.De ?? m.Text, " Nutz"),
+        ZhTw = new(LabelsZh, PoolZh, KindZh, k => k.Implicit[0], TextZh, null);
 
-    private static Wording In(string language) => language == GameLanguage.German ? German : English;
+    private static Wording In(string language) =>
+        language == GameLanguage.German ? German : language == GameLanguage.Chinese ? ZhTw : English;
 
     public static string Build(TabletProfile profile) => Build(profile, GameLanguage.English);
 
@@ -41,7 +56,7 @@ public static class TabletSearch
         var terms = new List<string>();
         if (profile.KindOf() is { } kind)
             terms.Add(SearchRegex.Quote(w.Kind(kind)));
-        if (profile.UsesMin is { } uses)
+        if (profile.UsesMin is { } uses && w.Uses is not null)
             terms.Add(SearchRegex.Quote("^" + SearchRegex.AtLeast(uses, 10) + w.Uses));
         var paired = profile.Groups.Paired();
         terms.AddRange(profile.Groups.SearchTerms((r, withMinimum) => r.Mod is { } mod ? Pattern(mod, withMinimum ? r.Min : null, w, withTwin: !paired.Contains(r)) : null));

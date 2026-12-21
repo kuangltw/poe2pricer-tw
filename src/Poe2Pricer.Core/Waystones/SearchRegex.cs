@@ -43,10 +43,11 @@ public static partial class SearchRegex
 
     // The Traditional Chinese client's words, as its tooltip of 21.12.2026 wrote them ("換界石
     // （階級 15）", "可用的復活數: 1", "物品稀有度: +14%"); the pack size's label was not on it
+    // and is "怪群大小" as the wording lists of the Chinese client's search tools have it
     // (WaystoneTooltip). The mod lines from ChineseNames.Line.
     public static readonly string[] LabelsZh =
     [
-        "換界石（階級 #）", "可用的復活數: #", "物品稀有度: +#%", "怪物群大小: +#%", "怪物稀有度: +#%",
+        "換界石（階級 #）", "可用的復活數: #", "物品稀有度: +#%", "怪群大小: +#%", "怪物稀有度: +#%",
         "怪物效能: +#%", "換界石掉落機率: +#%", "已汙染",
         "可用於地圖裝置以進入地圖。每個換界石只能被使用一次。",
     ];
@@ -79,15 +80,18 @@ public static partial class SearchRegex
         // lines in a mixed tab too (review before 1.2.0). A minimum above the maximum counts as
         // the other way round.
         int low = profile.TierMin ?? 1, high = profile.TierMax ?? 16;
-        // The Chinese title: whether a space stands before the number and which bracket closes
-        // it is not sure, so up to two non-digits before it and one after.
-        terms.Add(w == ZhTw ? @"階級\D{0,2}" + Range(Math.Min(low, high), Math.Max(low, high)) + @"\D"
+        // The Chinese title "換界石（階級 15）": any spaces before the number, a full-width or
+        // plain bracket after it. Not "\D": the game's search found nothing with
+        // "階級\D{0,2}15\D" (the user's test, 21.12.2026).
+        terms.Add(w == ZhTw ? Quote(@"階級\s*" + Range(Math.Min(low, high), Math.Max(low, high)) + "[）)]")
             : Quote(NumberAnchor(w.Labels[0], w.Pool) + Range(Math.Min(low, high), Math.Max(low, high)) + @"\)"));
         if (profile.RevivesMin is not null || profile.RevivesMax is not null)
-            terms.Add(Quote(NumberAnchor(w.Labels[1], w.Pool) + Range(profile.RevivesMin ?? 0, profile.RevivesMax ?? 9) + "$"));
+            terms.Add(Quote((w == ZhTw ? @"可用的復活數\s*[:：]?\s*" : NumberAnchor(w.Labels[1], w.Pool)) + Range(profile.RevivesMin ?? 0, profile.RevivesMax ?? 9) + "$"));
         foreach (var (label, minimum) in Summary(w.Labels, profile.ItemRarity, profile.PackSize, profile.MonsterRarity, profile.Effectiveness, profile.DropChance))
             if (minimum is { } n)
-                terms.Add(Quote(Fragment(label, w.Pool) + ".*" + AtLeast(n) + "%"));
+                // The Chinese pack size in either wording ("怪群大小", "怪物群大小"): the number
+                // follows it, which the map mod "增加30%地圖內的怪物群大小" does not have.
+                terms.Add(Quote((w == ZhTw && label == w.Labels[3] ? "怪物?群大小" : Fragment(label, w.Pool)) + ".*" + AtLeast(n) + "%"));
         // The whole line: "corrupted" stands in other text too.
         string corrupted = w == ZhTw ? "^已[汙污]染$" : "^" + w.Labels[7].ToLowerInvariant() + "$";
         if (profile.Corrupted == CorruptedChoice.Yes)

@@ -193,14 +193,15 @@ public static partial class WaystoneTooltip
     // The summary labels, English and German ("Wiederbelebungen verfügbar", "Monstergruppengröße",
     // "Monster-Schlagkraft", "Chance auf fallen gelassene Wegsteine").
     // The Traditional Chinese ones as the client of 21.12.2026 showed them ("怪物等級: 79",
-    // "可用的復活數: 1", "換界石掉落機率: +70%"); the pack size's was not on that tooltip and
-    // is the game's usual wording.
+    // "可用的復活數: 1", "換界石掉落機率: +70%"); the pack size's was not on that tooltip: both
+    // wordings the Chinese client's search tools list ("怪群大小", "怪物群大小"), and the
+    // effectiveness's other one ("怪物效用").
     private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe", "怪物等級"],
         Revives = ["revivesavailable", "wiederbelebungenverfugbar", "可用的復活數"],
         ItemRarity = ["itemrarity", "gegenstandsseltenheit", "物品稀有度"],
-        PackSize = ["packsize", "monstergruppengrosse", "怪物群大小"],
+        PackSize = ["packsize", "monstergruppengrosse", "怪群大小", "怪物群大小"],
         MonsterRarity = ["monsterrarity", "monsterseltenheit", "怪物稀有度"],
-        Effectiveness = ["monstereffectiveness", "monsterschlagkraft", "怪物效能"],
+        Effectiveness = ["monstereffectiveness", "monsterschlagkraft", "怪物效能", "怪物效用"],
         DropChance = ["waystonedropchance", "chanceauffallengelassenewegsteine", "換界石掉落機率"];
 
     // "Waystone (Tier 15)", in the German client "Wegstein (Level 15)", in the Chinese one
