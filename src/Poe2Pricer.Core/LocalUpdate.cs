@@ -24,6 +24,9 @@ public static class LocalUpdate
     {
         try
         {
+            // The program starts again in the tray; this mark asks the script to bring its
+            // window up, also when a waiter started before the click installs the build.
+            File.WriteAllText(Path.Combine(Beside, "poe2pricer-pending.show"), "");
             var start = new ProcessStartInfo("powershell.exe")
             {
                 UseShellExecute = false,
