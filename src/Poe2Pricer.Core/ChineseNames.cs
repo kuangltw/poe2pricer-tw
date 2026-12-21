@@ -81,6 +81,10 @@ public static class ChineseNames
     // The island by its English name ("Castaway" → "漂流者之所"); null without one.
     public static string? Island(string english) => Expeditions.Value.Islands.GetValueOrDefault(english.Trim());
 
+    // A rumour as the Chinese client writes it, by its English text ("All that glitters..." →
+    // "閃光的未必是金……"); null without one.
+    public static string? Rumour(string english) => Expeditions.Value.Rumours.GetValueOrDefault(english);
+
     // The rumour of an island, as the Chinese client writes it ("閃光的未必是金……"), found by
     // the island's English name: the rumour table names a rumour in its own words, which
     // differ from the game's now and then; the island it hints at does not.

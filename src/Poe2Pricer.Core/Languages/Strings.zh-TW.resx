@@ -857,7 +857,7 @@ GGG 對第三方工具說過什麼（附出處），以及這對本程式代表�
     <value>詞綴「{0}」已不在遊戲的清單中；該列會保持空白。請重新選擇後儲存。</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>遊戲語言為「{0}」：祭祀、倉庫頁、探險殘骸、換界石與碑牌說明框可標價；島嶼傳言尚未支援中文客戶端。</value>
+    <value>遊戲語言為「{0}」：祭祀、倉庫頁、探險殘骸、換界石與碑牌說明框可標價；島嶼傳言為初步支援，尚未在遊戲中實測（顯示「?」時請按 Ctrl+Alt+F 存快照）。</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
     <value>探險（傳言）</value>

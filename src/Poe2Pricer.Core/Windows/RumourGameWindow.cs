@@ -20,7 +20,7 @@ public sealed class RumourGameWindow(Pipeline pipeline) : IGameWindow
     {
         if (Pipeline.Rumours.Locate(frame.Image, popup: frame.Popup) is not { } panel)
             return null;
-        var lines = await Pipeline.Rumours.ReadAsync(frame.Image, panel, context.Rumours, frame.Popup, frame.Language);
+        var lines = await Pipeline.Rumours.ReadAsync(frame.Image, panel, context.Rumours, frame.Popup, frame.Language, Pipeline.TitlesFor(frame.Language));
         var island = Place(frame.Image, panel, lines, opened: true, previous: null, context, out bool tryAgain);
         return new Open(this, panel, lines, RumourReader.Signature(frame.Image, panel), frame.Popup, island, Unplaced: tryAgain);
     }
@@ -186,7 +186,7 @@ public sealed class RumourGameWindow(Pipeline pipeline) : IGameWindow
                 return this with { Island = Kind.Place(frame.Image, panel, Lines, opened: true, previous: null, context, out _), Unplaced = false };
             if (!Stale && Math.Abs(panel.Title.X - Panel.Title.X) <= Tuning.Rumours.SamePlace && Math.Abs(panel.Title.Y - Panel.Title.Y) <= Tuning.Rumours.SamePlace && !RumourReader.Changed(RumourReader.Signature(frame.Image, Panel), Signature))
                 return this;
-            var lines = await Kind.Pipeline.Rumours.ReadAsync(frame.Image, panel, context.Rumours, frame.Popup, frame.Language);
+            var lines = await Kind.Pipeline.Rumours.ReadAsync(frame.Image, panel, context.Rumours, frame.Popup, frame.Language, Kind.Pipeline.TitlesFor(frame.Language));
             context.Log("Rumour window rescanned");
             // Read again while open. The same rows: the same opening at the same island, only
             // the rows are brought up to date — placing it anew could land on another entry

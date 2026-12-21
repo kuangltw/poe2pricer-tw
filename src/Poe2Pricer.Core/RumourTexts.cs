@@ -91,7 +91,37 @@ public static class RumourTexts
     // draws beside the panel (it follows the game's language, not the program window's);
     // null: as the rumour table has them (English).
     public static (string Rumour, string Island)? Shown(string language, string english) =>
-        language == GameLanguage.German && German.TryGetValue(english, out var rumour) ? (rumour, GermanIslands[english]) : null;
+        language == GameLanguage.German && German.TryGetValue(english, out var rumour) ? (rumour, GermanIslands[english])
+        : language == GameLanguage.Chinese && ChineseNames.Rumour(english) is { } zh && All.FirstOrDefault(t => t.Text == english) is { } text
+            ? (zh, ChineseNames.Island(text.Island) ?? text.Island)
+        : null;
+
+    // The English text of a rumour line the Chinese text recognition read ("閃 光 的 未 必 是 金
+    // ……"): its characters alone compared with each Chinese text, a quarter of them off at most
+    // (one at least), and nearer than any other text. null: none, or two alike. The Chinese
+    // client's hand cannot be drawn as the German one is (its font is not known), so its lines
+    // are read as text; a line named so is remembered by its picture (Rumours).
+    public static string? FromChinese(string read)
+    {
+        static string Key(string s) => new(s.Where(c => char.IsLetter(c) && c >= '\u2E80').ToArray());
+        string key = Key(read);
+        if (key.Length < 2)
+            return null;
+        string? best = null;
+        int bestDistance = int.MaxValue, second = int.MaxValue;
+        foreach (var t in All)
+        {
+            if (ChineseNames.Rumour(t.Text) is not { } zh)
+                continue;
+            string k = Key(zh);
+            int d = TitleReader.Distance(key, k);
+            if (d < bestDistance)
+                (second, bestDistance, best) = (bestDistance, d, t.Text);
+            else if (d < second)
+                second = d;
+        }
+        return best is not null && bestDistance <= Math.Max(1, Key(ChineseNames.Rumour(best)!).Length / 4) && bestDistance < second ? best : null;
+    }
 
     // The texts as the client of this language writes them, each with the English text it
     // stands for. A language without texts of its own: the English ones.

@@ -631,10 +631,12 @@ public sealed class RumourReader : IDisposable
     // come back at their place on the picture.
     // language: the language the client runs in — the lines are compared with that language's
     // texts in that language's hand (RumourShapes.SetDrawn).
-    public async Task<RumourLine[]> ReadAsync(Mat bgr, RumourPanel panel, RumourBook book, double popup = GameConfig.StandardPopup, string language = GameLanguage.English)
+    // reader: the text recognition of the client's language (Pipeline.TitlesFor), for the
+    // Chinese client's lines (RumourTexts.FromChinese).
+    public async Task<RumourLine[]> ReadAsync(Mat bgr, RumourPanel panel, RumourBook book, double popup = GameConfig.StandardPopup, string language = GameLanguage.English, TitleReader? reader = null)
     {
         if (popup == GameConfig.StandardPopup)
-            return await ReadStandardAsync(bgr, panel, book, language);
+            return await ReadStandardAsync(bgr, panel, book, language, reader);
         var seen = panel.Panel.Union(panel.Rows).Rect().Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
         if (seen.Width <= 0 || seen.Height <= 0)
             return [];
@@ -646,11 +648,11 @@ public sealed class RumourReader : IDisposable
         var local =
             Find(standard, new Rect(0, 0, standard.Width, standard.Height), GameConfig.StandardPopup)
             ?? Panel((panel.Title.X + panel.Title.Width / 2.0 - seen.X) / popup, (panel.Title.Y + panel.Title.Height / 2.0 - seen.Y) / popup, GameConfig.StandardPopup);
-        var lines = await ReadStandardAsync(standard, local, book, language);
+        var lines = await ReadStandardAsync(standard, local, book, language, reader);
         return lines.Select(l => l with { CenterY = seen.Y + l.CenterY * popup }).ToArray();
     }
 
-    private async Task<RumourLine[]> ReadStandardAsync(Mat bgr, RumourPanel panel, RumourBook book, string language)
+    private async Task<RumourLine[]> ReadStandardAsync(Mat bgr, RumourPanel panel, RumourBook book, string language, TitleReader? reader = null)
     {
         // A drawn line is stored under the game's text, which the table writes a little
         // differently ("Somethin' fishy..." / "Something Fishy").
@@ -664,17 +666,33 @@ public sealed class RumourReader : IDisposable
         // getting a wrong rating.
         if (language != GameLanguage.English)
         {
+            // The Chinese client: its lines read as text, each named by the nearest of them
+            // (RumourTexts.FromChinese); a line without a cut picture is taken as read.
+            var read = language == GameLanguage.Chinese && reader is not null
+                ? (await reader.ReadRegionAsync(bgr, panel.Rows.Rect())).Select(l => (l.CenterY, English: RumourTexts.FromChinese(l.Text))).Where(l => l.English is not null).ToList()
+                : [];
+            var cuts = RumourShapes.Cut(bgr, panel).ToList();
             var named = new List<RumourLine>();
-            foreach (var (centerY, shape) in RumourShapes.Cut(bgr, panel))
+            foreach (var (y, english) in read)
+                if (!cuts.Any(c => Math.Abs(c.CenterY - y) <= Tune.SameLine) && NameOf(english!) is { } readName && book.Entries.FirstOrDefault(e => e.Name == readName) is { } readEntry)
+                {
+                    var readShown = RumourTexts.Shown(language, english!);
+                    named.Add(new(readEntry.Name, y, readEntry, language, readShown?.Rumour, readShown?.Island));
+                }
+            foreach (var (centerY, shape) in cuts)
             {
                 var entry = shapes?.Match(shape, NameOf, language) is { } name ? book.Entries.FirstOrDefault(e => e.Name == name) : null;
+                // Read as text where the pictures know the line not yet.
+                if (entry is null && read.Where(l => Math.Abs(l.CenterY - centerY) <= Tune.SameLine).OrderBy(l => Math.Abs(l.CenterY - centerY)).Select(l => l.English).FirstOrDefault() is { } english
+                    && NameOf(english) is { } textName)
+                    entry = book.Entries.FirstOrDefault(e => e.Name == textName);
                 if (entry is not null)
                     shapes!.Learn(entry.Name, shape);
                 // What the game calls the rumour and its island in this language.
                 var shown = entry is null ? null : RumourTexts.All.Where(t => NameOf(t.Text) == entry.Name).Select(t => RumourTexts.Shown(language, t.Text)).FirstOrDefault();
                 named.Add(new(entry?.Name ?? "", centerY, entry, language, shown?.Rumour, shown?.Island));
             }
-            return named.ToArray();
+            return named.OrderBy(l => l.CenterY).ToArray();
         }
         var seen = (shapes is null ? [] : RumourShapes.Cut(bgr, panel))
             .Select(c => (c.CenterY, c.Shape, Entry: shapes!.Match(c.Shape, NameOf, language) is { } name ? book.Entries.FirstOrDefault(e => e.Name == name) : null))
