@@ -123,8 +123,10 @@ public sealed partial class RemnantReader : IDisposable
         return rows.OrderBy(r => r.CenterY).ToArray();
     }
 
-    // The count before a Chinese name: no space needed after the "x".
-    [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzSsB]{1,3})\s*[xX×]\s*(\S.+)$")]
+    // The count before a Chinese name: no space needed after the "x". The Chinese recognition
+    // reads the "x" now and then as a character of its own script: the bopomofo "ㄨ" ("3 ㄨ玻璃彈珠",
+    // diagnosis of 21.12.2026), "乂", or a full-width or Cyrillic "x".
+    [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzSsB]{1,3})\s*[xX×ㄨ乂ｘＸхХ]\s*(\S.+)$")]
     private static partial Regex ChineseRowPattern();
 
     // Windows' Chinese recognition writes a space between every two characters ("高 階 蛻 變 石"):
