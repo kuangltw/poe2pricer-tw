@@ -16,6 +16,7 @@ Writes data/names/zh-TW-ui.json and prints the lines it could not word.
 
 import json
 import pathlib
+import re
 import urllib.request
 
 PIN = "b87009cc0816476c45106b4337e7cddfef3f3865"
@@ -33,23 +34,38 @@ def main():
     stats = ndjson("stats.ndjson")
     items = ndjson("items.ndjson")
 
-    def first_wording(entry):
-        for m in entry.get("matchers", []):
-            if isinstance(m.get("string"), str) and not m.get("negate"):
-                return m["string"]
+    # Each entry lists the Chinese wordings of both signs ("更多"/"更少", "增加"/"減少"), and its
+    # "negate" flag does not say which is which the same way for every entry ("#% less effect of
+    # Curses on Monsters" comes with "更多效果" unflagged): the wording is chosen by what the
+    # English line says. A "less", "reduced" or "fewer" line takes the first wording that says
+    # 更少/減少/較少, a "more" or "increased" one the first that says 更多/增加; a line with
+    # neither, or an entry without such a wording, the first unflagged one.
+    lower_words = re.compile(r"\b(less|reduced|fewer)\b", re.IGNORECASE)
+    higher_words = re.compile(r"\b(more|increased)\b", re.IGNORECASE)
+
+    def wording_for(entry, english):
+        strings = [(m["string"], bool(m.get("negate"))) for m in entry.get("matchers", []) if isinstance(m.get("string"), str)]
+        if not strings:
+            return None
+        wanted = ("更少", "減少", "較少") if lower_words.search(english) else ("更多", "增加") if higher_words.search(english) else ()
+        for text, _ in strings:
+            if wanted and any(w in text for w in wanted):
+                return text
+        for text, negate in strings:
+            if not negate:
+                return text
         return None
 
     by_ref, by_trade, by_stat = {}, {}, {}
     for e in stats:
-        wording = first_wording(e)
-        if wording is None:
+        if not e.get("matchers"):
             continue
-        by_ref.setdefault(e.get("ref"), wording)
+        by_ref.setdefault(e.get("ref"), e)
         if isinstance(e.get("id"), str):
-            by_stat.setdefault(e["id"], wording)
+            by_stat.setdefault(e["id"], e)
         for ids in (e.get("trade", {}).get("ids", {}) or {}).values():
             for trade_id in ids:
-                by_trade.setdefault(trade_id, wording)
+                by_trade.setdefault(trade_id, e)
 
     lines, missing = {}, []
     for path in ("data/waystones/mods.json", "data/tablets/mods.json"):
@@ -57,7 +73,8 @@ def main():
         for mod in data["mods"]:
             for line in mod["lines"]:
                 text = line["text"]
-                wording = by_ref.get(text) or by_trade.get(line.get("trade")) or by_stat.get(line.get("stat"))
+                entry = by_ref.get(text) or by_trade.get(line.get("trade")) or by_stat.get(line.get("stat"))
+                wording = wording_for(entry, text) if entry else None
                 if wording:
                     # "an additional Shrine": the English line has no number, the shared
                     # Chinese wording has one ("#個額外神殿"); it is one.
