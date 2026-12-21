@@ -65,6 +65,10 @@ public sealed record Settings
     // then the unit traders use (asked for on reddit, 19.10.2026).
     public string PriceUnit { get; init; } = "ex";
 
+    // The size of the rumour card beside the island panel, 1 = as drawn (LabelLayer); larger
+    // for a screen where its small lines are hard to read (a 3840×1080 screen, 22.12.2026).
+    public double RumourCardScale { get; init; } = 1;
+
     // Start with Windows (Autostart); off by default.
     public bool StartWithWindows { get; init; }
 

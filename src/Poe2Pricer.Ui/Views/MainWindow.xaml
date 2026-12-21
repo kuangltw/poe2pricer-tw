@@ -320,7 +320,14 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
               </Grid.RowDefinitions>
+              <!-- The size of the rumour card beside the island panel. -->
+              <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text RumourCardSize}" Style="{StaticResource RowCaption}"/>
+                <ComboBox Width="158" ItemsSource="{Binding RumourCardSizes}" SelectedItem="{Binding RumourCardSize}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipRumourCardSize}"/>
+              </StackPanel>
               <!-- The league as a row like the two below it (caption, list in the field column,
                    the refresh as the small arrow where the info marks stand), 23.10.2026. -->
               <StackPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource Row}">

@@ -943,4 +943,10 @@
   <data name="LocalUpdateReadyTray" xml:space="preserve">
     <value>Новая сборка готова. Нажмите, чтобы обновить и перезапустить poe2pricer.</value>
   </data>
+  <data name="RumourCardSize" xml:space="preserve">
+    <value>Карточка слухов</value>
+  </data>
+  <data name="TipRumourCardSize" xml:space="preserve">
+    <value>Размер карточки рядом с окном острова. Увеличьте, если мелкий текст плохо читается.</value>
+  </data>
 </root>

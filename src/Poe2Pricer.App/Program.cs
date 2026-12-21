@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -225,6 +226,7 @@ public static class Program
             overlay.ExcludeFromCapture(!s.CaptureGameWindow || screen.FellBack);
         }
         ApplyCapture(settings);
+        LabelLayer.CardScale = settings.RumourCardScale;
         Poe2Pricer.Core.WindowCapture.Log = FileLog.Write;
         screen.CaptureFellBack += reason =>
         {
@@ -507,6 +509,7 @@ public static class Program
             gameConfig.Use(s.GameConfigFile);
             engine.Apply(s);
             ApplyCapture(s);
+            LabelLayer.CardScale = s.RumourCardScale;
             Bind(s);
             Autostarted(s);
             if (s.CheckForUpdates && !updatesChecked)
@@ -814,6 +817,8 @@ public static class Program
             else
                 chain.Guess($"guide-{i}", runes);
         }
+        // The rumour card at the size set; POE2PRICER_CARD_SCALE: another (1.5).
+        LabelLayer.CardScale = double.TryParse(Environment.GetEnvironmentVariable("POE2PRICER_CARD_SCALE"), CultureInfo.InvariantCulture, out var cardScale) ? cardScale : settings.RumourCardScale;
         var windows = GameWindows.Standard(pipeline, trade, chain, Console.WriteLine);
         IOpenWindow? open = null;
         // As the overlay does: the first picture is looked at, each further one glanced at and

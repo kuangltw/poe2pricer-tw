@@ -918,4 +918,10 @@ What GGG has said about third-party tools, with the sources, and what that means
   <data name="LocalUpdateReadyTray" xml:space="preserve">
     <value>A new build is ready. Click to update and restart poe2pricer.</value>
   </data>
+  <data name="RumourCardSize" xml:space="preserve">
+    <value>Rumour card</value>
+  </data>
+  <data name="TipRumourCardSize" xml:space="preserve">
+    <value>How large the card beside the island panel is drawn. Larger when its small lines are hard to read.</value>
+  </data>
 </root>

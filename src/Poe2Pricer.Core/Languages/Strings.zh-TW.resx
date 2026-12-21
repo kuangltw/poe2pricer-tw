@@ -564,25 +564,25 @@
     <value>探險</value>
   </data>
   <data name="ExpeditionRumours_one" xml:space="preserve">
-    <value>{0} 則傳言</value>
+    <value>已看過 {0} 則</value>
   </data>
   <data name="ExpeditionRumours_other" xml:space="preserve">
-    <value>{0} 則傳言</value>
+    <value>已看過 {0} 則</value>
   </data>
   <data name="ExpeditionRolls_one" xml:space="preserve">
-    <value>{0} 次重擲</value>
+    <value>換過 {0} 輪</value>
   </data>
   <data name="ExpeditionRolls_other" xml:space="preserve">
-    <value>{0} 次重擲</value>
+    <value>換過 {0} 輪</value>
   </data>
   <data name="ExpeditionProbablyComplete" xml:space="preserve">
-    <value>可能已完整</value>
+    <value>應該都看過了</value>
   </data>
   <data name="OverlayRollHint" xml:space="preserve">
-    <value>在物品欄移動物品可看到更多傳言</value>
+    <value>關閉面板、在物品欄移動任一物品再打開，可換出其他傳言</value>
   </data>
   <data name="ExpeditionComplete" xml:space="preserve">
-    <value>完整</value>
+    <value>全部看過了</value>
   </data>
   <data name="GroupExpeditionTier" xml:space="preserve">
     <value>探險評級權重</value>
@@ -915,5 +915,11 @@ GGG 對第三方工具說過什麼（附出處），以及這對本程式代表�
   </data>
   <data name="LocalUpdateReadyTray" xml:space="preserve">
     <value>新版已準備好，按這裡即可更新並重新啟動 poe2pricer。</value>
+  </data>
+  <data name="RumourCardSize" xml:space="preserve">
+    <value>傳言卡片大小</value>
+  </data>
+  <data name="TipRumourCardSize" xml:space="preserve">
+    <value>島嶼面板旁那張傳言卡片的大小；小字看不清楚時調大。</value>
   </data>
 </root>

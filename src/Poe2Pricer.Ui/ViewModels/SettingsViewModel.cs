@@ -49,6 +49,7 @@ public sealed class SettingsViewModel : ObservableObject
     private string floor;
     private string? unit;
     private string priceUnit;
+    private string rumourCardSize;
     private bool startWithWindows;
     private bool extendedDiagnostics;
     private bool tradeInPerson;
@@ -81,6 +82,7 @@ public sealed class SettingsViewModel : ObservableObject
         // A saved unit the list does not know is shown as none and saved as "ex".
         unit = Units.Contains(settings.FloorUnit) ? settings.FloorUnit : null;
         priceUnit = PriceUnits.Contains(settings.PriceUnit) ? settings.PriceUnit : "ex";
+        rumourCardSize = SizeOf(settings.RumourCardScale);
         Switches = AutoSwitch.All.Select(a => new AutoSwitchViewModel(a, a.Get(settings))).ToArray();
         startWithWindows = settings.StartWithWindows;
         extendedDiagnostics = settings.ExtendedDiagnostics;
@@ -164,6 +166,10 @@ public sealed class SettingsViewModel : ObservableObject
     public IReadOnlyList<string> Units { get; } = ["ex", "chaos", "div"];
     // The unit prices are written in below one divine (Settings.PriceUnit).
     public IReadOnlyList<string> PriceUnits { get; } = ["ex", "chaos"];
+    // The size of the rumour card (Settings.RumourCardScale), in percent.
+    public IReadOnlyList<string> RumourCardSizes { get; } = ["100%", "125%", "150%", "175%", "200%"];
+    private string SizeOf(double scale) => RumourCardSizes.MinBy(s => Math.Abs(ScaleOf(s) - scale))!;
+    private static double ScaleOf(string size) => int.Parse(size.TrimEnd('%')) / 100.0;
     public IReadOnlyList<AutoSwitchViewModel> Switches { get; }
     public IRelayCommand SaveCommand { get; }
     public IRelayCommand ReloadPricesCommand { get; }
@@ -231,6 +237,12 @@ public sealed class SettingsViewModel : ObservableObject
     {
         get => priceUnit;
         set => SetProperty(ref priceUnit, value);
+    }
+
+    public string RumourCardSize
+    {
+        get => rumourCardSize;
+        set => SetProperty(ref rumourCardSize, value);
     }
 
     public bool StartWithWindows
@@ -464,6 +476,7 @@ public sealed class SettingsViewModel : ObservableObject
             FloorValue = floorValue,
             FloorUnit = Unit ?? "ex",
             PriceUnit = PriceUnit,
+            RumourCardScale = ScaleOf(RumourCardSize),
             StartWithWindows = StartWithWindows,
             ExtendedDiagnostics = ExtendedDiagnostics,
             TradeInPerson = TradeInPerson,

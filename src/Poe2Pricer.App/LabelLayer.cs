@@ -250,8 +250,26 @@ public sealed class LabelLayer : FrameworkElement
         double top = rowsTop - pad - above;
         int rotated = island?.Rotated.Length ?? 0;
         double height = pad + above + lines.Length * rowHeight + (rotated > 0 ? 18 + rotated * rowHeight : 0) + pad - 12;
-        // Opposite the side the panel leans to; left when there is room.
-        double x = panel.X - width - 12 >= 0 ? panel.X - width - 12 : panel.Right + 12;
+        // Opposite the side the panel leans to; left when there is room (for the card at the
+        // size set, CardScale).
+        double k = Math.Clamp(CardScale, 1, 3);
+        bool left = panel.X - width * k - 12 >= 0;
+        double x = left ? panel.X - width - 12 : panel.Right + 12;
+        // Larger: grown from its edge at the panel and from the panel's first line, so that it
+        // stays beside the panel and its rows stay at the height of the panel's lines as far as
+        // the size allows.
+        dc.PushTransform(new ScaleTransform(k, k, left ? panel.X - 12 : panel.Right + 12, rowsTop));
+        try
+        {
+            DrawCard();
+        }
+        finally
+        {
+            dc.Pop();
+        }
+
+        void DrawCard()
+        {
         dc.DrawRoundedRectangle(Card, null, new Rect(x, top, width, height), 14, 14);
 
         if (island is { } i)
@@ -314,7 +332,11 @@ public sealed class LabelLayer : FrameworkElement
                 rowY += rowHeight;
             }
         }
+        }
     }
+
+    // The size of the rumour card (Settings.RumourCardScale), set when the settings apply.
+    public static double CardScale { get; set; } = 1;
 
     // The crowned rune of a remnant row: a small black square on the tile's bottom edge with a
     // dot in the colour of the rune's class (Label.Frame) — loot in the program's gold, danger

@@ -921,4 +921,10 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   <data name="LocalUpdateReadyTray" xml:space="preserve">
     <value>Ein neuer Build ist bereit. Klicken, um zu aktualisieren und poe2pricer neu zu starten.</value>
   </data>
+  <data name="RumourCardSize" xml:space="preserve">
+    <value>Gerüchte-Karte</value>
+  </data>
+  <data name="TipRumourCardSize" xml:space="preserve">
+    <value>Wie groß die Karte neben dem Insel-Fenster gezeichnet wird. Größer, wenn ihre kleinen Zeilen schwer zu lesen sind.</value>
+  </data>
 </root>
