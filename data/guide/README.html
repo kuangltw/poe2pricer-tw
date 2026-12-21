@@ -265,9 +265,10 @@ ein graues „&lt;“ statt einer Zahl.</p>
 <span class="ru">Список останков Экспедиции (Runeshape Combinations)</span><span class="de">Relikt-Liste der Expedition (Runenformen-Kombinationen)</span></h3>
 <p class="en">Every reward row gets the price of the whole row: "3x Exalted Orb" is priced as three. When
 the best reward is scrolled out of view, an arrow at the edge of the list points to it. Skill
-rows ("Skill Level 20: …") have no market and get no price. Rows below the price floor show
-nothing.</p>
-<p class="zh">每一列獎勵都會顯示整列的價格：「3x Exalted Orb」會以三顆來計價。當最佳獎勵被捲動到畫面外時，清單邊緣會出現箭頭指向它。技能列（「Skill Level 20: …」）沒有市場行情，因此不顯示價格。低於價格下限的列不會顯示任何內容。</p>
+rows ("Skill Level 20: …", "Support: …") are priced on the trade site: the cheapest listing of
+the gem, uncorrupted, of at least that level. They show "…" first and fill in one after another,
+as fast as the trade site allows. Rows below the price floor show nothing.</p>
+<p class="zh">每一列獎勵都會顯示整列的價格：「3x Exalted Orb」會以三顆來計價。當最佳獎勵被捲動到畫面外時，清單邊緣會出現箭頭指向它。技能列（「技能等級 20：…」「輔助：…」）會到官方交易網站查價：取該寶石未汙染、等級不低於該列的最低掛單。這些列會先顯示「…」，再依交易網站允許的速度陸續補上價格。低於價格下限的列不會顯示任何內容。</p>
 <p class="ru">Для каждой строки наград показывается стоимость всей строки: «3x Exalted Orb» оценивается как три сферы возвышения. Если самая дорогая награда скрыта прокруткой, стрелка у края списка указывает на неё. Строки умений («Skill Level 20: …») не продаются и не получают цену. Строки дешевле заданного порога остаются без подписи.</p>
 <p class="de">Jede Belohnungszeile bekommt den Preis der ganzen Zeile: „3x Exalted Orb“ zählt dreifach. Ist die
 beste Belohnung aus dem Sichtbereich gescrollt, zeigt ein Pfeil am Rand der Liste dorthin.
@@ -881,7 +882,7 @@ Vordergrund ist.</p>
       <code>dism.exe</code>, no scripts.</li>
 </ul>
 <ul class="zh">
-  <li><strong>沒有出現價格。</strong>視窗必須是上述的其中之一；文字類的視窗，遊戲必須使用英文或德文。換界石與碑牌的物品說明框需要開啟即時價格（設定 → 價格與顯示）與自動掃描的「倉庫」開關，或使用 <kbd>Alt</kbd>+<kbd>F</kbd>。請先按一次 <kbd>Alt</kbd>+<kbd>F</kbd>。<code>%LOCALAPPDATA%\poe2pricer\log.txt</code> 中的記錄會說明程式看到了什麼；以「hidden:」開頭的行會指出原因。</li>
+  <li><strong>沒有出現價格。</strong>視窗必須是上述的其中之一；文字類的視窗，遊戲必須使用英文或德文（正體中文客戶端可辨識探險殘骸清單，但換界石、碑牌說明框與島嶼傳言還不行）。換界石與碑牌的物品說明框需要開啟即時價格（設定 → 價格與顯示）與自動掃描的「倉庫」開關，或使用 <kbd>Alt</kbd>+<kbd>F</kbd>。請先按一次 <kbd>Alt</kbd>+<kbd>F</kbd>。<code>%LOCALAPPDATA%\poe2pricer\log.txt</code> 中的記錄會說明程式看到了什麼；以「hidden:」開頭的行會指出原因。</li>
   <li><strong>含 Shift 的快捷鍵在遊戲中無效。</strong>自 Path of Exile 2 1.0 起，Shift 會跳進目前開啟之視窗的搜尋欄。請在設定 → 快捷鍵中選擇不含 Shift 的組合；自 1.6.0 起，診斷的預設按鍵是 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>。</li>
   <li><strong>價格出現得很晚，或遊戲卡頓。</strong>請在設定 → 自動掃描中調大兩個掃描間隔，或取消勾選你不需要的視窗；全部關閉時，<kbd>Alt</kbd>+<kbd>F</kbd> 仍然有效。開啟「僅擷取遊戲視窗」時，每次查看約需 2 毫秒，關閉時則約 8 毫秒。</li>
   <li><strong>錄影中看不到價格，或 NVIDIA app 拒絕錄製桌面。</strong>開啟「僅擷取遊戲視窗」時（Windows 11），價格標籤會成為每段錄影的一部分。在 Windows 10 上，或關閉該開關時，標籤會對擷取隱藏，NVIDIA app 會把它視同受保護的影片：請關閉它的桌面擷取（Alt+Z → 設定 → 影片擷取），只錄製遊戲本身。</li>
