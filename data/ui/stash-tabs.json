@@ -389,6 +389,384 @@
    ]
   },
   {
+   "kind": "Orbs",
+   "template": "stash-orbs-2.png",
+   "categories": [
+    "Currency",
+    "Fragments",
+    "Runes",
+    "Verisium"
+   ],
+   "source": "diagnosis 2026-12-24_072130.png (PoE2 1.0.1 ornate background, keyboard UI, 1918x1000 brought to 1440)",
+   "slots": [
+    {
+     "x": 84.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Orb of Transmutation"
+    },
+    {
+     "x": 165.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Orb of Transmutation"
+    },
+    {
+     "x": 246.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Orb of Transmutation"
+    },
+    {
+     "x": 354.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Orb of Alchemy"
+    },
+    {
+     "x": 444.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Vaal Orb"
+    },
+    {
+     "x": 534.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Orb of Annulment"
+    },
+    {
+     "x": 642.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Lesser Jeweller's Orb"
+    },
+    {
+     "x": 723.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Jeweller's Orb"
+    },
+    {
+     "x": 804.5,
+     "y": 239.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Jeweller's Orb"
+    },
+    {
+     "x": 84.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Orb of Augmentation"
+    },
+    {
+     "x": 165.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Orb of Augmentation"
+    },
+    {
+     "x": 246.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Orb of Augmentation"
+    },
+    {
+     "x": 354.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Orb of Chance"
+    },
+    {
+     "x": 444.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Fracturing Orb"
+    },
+    {
+     "x": 534.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Divine Orb"
+    },
+    {
+     "x": 804.5,
+     "y": 329.5,
+     "w": 70,
+     "h": 70,
+     "name": "Artificer's Orb"
+    },
+    {
+     "x": 84.5,
+     "y": 419.5,
+     "w": 70,
+     "h": 70,
+     "name": "Regal Orb"
+    },
+    {
+     "x": 165.5,
+     "y": 419.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Regal Orb"
+    },
+    {
+     "x": 246.5,
+     "y": 419.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Regal Orb"
+    },
+    {
+     "x": 399.5,
+     "y": 419.5,
+     "w": 70,
+     "h": 70,
+     "name": "Mirror of Kalandra"
+    },
+    {
+     "x": 489.5,
+     "y": 419.5,
+     "w": 70,
+     "h": 70,
+     "name": "Hinekora's Lock"
+    },
+    {
+     "x": 624.5,
+     "y": 446.5,
+     "w": 70,
+     "h": 70,
+     "name": "Arcanist's Etcher"
+    },
+    {
+     "x": 714.5,
+     "y": 446.5,
+     "w": 70,
+     "h": 70,
+     "name": "Armourer's Scrap"
+    },
+    {
+     "x": 804.5,
+     "y": 446.5,
+     "w": 70,
+     "h": 70,
+     "name": "Blacksmith's Whetstone"
+    },
+    {
+     "x": 84.5,
+     "y": 509.5,
+     "w": 70,
+     "h": 70,
+     "name": "Exalted Orb"
+    },
+    {
+     "x": 165.5,
+     "y": 509.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Exalted Orb"
+    },
+    {
+     "x": 246.5,
+     "y": 509.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Exalted Orb"
+    },
+    {
+     "x": 714.5,
+     "y": 536.5,
+     "w": 70,
+     "h": 70,
+     "name": "Glassblower's Bauble"
+    },
+    {
+     "x": 804.5,
+     "y": 536.5,
+     "w": 70,
+     "h": 70,
+     "name": "Gemcutter's Prism"
+    },
+    {
+     "x": 84.5,
+     "y": 599.5,
+     "w": 70,
+     "h": 70,
+     "name": "Chaos Orb"
+    },
+    {
+     "x": 165.5,
+     "y": 599.5,
+     "w": 70,
+     "h": 70,
+     "name": "Greater Chaos Orb"
+    },
+    {
+     "x": 246.5,
+     "y": 599.5,
+     "w": 70,
+     "h": 70,
+     "name": "Perfect Chaos Orb"
+    },
+    {
+     "x": 804.5,
+     "y": 653.5,
+     "w": 70,
+     "h": 70,
+     "name": "Scroll of Wisdom"
+    },
+    {
+     "x": 309.5,
+     "y": 770.5,
+     "w": 70,
+     "h": 70,
+     "name": "Transmutation Shard"
+    },
+    {
+     "x": 399.5,
+     "y": 770.5,
+     "w": 70,
+     "h": 70,
+     "name": "Regal Shard"
+    },
+    {
+     "x": 489.5,
+     "y": 770.5,
+     "w": 70,
+     "h": 70,
+     "name": "Chance Shard"
+    },
+    {
+     "x": 579.5,
+     "y": 770.5,
+     "w": 70,
+     "h": 70,
+     "name": "Artificer's Shard"
+    },
+    {
+     "x": 201.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 282.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 363.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 444.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 525.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 606.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 687.5,
+     "y": 869.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 201.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 282.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 363.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 444.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 525.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 606.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    },
+    {
+     "x": 687.5,
+     "y": 950.5,
+     "w": 70,
+     "h": 70,
+     "free": true
+    }
+   ],
+   "masks": [
+    {
+     "x": 388,
+     "y": 485,
+     "width": 114,
+     "height": 220
+    }
+   ]
+  },
+  {
    "kind": "Essence",
    "template": "stash-essence.png",
    "categories": [
