@@ -30,18 +30,18 @@ public static class TextRecognition
         if (CapabilityInstall.RestartPending())
         {
             FileLog.Write($"Text recognition {Language} missing; Windows has a restart due, not offered");
-            MessageBox.Show(Texts.Get("TextRecognitionRestartPending"), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Texts.Get("TextRecognitionRestartPending"), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
         FileLog.Write($"Text recognition {Language} missing; offered to install it");
-        if (MessageBox.Show(Texts.Get("TextRecognitionOffer"), "poe2pricer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        if (MessageBox.Show(Texts.Get("TextRecognitionOffer"), "poe2pricer-tw", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return false;
         string? notStarted = Install(out bool cancelled, out int exitCode);
         // Given up waiting: the installation may go on or hang, either way without us.
         if (cancelled)
         {
             FileLog.Write($"Text recognition {Language}: waiting for the installation cancelled");
-            MessageBox.Show(Texts.Get("TextRecognitionCancelled"), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Texts.Get("TextRecognitionCancelled"), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
         var result = notStarted is not null ? CapabilityInstall.Result.Failed : CapabilityInstall.After(exitCode, TitleReader.Available(Language), CapabilityInstall.RestartPending());
@@ -52,16 +52,16 @@ public static class TextRecognition
                 return true;
             case CapabilityInstall.Result.RestartWindows:
                 FileLog.Write($"Text recognition {Language} installed; Windows wants a restart for it");
-                MessageBox.Show(Texts.Get("TextRecognitionWindowsRestart"), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Texts.Get("TextRecognitionWindowsRestart"), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Information);
                 return false;
             case CapabilityInstall.Result.RestartProgram:
                 FileLog.Write($"Text recognition {Language} not installed: installed, but not available to this run");
-                MessageBox.Show(Texts.Get("TextRecognitionRestart"), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Texts.Get("TextRecognitionRestart"), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Information);
                 return false;
             default:
                 string failure = notStarted ?? CapabilityInstall.Outcome(exitCode)!;
                 FileLog.Write($"Text recognition {Language} not installed: {failure}");
-                MessageBox.Show(Texts.Get("TextRecognitionFailed", failure), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Texts.Get("TextRecognitionFailed", failure), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
         }
     }

@@ -36,7 +36,7 @@ public sealed class TrayIcon : IDisposable
     public void Notify(string text, Action? clicked = null)
     {
         this.clicked = clicked;
-        icon.ShowBalloonTip(3000, "poe2pricer", text, Forms.ToolTipIcon.None);
+        icon.ShowBalloonTip(3000, "poe2pricer-tw", text, Forms.ToolTipIcon.None);
     }
 
     public void Dispose()

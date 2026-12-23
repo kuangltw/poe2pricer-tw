@@ -74,7 +74,7 @@ public static class Program
         catch (Exception e) when (args.Length == 0)
         {
             FileLog.Write("Error (start): " + e);
-            MessageBox.Show(Texts.Get("StartFailed", Texts.Shown(e), FileLog.Place), "poe2pricer", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Texts.Get("StartFailed", Texts.Shown(e), FileLog.Place), "poe2pricer-tw", MessageBoxButton.OK, MessageBoxImage.Error);
             return 1;
         }
         finally

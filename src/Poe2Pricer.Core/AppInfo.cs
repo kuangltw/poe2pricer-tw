@@ -15,15 +15,15 @@ public static class AppInfo
     // GitHub, the rumour sources): the program, its version and the repository, the form
     // operators know ("+URL" for the contact). It proves nothing — anyone can send the same
     // line — it only says who is asking and where to turn.
-    public static string UserAgent => $"poe2pricer/{Version} (+{Repository})";
+    public static string UserAgent => $"poe2pricer-tw/{Version} (+{Repository})";
 
     // The program's version: <Version> in Directory.Build.props. The build may append the
     // commit after a "+"; that part is not shown.
     public static string Version { get; } =
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "?";
 
-    // Name and version as shown to the user: "poe2pricer v0.1.0".
-    public static string NameAndVersion => $"poe2pricer v{Version}";
+    // Name and version as shown to the user: "poe2pricer-tw v1.6.101".
+    public static string NameAndVersion => $"poe2pricer-tw v{Version}";
 
     // The game version this release was built and tested against, as the game's log names it
     // (tools/game_version.py; the same as CHANGELOG's "Built and tested against"). The status

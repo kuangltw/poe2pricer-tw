@@ -3,6 +3,28 @@
 All notable changes to poe2pricer, newest first. The release notes on GitHub say the same
 with more words: https://github.com/saxe78/poe2pricer/releases
 
+poe2pricer-tw（正體中文 fork）的版號：原作者版號＋自己的序號，例如根據 1.6.1 的第 1 版為
+1.6.101。發布頁：https://github.com/kuangltw/poe2pricer-tw/releases
+
+## 1.6.101（poe2pricer-tw）— 2026-12-24
+
+根據原作者 1.6.1。在 Path of Exile 2 1.0.1 的正體中文客戶端實測（僅限 3840×1080、UI 文字特大）。
+
+### 新增
+- 正體中文介面與說明頁，語言選單以台灣國旗與「TW」標示。
+- 正體中文遊戲客戶端：祭祀、特殊倉庫頁、探險殘骸、換界石與碑牌說明框、島嶼傳言皆可辨識並查價。
+- 換界石、碑牌的倉庫搜尋文字以中文產生；同一詞綴的多種中文寫法皆可辨識。
+- 探險殘骸的技能寶石列改查交易網站價格。
+- 設定「傳言卡片大小」（100～200%），並改寫卡片上較難懂的中文用字。
+
+### 修正
+- PoE2 1.0.1 改版後通貨倉庫頁換了背景，整頁不標價。
+- 非標準視窗寬度下，搖桿介面的倉庫頁無法辨識。
+- 「更少／減少」類詞綴的中文寫法誤用成「更多／增加」。
+
+### 變更
+- 程式名稱改為 poe2pricer-tw；檢查更新、安裝版自動更新與問題回報改指向本 fork。
+
 ## 1.6.1 — 2026-12-17
 
 Built and tested against Path of Exile 2 1.0.0.

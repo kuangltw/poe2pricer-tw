@@ -21,7 +21,7 @@ public sealed class WaitWindow : Window
     {
         var look = PricerTheme.Load();
         Resources.MergedDictionaries.Add(look);
-        Title = "poe2pricer";
+        Title = "poe2pricer-tw";
         WindowStyle = WindowStyle.SingleBorderWindow;
         ResizeMode = ResizeMode.CanMinimize;
         ShowInTaskbar = true;

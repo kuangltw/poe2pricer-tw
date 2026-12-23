@@ -6,7 +6,7 @@
         xmlns:core="clr-namespace:Poe2Pricer.Core;assembly=Poe2Pricer.Core"
         xmlns:vm="clr-namespace:Poe2Pricer.Ui.ViewModels"
         xmlns:views="clr-namespace:Poe2Pricer.Ui.Views"
-        Title="poe2pricer"
+        Title="poe2pricer-tw"
         SizeToContent="WidthAndHeight" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI, Microsoft JhengHei UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
   <!-- The Windows title bar is gone, the window draws every part of itself.
@@ -180,7 +180,7 @@
       <Image x:Name="titleIcon" DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,10,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
       <StackPanel VerticalAlignment="Center">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Text="poe2pricer" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+          <TextBlock Text="poe2pricer-tw" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
           <!-- The version is a link to the changelog on github.com (E6): a click opens the browser. It
                lies in the caption area (WindowChrome), which takes every click for dragging unless
                the element is marked hit-test visible — without the mark, no click and no tooltip. -->
