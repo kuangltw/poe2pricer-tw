@@ -73,8 +73,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           # packId not "poe2pricer": the setup installs to %LOCALAPPDATA%\<packId>, and that folder
           # holds the program's settings — an existing one would count as "already installed".
-          vpk pack --packId poe2pricer-app --packVersion $env:VERSION --packDir out/sc --runtime win-x64 --channel win `
-            --mainExe poe2pricer.exe --packTitle poe2pricer --packAuthors saxe78 --icon assets/poe2pricer.ico `
+          vpk pack --packId poe2pricer-tw --packVersion $env:VERSION --packDir out/sc --runtime win-x64 --channel win `
+            --mainExe poe2pricer.exe --packTitle poe2pricer-tw --packAuthors "saxe78, kuang" --icon assets/poe2pricer.ico `
             --shortcuts StartMenuRoot --noPortable --outputDir installer
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item installer/* dist/
@@ -98,5 +98,5 @@ jobs:
         run: |
           $pre = if ($env:VERSION.Contains('-')) { '--prerelease' } else { $null }
           $notes = "Built by GitHub Actions from $env:TAG ($env:GITHUB_SHA), run $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID. SHA256 sums in SHA256SUMS.txt and in the log of the run."
-          gh release create $env:TAG (Get-ChildItem dist -File).FullName --draft $pre --title "poe2pricer $env:VERSION" --notes $notes
+          gh release create $env:TAG (Get-ChildItem dist -File).FullName --draft $pre --title "poe2pricer-tw $env:VERSION" --notes $notes
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

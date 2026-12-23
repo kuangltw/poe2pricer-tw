@@ -1,3 +1,34 @@
+# poe2pricer-tw
+
+> **這是 [saxe78/poe2pricer](https://github.com/saxe78/poe2pricer) 的非官方正體中文 fork**，與原作者及 Grinding Gear Games 皆無關。
+> 中文版的問題請回報到本 repo 的 [Issues](https://github.com/kuangltw/poe2pricer-tw/issues)，不要回報給原作者。
+
+## 正體中文版新增內容
+
+- 程式介面與說明頁（`data/guide/README.html`）正體中文化，語言選單以台灣國旗與「TW」標示。
+- 支援**正體中文遊戲客戶端**：祭祀、特殊倉庫頁、探險殘骸、換界石與碑牌說明框、島嶼傳言皆可辨識並查價。
+- 換界石、碑牌的倉庫搜尋文字以中文產生（例如 `階級\s*15[）)]`），一條詞綴的多種中文寫法都能辨識。
+- 探險殘骸的技能寶石列改查交易網站價格。
+- 島嶼傳言卡片大小可在設定中調整（100～200%）。
+- 支援 PoE2 1.0.1 改版後的通貨倉庫頁新背景。
+
+## 注意事項
+
+- **測試範圍有限**：中文客戶端支援只在 3840×1080、UI 文字「特大」的環境實測過，其他解析度與字級可能認不出畫面，請把握這點再使用。遇到錯誤價格時，在畫面上按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> 存快照，附在 issue 裡。
+- **第三方工具風險**：GGG 不核可任何第三方工具（見下方英文說明「Third-party tools and GGG」），使用風險由使用者自行承擔。
+- **版本與更新**：「檢查更新」與安裝版的自動更新都指向本 repo，不會被原版（沒有中文）覆蓋。原作者有更新時，合用的部分會併入本 fork。
+
+## 授權
+
+- 程式碼：MIT（見 `LICENSE`，保留原作者 saxe78 的著作權聲明）。
+- 中文詞綴與物品名稱：衍生自 [ExileAppraiser](https://github.com/Hsiung-Shao/exile-appraiser)（MIT）。
+- 島名、傳言與符文的中文名稱（`data/names/zh-TW-expedition.json`）：衍生自 [poe2db.tw](https://poe2db.tw)，採 **CC BY-NC-SA 3.0**（不得商用、須以相同授權分享），不屬於 MIT。
+- 遊戲文字與圖片屬於 Grinding Gear Games。詳見 `THIRD_PARTY_NOTICES.md`。
+
+以下為原作者的英文說明。
+
+---
+
 # poe2pricer
 
 Price overlay for Path of Exile 2. It reads the picture of the game window and writes prices

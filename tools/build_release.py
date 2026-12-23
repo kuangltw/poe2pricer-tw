@@ -87,14 +87,14 @@ def main():
         VPK, "pack",
         # Not "poe2pricer": the setup installs to %LOCALAPPDATA%\<packId>, and that folder is
         # where the program keeps its settings — an existing one counts as "already installed".
-        "--packId", "poe2pricer-app",
+        "--packId", "poe2pricer-tw",
         "--packVersion", version,
         "--packDir", windows_path(sc),
         "--runtime", "win-x64",
         "--channel", "win",
         "--mainExe", "poe2pricer.exe",
         "--packTitle", "poe2pricer",
-        "--packAuthors", "saxe78",
+        "--packAuthors", "saxe78, kuang",
         "--icon", windows_path(os.path.join(ROOT, "assets", "poe2pricer.ico")),
         "--shortcuts", "StartMenuRoot",
         # The zip of ours stands in for the portable package.
