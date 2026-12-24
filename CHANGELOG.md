@@ -6,6 +6,13 @@ with more words: https://github.com/saxe78/poe2pricer/releases
 poe2pricer-tw（正體中文 fork）的版號：原作者版號＋自己的序號，例如根據 1.6.1 的第 1 版為
 1.6.101。發布頁：https://github.com/kuangltw/poe2pricer-tw/releases
 
+## 未發布（poe2pricer-tw）
+
+### 修正
+- 祭祀：同圖異色的兆認錯顏色而標錯價格（改善之兆標成右旋抹除之兆）。
+- 祭祀：說明框蓋住的灰色物品被當成已買走，價格與「!」從此消失。
+- 祭祀：搖桿介面下用滑鼠指著灰色的兆，或說明框標題為英文時，讀不到名稱而一直顯示「!」。
+
 ## 1.6.101（poe2pricer-tw）— 2026-12-24
 
 根據原作者 1.6.1。在 Path of Exile 2 1.0.1 的正體中文客戶端實測（僅限 3840×1080、UI 文字特大）。
