@@ -114,6 +114,7 @@ public sealed class OverlayEngine : IDisposable
     private bool readAgain; // the window changed while a follow was running
     private bool exactAsked; // the exact-price key came while a follow was running
     private bool hiddenByKey; // the automatic scan leaves it hidden until no window is open
+    private bool foundUnseen; // the automatic scan found the open window, nothing of it was drawn yet
     private bool keyWaiting; // the key came while a look or follow was running
     private bool rebindWaiting; // own ratings changed while a look or follow was running
     private int generation; // each show, hide and tab switch; older results are dropped
@@ -466,9 +467,18 @@ public sealed class OverlayEngine : IDisposable
 
     // The key again while it is still waiting takes it back. A look still running (automatic
     // scan) is dropped: the key looks for every window.
+    // A window the automatic scan found but nothing of which was drawn yet (prices still
+    // loading, the rumour panel not at rest): the key asks for it, it does not hide it. On
+    // 24.12.2026 the key pressed for a remnant list 4 s after the scan had found it dropped the
+    // list, and the scan left it hidden. The key once more hides.
     private async Task ToggleAsync()
     {
-        if (open is not null)
+        if (open is not null && foundUnseen)
+        {
+            foundUnseen = false;
+            log("hotkey: the window is found already, shown as soon as it can be");
+        }
+        else if (open is not null)
         {
             hiddenByKey = true;
             Hide();
@@ -588,6 +598,7 @@ public sealed class OverlayEngine : IDisposable
                 return;
             }
             open = found;
+            foundUnseen = quiet;
             try
             {
                 await LabelAsync(frame, started);
@@ -635,6 +646,8 @@ public sealed class OverlayEngine : IDisposable
         lastLabels = picture.Labels;
         lastMarks = picture.Marks ?? [];
         lastRumours = picture.Rumours;
+        if (lastLabels.Length > 0 || lastMarks.Length > 0 || lastRumours is not null)
+            foundUnseen = false;
         lastScreen = frame.ScreenBounds;
         lastScale = frame.Scale;
         lastFrame?.Dispose();
@@ -820,6 +833,7 @@ public sealed class OverlayEngine : IDisposable
                         lastLabels = picture.Labels;
                         lastMarks = picture.Marks ?? [];
                         lastRumours = picture.Rumours;
+                        foundUnseen = false;
                         lastScreen = frame.ScreenBounds;
                         lastScale = frame.Scale;
                         Show(new Scene(frame.ScreenBounds, picture.Labels, picture.Rumours, frame.Scale, lastMarks));

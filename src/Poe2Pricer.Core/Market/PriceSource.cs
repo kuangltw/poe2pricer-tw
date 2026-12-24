@@ -6,7 +6,7 @@ namespace Poe2Pricer.Core.Market;
 // (the golden-master check and tests). Step 6.5 replaces the poe.ninja side.
 public interface IPrices
 {
-    // The book to price with; the very first load takes ~20 s. Faults: poe.ninja error.
+    // The book to price with; a load without kept prices takes ~20 s. Faults: poe.ninja error.
     Task<PriceBook> GetAsync();
 
     // The book that is there now, null while the first load runs.
@@ -14,8 +14,10 @@ public interface IPrices
 }
 
 // Prices that are there are used at once; a stale set is refreshed in the background and
-// shows with the next check. Only the very first load is waited for (it takes ~20 s:
-// 23 categories, one request per second). One load at a time: another league cancels the
+// shows with the next check. At a start the prices kept from the last run serve until the
+// new ones are there (NinjaClient.KeptAsync); without them the load is waited for (~20 s:
+// 23 categories, one request per second; until 24.12.2026 that was so at every start, and a
+// remnant list opened 15 s after it showed nothing). One load at a time: another league cancels the
 // running load, and until its prices are there none are given out — better none than the
 // wrong league's. "Neu laden" asks poe.ninja again even within MaxAge; the
 // old prices stay until the new ones are there. Whoever waits for prices (the overlay) is not
@@ -98,10 +100,22 @@ public sealed class NinjaPrices : IPrices, IDisposable
         var token = source.Token;
         var wanted = league;
         loadedAt = DateTimeOffset.UtcNow;
+        bool served = false; // the kept prices are in use, nobody waits for this load any more
         var task = Task.Run(
             async () =>
             {
-                var book = await ninja.PricesAsync(wanted ?? NinjaClient.DefaultLeague(await ninja.LeaguesAsync(token)), token, fresh);
+                // The league first, asked for: kept prices of a league that is over are no use.
+                var name = wanted ?? NinjaClient.DefaultLeague(await ninja.LeaguesAsync(token));
+                if (current is null && await ninja.KeptAsync(name, token) is { } kept)
+                    lock (gate)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        served = true;
+                        current = kept;
+                        waiting?.TrySetResult(kept);
+                        waiting = null;
+                    }
+                var book = await ninja.PricesAsync(name, token, fresh);
                 lock (gate)
                 {
                     token.ThrowIfCancellationRequested();
@@ -125,7 +139,7 @@ public sealed class NinjaPrices : IPrices, IDisposable
                     waiting?.TrySetException(error);
                     waiting = null;
                 }
-                if (background)
+                if (background || served)
                     Failed?.Invoke(error);
             },
             TaskContinuationOptions.OnlyOnFaulted

@@ -1255,6 +1255,9 @@ public static class Tuning
         // requests Spacing apart; poe.ninja and the item art time out after RequestTimeout.
         // After a load that failed, the next one is not started before RetryPause.
         public static readonly TimeSpan PricesMaxAge = TimeSpan.FromMinutes(5);
+        // UsableAge: prices kept from an earlier run serve at a start until the new ones are
+        // there (about 23 s), if they are no older. Chosen: a day.
+        public static readonly TimeSpan PricesUsableAge = TimeSpan.FromDays(1);
         public static readonly TimeSpan PricesRetryPause = TimeSpan.FromSeconds(30);
         public static readonly TimeSpan RequestSpacing = TimeSpan.FromSeconds(1);
         public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(20);

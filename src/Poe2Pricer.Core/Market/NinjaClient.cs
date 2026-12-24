@@ -75,29 +75,50 @@ public sealed class NinjaClient : IDisposable
         leagues.FirstOrDefault(l => !l.StartsWith("HC ") && l is not ("Standard" or "Hardcore")) ?? "Standard";
 
     // fresh: ask poe.ninja also for categories younger than MaxAge ("Preise neu laden").
-    public async Task<PriceBook> PricesAsync(string league, CancellationToken token = default, bool fresh = false)
+    public Task<PriceBook> PricesAsync(string league, CancellationToken token = default, bool fresh = false) =>
+        BookAsync(league, (key, url) => GetAsync(key, url, Prices, token, fresh));
+
+    // The prices of the last run, from the disk alone; null when a category is missing,
+    // unreadable or older than PricesUsableAge.
+    public async Task<PriceBook?> KeptAsync(string league, CancellationToken token = default)
+    {
+        var kept = new Dictionary<string, JsonNode>();
+        foreach (var type in ExchangeTypes.Concat(UniqueTypes))
+        {
+            string key = Path.Combine(league, type);
+            if (await ReadCacheAsync(Path.Combine(cacheDirectory, key + ".json"), token) is not { } entry || DateTimeOffset.UtcNow - entry.FetchedAt > Tuning.Control.PricesUsableAge)
+                return null;
+            if (JsonNode.Parse(entry.Body) is not { } body || !Prices(body))
+                return null;
+            kept[key] = body;
+        }
+        try
+        {
+            return await BookAsync(league, (key, _) => Task.FromResult(kept[key]));
+        }
+        catch (InvalidDataException)
+        {
+            return null; // no price in any category
+        }
+    }
+
+    private static async Task<PriceBook> BookAsync(string league, Func<string, string, Task<JsonNode>> get)
     {
         var book = new PriceBook(league);
         var exchange = new Dictionary<string, JsonNode>();
         foreach (var type in ExchangeTypes)
-            exchange[type] = await GetAsync(
+            exchange[type] = await get(
                 Path.Combine(league, type),
-                $"/poe2/api/economy/exchange/current/overview?league={Uri.EscapeDataString(league)}&type={type}",
-                Prices,
-                token,
-                fresh
+                $"/poe2/api/economy/exchange/current/overview?league={Uri.EscapeDataString(league)}&type={type}"
             );
         book.UseCurrencyRate(exchange["Currency"]);
         foreach (var type in ExchangeTypes)
             book.AddExchange(exchange[type], type);
         foreach (var type in UniqueTypes)
         {
-            var json = await GetAsync(
+            var json = await get(
                 Path.Combine(league, type),
-                $"/poe2/api/economy/stash/current/item/overview?league={Uri.EscapeDataString(league)}&type={type}",
-                Prices,
-                token,
-                fresh
+                $"/poe2/api/economy/stash/current/item/overview?league={Uri.EscapeDataString(league)}&type={type}"
             );
             book.AddUniques(json, type);
         }
