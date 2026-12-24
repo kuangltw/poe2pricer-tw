@@ -854,6 +854,8 @@ public static class Tuning
         public const int GoldHueFrom = 12;
         public const int GoldSaturationFrom = 125;
         public const double CrownRingFrom = .14;
+        // Crowned tiles in one row at most: two with "Double or Nothing", else one.
+        public const int MostCrowns = 2;
         // The ring's sides (RuneBook.CrownMeasure, for the report of the Runen test) are no
         // rule: crowned tiles .06–.40 left and right over the twelve test lists, but .04 on
         // the left of a crowned first tile of a controller row in the game (02.11.2026). Top

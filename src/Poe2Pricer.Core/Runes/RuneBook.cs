@@ -262,6 +262,12 @@ public sealed class RuneBook : IDisposable
         static bool Known(RuneTile t) => t.Rune is not null || t.Crowned;
     }
 
+    // A row with more crowns than the game gives one (Tune.MostCrowns) has something lying over
+    // it: the orange names of the chat pass for the gold frame, three to six in a row
+    // (24.12.2026). None of its crowns is believed; the runes read stay.
+    public static RuneTile[] Uncovered(RuneTile[] row) =>
+        row.Count(t => t.Crowned) <= Tune.MostCrowns ? row : row.Select(t => t with { Crowned = false }).ToArray();
+
     // Where the row's tiles stand: the first tile's rune, read at the nominal height, slid up
     // and down RowSearchY px for its best fit (its glyphs alone, not all of them, which took
     // a second per list of six rows, 01.11.); when nothing is read there, all the runes at a

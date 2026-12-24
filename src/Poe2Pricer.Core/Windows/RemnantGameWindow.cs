@@ -169,7 +169,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain, GemPri
         DropPending();
         var watch = System.Diagnostics.Stopwatch.StartNew();
         var rises = RuneBook.Rises(list, rows);
-        var tiles = rows.Select((r, i) => Pipeline.Runes.Tiles(image, list, r, rises[i])).ToList();
+        var tiles = rows.Select((r, i) => RuneBook.Uncovered(Pipeline.Runes.Tiles(image, list, r, rises[i]))).ToList();
         int? rise = RuneBook.Rise(list, rows);
         // One row more than the OCR read: the row whose name is cut off at the list's bottom
         // edge still shows its tiles whole (controller UI, 01.11.). No name, no price; the
@@ -178,9 +178,11 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain, GemPri
         {
             int pitch = list.Mode == UiMode.Controller ? RuneTune.RowPitchController : RuneTune.RowPitchKeyboard;
             var below = new RemnantRow(0, "", rows[^1].CenterY + pitch);
-            var more = Pipeline.Runes.Tiles(image, list, below, r);
+            var more = RuneBook.Uncovered(Pipeline.Runes.Tiles(image, list, below, r));
             int lastY = tiles[^1].Length > 0 ? tiles[^1][0].Y : (int)Math.Round(rows[^1].CenterY) - r;
-            if (more.Length > 0 && more[0].Y >= lastY + pitch / 2 && more.All(t => t.Y + RuneTune.TileSize / 2 <= list.List.Bottom))
+            // With a rune read in it: no name vouches for this row, and the game's chat over the
+            // list's lower end passed for one (24.12.2026).
+            if (more.Any(t => t.Rune is not null) && more[0].Y >= lastY + pitch / 2 && more.All(t => t.Y + RuneTune.TileSize / 2 <= list.List.Bottom))
                 tiles.Add(more);
         }
         context.Log($"Remnant runes: {string.Join(", ", tiles.Select(row => row.Any(x => x.Crowned) ? string.Join("+", row.Where(x => x.Crowned).Select(c => (c.Rune?.Id ?? "?") + $"@{c.Index + 1}")) : "-"))} ({watch.ElapsedMilliseconds} ms)");
@@ -657,14 +659,16 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain, GemPri
             var labels = new List<Label>();
             // Runes may hold one row more than Rows: the row cut off at the bottom edge.
             for (int i = 0; i < Runes.Length; i++)
-                foreach (var t in Runes[i].Where(t => t.Crowned))
+                // A crown whose rune was not read gets no mark: it would say nothing, and what
+                // passes for such a crown can be the orange names of the chat (24.12.2026).
+                foreach (var t in Runes[i].Where(t => t.Crowned && t.Rune is not null))
                 {
                     int half = RuneTune.TileSize / 2;
                     var tile = new Box(t.X - half, t.Y - half, RuneTune.TileSize, RuneTune.TileSize);
                     // Under the game's rune tooltip: no mark on top of it.
                     if (Tooltips.Any(tt => tt.Intersects(tile)))
                         continue;
-                    var carried = t.Rune is null ? null : Kind.Chain.Carrying(t.Rune);
+                    var carried = Kind.Chain.Carrying(t.Rune!);
                     labels.Add(new Label(tile, null, carried is null ? null : carried.Fixed ? "x" : "o", "ex", Tier.Normal, false, Frame: ClassKey(t.Rune)));
                 }
             // One caption per crowned rune of the row (two with "Double or Nothing"), stacked
