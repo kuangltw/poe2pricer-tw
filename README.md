@@ -3,6 +3,25 @@
 > **這是 [saxe78/poe2pricer](https://github.com/saxe78/poe2pricer) 的非官方正體中文 fork**，與原作者及 Grinding Gear Games 皆無關。
 > 中文版的問題請回報到本 repo 的 [Issues](https://github.com/kuangltw/poe2pricer-tw/issues)，不要回報給原作者。
 
+## 下載與安裝
+
+到 **[最新版下載頁](https://github.com/kuangltw/poe2pricer-tw/releases/latest)**，在頁面最下方的「Assets」選一個檔案：
+
+| 檔案 | 說明 |
+|---|---|
+| **`poe2pricer-tw-win-Setup.exe`** | 建議使用。安裝在你的使用者帳戶下（不需系統管理員權限），有新版時點一下就會更新 |
+| `poe2pricer-<版號>-win-x64.zip` | 免安裝版，解壓縮到任意位置後執行 `poe2pricer.exe`；有新版時只會通知，不會自動更新 |
+| `poe2pricer-<版號>-win-x64-framework-dependent.zip` | 檔案較小，需先安裝 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| `SHA256SUMS.txt` | 所有檔案的 SHA256 檢查碼 |
+
+其餘檔案（`.nupkg`、`RELEASES`、`*.json`）是自動更新用的，不必下載。
+
+- 安裝檔沒有數位簽章，Windows SmartScreen 會跳出警告：點「其他資訊」→「仍要執行」。
+- 安裝版裝在 `%LOCALAPPDATA%\poe2pricer-tw`；設定、記錄檔與快照兩種版本都放在 `%LOCALAPPDATA%\poe2pricer`。
+- 第一次啟動後，在視窗右上角選「TW」切換成中文介面。
+- Windows 10 若倉庫自由格沒有價格，請從 Microsoft Store 安裝「WebP 影像延伸模組」。
+- 每個版本都由 GitHub Actions 從版本標籤自動編譯，編譯紀錄公開可查。
+
 ## 正體中文版新增內容
 
 - 程式介面與說明頁（`data/guide/README.html`）正體中文化，語言選單以台灣國旗與「TW」標示。
@@ -138,18 +157,18 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 
 ## Download and install
 
-1. Download from the [Releases](https://github.com/saxe78/poe2pricer/releases) page, one of
+1. Download from the [Releases](https://github.com/kuangltw/poe2pricer-tw/releases/latest) page, one of
    the files below. Every release is built by GitHub Actions from its tag; `SHA256SUMS.txt` in
    the release and the public log of the run name the checksum of each file.
-   - `poe2pricer-app-win-Setup.exe`: installs for your user account, no administrator rights,
+   - `poe2pricer-tw-win-Setup.exe`: installs for your user account, no administrator rights,
      Start menu entry, uninstall through Windows, and **installs updates on a click**. Recommended.
    - `poe2pricer-<version>-win-x64.zip`: the same program to unpack anywhere, about 150 MB,
      no installation; it tells you about new versions but does not update itself.
    - `poe2pricer-<version>-win-x64-framework-dependent.zip`: smaller, needs the
      [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed.
 2. Run the setup, or unpack the zip and start `poe2pricer.exe`. The setup installs to
-   `%LOCALAPPDATA%\poe2pricer-app` (another folder only from the command line:
-   `poe2pricer-app-win-Setup.exe --installto <folder>`); settings, log and diagnoses are in
+   `%LOCALAPPDATA%\poe2pricer-tw` (another folder only from the command line:
+   `poe2pricer-tw-win-Setup.exe --installto <folder>`); settings, log and diagnoses are in
    `%LOCALAPPDATA%\poe2pricer` for both ways. The installed folder holds the program in `current\`
    (replaced by every update), the updater `Update.exe` and a starter `poe2pricer.exe` that
    always starts the current version; the Start menu entry does the same. Apart from that, the program writes to the registry only the entry that
