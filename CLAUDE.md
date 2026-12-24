@@ -12,12 +12,13 @@ poe2pricer-tw 是 [saxe78/poe2pricer](https://github.com/saxe78/poe2pricer) 的�
 
 ```powershell
 dotnet build src/Poe2Pricer.App -c Release                      # 編譯
-dotnet run --project tests/RitualReroll -c Release              # 測試（要在 repo 根目錄執行，會讀 data/）
+dotnet run --project tests/RitualReroll -c Release              # 祭祀視窗測試（要在 repo 根目錄執行，會讀 data/）
+dotnet run --project tests/TradeLimits -c Release               # 交易網站限流測試（不會連網）
 dotnet publish src/Poe2Pricer.App -c Release -r win-x64 --self-contained true -o <資料夾>
 ```
 
 - 輸出在 `src/Poe2Pricer.App/bin/Release/net10.0-windows10.0.22621.0/`（README 寫的 19041 是舊的）。
-- repo 內只有 `tests/RitualReroll` 一個測試專案。它是主控台程式，不是 xUnit，沒有篩選單一測試的參數；每項印出 `PASS`／`FAIL`，結束碼是失敗數。它不在 `Poe2Pricer.sln` 內，CI 也不會跑。
+- 測試專案是主控台程式，不是 xUnit，沒有篩選單一測試的參數，以專案為單位執行；每項印出 `PASS`／`FAIL`，結束碼是失敗數。它們不在 `Poe2Pricer.sln` 內，CI 也不會跑。
 - 沒有另外設定 lint。
 - 套件版本由 `packages.lock.json` 鎖定，發布流程以 locked mode 還原；更動套件時要一起提交 lock 檔。
 - 註解提到的 `Poe2Pricer.Cli golden check`、`testdata/`、`docs/clean-room`、`tools/fenster_vergleich.py` 屬於原作者的私人環境，這個 repo 沒有。
@@ -34,8 +35,8 @@ poe2pricer.exe --render-settings out.png                        # 設定視窗�
 
 - 三個環境變數要與快照 `.json` 的 `gameLanguage`、`popup`、`textSize` 一致，否則找不到說明框。
 - 後面附加的圖是「之前的畫面」，會依序經過 Glance／Follow，用來重現重骰、捲動等連續狀態。
-- `--render` 會連網抓價格，而且不帶滑鼠位置。需要滑鼠、連續畫面或固定價格時，寫一支引用 Core 專案的小程式，以 `GameCapture.Stored(圖, 滑鼠位置, ...)` 搭配 `LookAsync`／`FollowAsync`／`LabelAsync`（寫法參考 `tests/RitualReroll/RerollTests.cs`）。
-- 換界石、碑牌、殘骸寶石的快照會查詢交易網站，短時間跑太多張會被限流，連使用者正在執行的程式也會暫時查不到價；這幾類一次只跑一張。
+- `--render` 會連 poe.ninja 抓價格，但預設不查交易網站：換界石、碑牌、殘骸寶石不會有價格。比對新舊版本時設 `POE2PRICER_TRADE=fixed`（固定價格，並印出查詢內容）；只有確認真實價格時才設 `=1`，而且一次一張。交易網站依 IP 限流，查太多會連使用者正在執行的程式一起被擋。
+- `--render` 不帶滑鼠位置。需要滑鼠、連續畫面或固定價格時，寫一支引用 Core 專案的小程式，以 `GameCapture.Stored(圖, 滑鼠位置, ...)` 搭配 `LookAsync`／`FollowAsync`／`LabelAsync`（寫法參考 `tests/RitualReroll/RerollTests.cs`）。
 - 快照是使用者的遊戲畫面，不要提交進 repo。
 
 ## 架構
@@ -48,7 +49,7 @@ poe2pricer.exe --render-settings out.png                        # 設定視窗�
 2. `OverlayEngine` 是總控：熱鍵、自動掃描、Glance（預設 50 ms，只看視窗還在不在、有沒有變動）、Follow（每秒，重讀變動的部分）。輸入在它自己的執行緒依序處理，影像工作在 thread pool；隱藏或切頁前的舊結果以 `generation` 丟棄。
 3. `GameWindows.Standard` 決定各種視窗的嘗試順序：祭祀、倉庫、殘骸、傳言、說明框。每種視窗實作 `IGameWindow`（找出並讀取）與不可變的 `IOpenWindow`（Glance → Follow → Label），檔案在 `Core/Windows/`。新增視窗從這裡著手。
 4. `Pipeline` 持有所有辨識元件，由各視窗共用。
-5. `Market/`：`NinjaClient` → `PriceBook`（poe.ninja 價格，以**英文名稱**為鍵），`TradeClient`（換界石、碑牌、寶石的交易網站即時價），`IconStore`（物品圖示，有網域與檔案格式白名單）。
+5. `Market/`：`NinjaClient` → `PriceBook`（poe.ninja 價格，以**英文名稱**為鍵），`TradeClient`（換界石、碑牌、寶石的交易網站即時價；`TradeLimit` 控制查詢次數，紀錄存檔並由多個程式共用），`IconStore`（物品圖示，有網域與檔案格式白名單）。
 6. 結果是 `Scene`，由 App 的 `LabelLayer` 畫到覆蓋層。
 
 各視窗的辨識方式不同：視窗本身以 `data/ui` 的遊戲圖案當錨點；祭祀物品比對 `data/catalog` 圖片；倉庫格比對 poe.ninja 圖示；殘骸、說明框用 Windows OCR；英文與德文傳言以手寫字型畫出後比對圖形，中文傳言則用 OCR。

@@ -356,7 +356,8 @@ here, about 23,000 lines of C#; the files that talk to the network are
   `dism.exe`, and it asks first.
 - What it keeps, all under `%LOCALAPPDATA%\poe2pricer`: your settings (with the waystone and
   tablet profiles), a log of its own
-  doings, the price cache, the item art and the rumour table. No picture of your game is
+  doings, the price cache, the item art, the rumour table and when the trade site was last asked
+  (`trade-limit-*.json`: times only, so that a restart or a second copy keeps to the site's limits). No picture of your game is
   written unless you press the diagnostics key. A diagnosis is a picture of the game window and
   a JSON with your settings (without the file paths in them, which carry your Windows user
   name) and what was read. "Extended diagnostics" (off by default) adds a few pictures of
@@ -425,7 +426,8 @@ The inputs of a build are fixed: `global.json` names the SDK version, and each p
 locked mode (`-p:RestoreLockedMode=true`), so it fails rather than take another version.
 
 `poe2pricer.exe --render <picture> <output>` draws the overlay onto a screenshot (this is how
-the pictures above were made).
+the pictures above were made). It asks the trade site only with `POE2PRICER_TRADE=1`;
+`POE2PRICER_TRADE=fixed` puts one Divine Orb on everything the site would be asked for.
 
 ## Translations
 
