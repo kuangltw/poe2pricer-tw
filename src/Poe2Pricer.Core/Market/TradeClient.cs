@@ -47,7 +47,7 @@ public sealed class TradeClient : ITradePrices, IDisposable
     private readonly TimeProvider clock;
     private readonly Func<PriceBook?> rates;
     private readonly Action<string> log;
-    private readonly RateLimit search = new(), fetch = new();
+    private readonly TradeLimit search, fetch;
     private readonly Dictionary<string, (DateTimeOffset At, TradeAnswer Answer)> cache = [];
     private readonly SemaphoreSlim one = new(1, 1);
     private int failures;
@@ -59,8 +59,12 @@ public sealed class TradeClient : ITradePrices, IDisposable
     // currency not reckoned would be skipped (20.10.: 1 Vaal = 11 ex, the site's cheapest).
     private Dictionary<string, string>? currencies;
 
-    public TradeClient(Func<PriceBook?> rates, Action<string>? log = null, HttpMessageHandler? handler = null, TimeProvider? clock = null)
+    // limits: the folder where the count against the site's limits is kept and shared with other
+    // running copies (TradeLimit); null: this client counts for itself.
+    public TradeClient(Func<PriceBook?> rates, Action<string>? log = null, HttpMessageHandler? handler = null, TimeProvider? clock = null, string? limits = null)
     {
+        search = new(limits is null ? null : Path.Combine(limits, "trade-limit-search.json"));
+        fetch = new(limits is null ? null : Path.Combine(limits, "trade-limit-fetch.json"));
         this.rates = rates;
         this.log = log ?? (_ => { });
         this.clock = clock ?? TimeProvider.System;
@@ -265,81 +269,5 @@ public sealed class TradeClient : ITradePrices, IDisposable
     {
         client.Dispose();
         one.Dispose();
-    }
-
-    // One of the site's limits per request kind, as its headers state it: rules of
-    // "max:period:penalty", and our own count of requests per period. Until the first answer
-    // the rules are the ones seen on 20.10.2026 (search 5:10, fetch 12:4), narrowed to the
-    // tightest.
-    private sealed class RateLimit
-    {
-        private readonly List<(int Max, TimeSpan Period)> rules = [(3, TimeSpan.FromSeconds(10))];
-        private readonly List<DateTimeOffset> sent = [];
-        private DateTimeOffset blockedUntil = DateTimeOffset.MinValue;
-
-        // null: waited (if need be) and counted, the request may go. A time: the limit would
-        // take longer than maxWait to pass, the request is not to go; that long until it may.
-        public async Task<TimeSpan?> WaitAsync(TimeProvider clock, TimeSpan maxWait, CancellationToken token)
-        {
-            var now = clock.GetUtcNow();
-            var until = Due(now);
-            if (until - now > maxWait)
-                return until - now;
-            if (until > now)
-                await Task.Delay(until - now, clock, token);
-            sent.Add(clock.GetUtcNow());
-            return null;
-        }
-
-        // How long the site's own block (Retry-After) still lasts; none given: a short pause.
-        // Without a Retry-After the short pause is a block of its own: the next question waits
-        // for it too, not only the one refused (review before 1.2.0).
-        public TimeSpan Blocked(TimeProvider clock)
-        {
-            var now = clock.GetUtcNow();
-            if (blockedUntil <= now)
-                blockedUntil = now + TimeSpan.FromSeconds(10);
-            return blockedUntil - now;
-        }
-
-        // When the next request may go: after the block, and when within every rule's period
-        // fewer than its maximum were sent (one in hand for what the site counted differently).
-        // What is older than the longest period no rule counts any more and is dropped.
-        private DateTimeOffset Due(DateTimeOffset now)
-        {
-            var longest = rules.Max(r => r.Period);
-            sent.RemoveAll(t => now - t >= longest);
-            var due = blockedUntil;
-            foreach (var (max, period) in rules)
-            {
-                var within = sent.Where(t => now - t < period).OrderBy(t => t).ToArray();
-                if (within.Length >= Math.Max(1, max - 1))
-                    due = Max(due, within[^Math.Max(1, max - 1)] + period);
-            }
-            return Max(due, now);
-        }
-
-        public void Learn(System.Net.Http.Headers.HttpResponseHeaders headers, TimeProvider clock)
-        {
-            if (headers.TryGetValues("X-Rate-Limit-Ip", out var values))
-            {
-                var parsed = new List<(int, TimeSpan)>();
-                foreach (var rule in string.Join(",", values).Split(','))
-                {
-                    var parts = rule.Split(':');
-                    if (parts.Length >= 2 && int.TryParse(parts[0], out int max) && int.TryParse(parts[1], out int seconds))
-                        parsed.Add((max, TimeSpan.FromSeconds(seconds)));
-                }
-                if (parsed.Count > 0)
-                {
-                    rules.Clear();
-                    rules.AddRange(parsed);
-                }
-            }
-            if (headers.RetryAfter?.Delta is { } delta)
-                blockedUntil = clock.GetUtcNow() + delta;
-        }
-
-        private static DateTimeOffset Max(DateTimeOffset a, DateTimeOffset b) => a > b ? a : b;
     }
 }

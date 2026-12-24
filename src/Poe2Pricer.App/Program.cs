@@ -189,7 +189,7 @@ public static class Program
         using var prices = new NinjaPrices(settings);
         var rumourBook = RumourBook.LoadCached();
         // The trade site, asked for waystone prices with poe.ninja's rates for the currencies.
-        using var trade = new TradeClient(() => prices.Ready, FileLog.Write);
+        using var trade = new TradeClient(() => prices.Ready, FileLog.Write, limits: Settings.Folder);
         trade.InPerson = () => savedSettings.TradeInPerson;
         // The rune chain of the map: learned from the remnant lists and the bars above the
         // remnants, forgotten with the next map (ChainTracker reads the game's Client.txt; until
@@ -757,7 +757,7 @@ public static class Program
     {
         using var ninja = new NinjaClient();
         var book = ninja.PricesAsync(settings.League ?? NinjaClient.DefaultLeague(ninja.LeaguesAsync().GetAwaiter().GetResult())).GetAwaiter().GetResult();
-        using var trade = new TradeClient(() => book, Console.WriteLine) { InPerson = () => settings.TradeInPerson };
+        using var trade = new TradeClient(() => book, Console.WriteLine, limits: Settings.Folder) { InPerson = () => settings.TradeInPerson };
         async Task<(string Price, string Unit, int Listings)?> Price(Task<TradeAnswer> asking, string what)
         {
             var answer = await asking;
@@ -793,10 +793,16 @@ public static class Program
         string textSize = Environment.GetEnvironmentVariable("POE2PRICER_GAME_TEXTSIZE") is { Length: > 0 } size ? size : GameConfig.StandardTextSize;
         double popup = Environment.GetEnvironmentVariable("POE2PRICER_GAME_POPUP") is { Length: > 0 } scale ? double.Parse(scale, System.Globalization.CultureInfo.InvariantCulture) : GameConfig.StandardPopup;
         using var shot = GameCapture.Stored(frame, popup: popup, language: gameLanguage, textSize: textSize);
-        // A waystone's or tablet's tooltip is priced as the overlay prices it: one question to the
-        // trade site, with the live price on (pictures for the guide).
-        var context = new LookContext(RumourBook.LoadCached(), settings with { LiveTradePrice = true }, Console.WriteLine);
-        using var trade = new TradeClient(() => book, Console.WriteLine) { InPerson = () => settings.TradeInPerson };
+        // The trade site is asked only with POE2PRICER_TRADE=1 (pictures for the guide): a row of
+        // pictures drawn for a check used up the limit of the address, and the running overlay
+        // got no prices (24.12.2026). POE2PRICER_TRADE=fixed: one divine for everything, nothing
+        // asked (comparing two builds). Else waystones, tablets and gems get no price.
+        string asking = Environment.GetEnvironmentVariable("POE2PRICER_TRADE") ?? "";
+        using var site = asking == "1" ? new TradeClient(() => book, Console.WriteLine, limits: Settings.Folder) { InPerson = () => settings.TradeInPerson } : null;
+        ITradePrices? trade = asking == "fixed" ? new FixedTradePrices(Console.WriteLine) : site;
+        if (trade is null)
+            Console.WriteLine("Trade site not asked (POE2PRICER_TRADE=1 asks it, =fixed takes a fixed price)");
+        var context = new LookContext(RumourBook.LoadCached(), settings with { LiveTradePrice = trade is not null }, Console.WriteLine);
         // POE2PRICER_CHAIN: the rune chain for the picture (pictures for the guide), rune ids
         // in the order chosen, "+" joins the runes of one link, "~" before a link makes it
         // provisional, "|" ends an expedition (all explosives placed) and begins the next
