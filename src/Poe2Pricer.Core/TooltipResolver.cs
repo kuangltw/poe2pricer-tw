@@ -31,7 +31,9 @@ public static class TooltipResolver
         var byId = catalog.Items.ToDictionary(i => i.Id);
         // The item's own tooltip is the left one; a comparison tooltip only follows equipment.
         var own = titles.MinBy(t => t.Tooltip.Bounds.X);
-        if (TitleReader.Match(own.Lines, group.Select(id => byId[id]), language) is not { } match)
+        // A client in another language writes the title in English while Alt is held.
+        var members = group.Select(id => byId[id]).ToArray();
+        if ((TitleReader.Match(own.Lines, members, language) ?? (language == GameLanguage.English ? null : TitleReader.Match(own.Lines, members))) is not { } match)
             return recognition;
         items[hovered] = items[hovered] with
         {

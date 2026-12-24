@@ -251,6 +251,10 @@ public sealed class OccluderDetector : IDisposable
         return HintsIn(gray, grid.Bounds).ToArray();
     }
 
+    // Whether a key hint belongs to the mouse pointer: the game draws it right of the pointer.
+    public static bool HintAt(Box hint, (int X, int Y) pointer) =>
+        hint.X - pointer.X is >= 0 and <= Tune.HintFromPointer && Math.Abs(hint.Y - pointer.Y) <= Tune.HintBesidePointer;
+
     // The key hints ("ALT Inspect") inside an area: the stash tab.
     public Box[] Hints(Mat bgr, Box inside)
     {

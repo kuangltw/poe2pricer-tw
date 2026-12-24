@@ -243,6 +243,24 @@ public static class Tuning
         // Only pixels at least this bright count, and at least MinimumPixels of them. Chosen.
         public const int MinimumValue = 60;
         public const int MinimumPixels = 20;
+
+        // A coloured omen of a group is named by the hue of its sparks (OmenGroups.ByHue): the
+        // pixels at least HueSaturation saturated and HueValue bright, without the ground of the
+        // cell (darker), the stack number with its backing (HueTop, HueLeft: share of the cell
+        // at the top left) and the medallion (HueBottom, HueRight: from there on). Hues in
+        // HueBins parts of the circle, each spread to its neighbours; the best member must lead
+        // the next by HueLead of the common share (0–1), from HuePixels pixels on. Chosen, and
+        // checked on two pictures of an Omen of Amelioration (24.12.2026, UI Text Size Extra
+        // Large) that the point by point comparison took for a Dextral Erasure.
+        public const int HueSaturation = 90;
+        public const int HueValue = 90;
+        public const double HueTop = .45;
+        public const double HueLeft = .40;
+        public const double HueBottom = .65;
+        public const double HueRight = .65;
+        public const int HueBins = 18;
+        public const int HuePixels = 25;
+        public const double HueLead = .08;
     }
 
     // SelectionDetector: the controller cursor's caret "^" under the selected item.
@@ -417,6 +435,12 @@ public static class Tuning
         public const int HintRight = 114;
         public const int HintTop = 5;
         public const int HintBottom = 21;
+
+        // A hint's box from the mouse pointer it belongs to: at most this far right of it, and up
+        // or down (two hints stand one above the other). Measured on one picture (24.12.2026,
+        // controller UI, popup size 0.82): 89 right, 2 down. The rest is margin, chosen.
+        public const int HintFromPointer = 140;
+        public const int HintBesidePointer = 50;
 
         // Confirmation dialog: its panel from the top left of the CANCEL button, measured
         // 22.10.2026 at the standard text size on the German client, whose text is the widest

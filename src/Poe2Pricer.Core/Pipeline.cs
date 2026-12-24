@@ -43,7 +43,7 @@ public sealed class Pipeline : IDisposable
     {
         Locator = new FavoursLocator(uiDirectory);
         Recognizer = new Recognizer(dataDirectory, useLearnedReferences: true);
-        Groups = new OmenGroups(Recognizer.Catalog);
+        Groups = new OmenGroups(Recognizer.Catalog, dataDirectory);
         Corners = new RarityCorners(uiDirectory, Recognizer.Catalog);
         Occluders = new OccluderDetector(uiDirectory);
         Selection = new SelectionDetector(uiDirectory);

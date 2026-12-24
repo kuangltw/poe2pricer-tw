@@ -465,6 +465,15 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
         {
             var cells = Enumerable.Range(0, looks.Length).ToArray();
             var gone = cells.Where(c => Memory.Occupied(c) && looks[c] is { Covered: true } && Memory.LooksEmpty(picture, c)).ToHashSet();
+            // A dark item under a tooltip looks like the empty cell too (24.12.2026: a greyed-out
+            // omen and a deferred item were dropped as bought and did not come back): what lies
+            // under a popup's outline is not gone, and is looked at again once it is free.
+            Occluder[]? over = null;
+            if (gone.Count > 0)
+            {
+                over = Placed(Pipeline.Occluders.Detect(frame.Image, Scan.Grid!, frame.Popup, frame.TextSize), frame, Scan);
+                gone.RemoveWhere(c => over.Any(p => p.Bounds.Overlaps(FavoursLocator.CellBox(Scan.Grid!, c % Columns, c / Columns, 1, 1), 1)));
+            }
             // The picture of an item has come since the cell was read: hardly brighter than the
             // bare ground (omens 1.2 times, a dark pair of boots not at all). Under a tooltip the
             // ground is dark too and no longer counts as ground, but such a cell is Covered.
@@ -487,7 +496,7 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             // count as Covered: there too the outlines decide.
             if (wanted.Any(c => looks[c] is null || drawn.Contains(c)))
             {
-                popups = Placed(Pipeline.Occluders.Detect(frame.Image, Scan.Grid!, frame.Popup, frame.TextSize), frame, Scan);
+                popups = over ?? Placed(Pipeline.Occluders.Detect(frame.Image, Scan.Grid!, frame.Popup, frame.TextSize), frame, Scan);
                 if (gone.Count == 0 && wanted.All(c => looks[c] is null) && Boxes(popups).SequenceEqual(Popups))
                     return this with { Seen = (frame, popups) };
             }
@@ -539,10 +548,15 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             bool dimmed = CellMemory.WindowDimmed(Memory.Look(picture));
             // The item with the tooltip: under the controller cursor, or under the mouse pointer.
             var selected = grid.Mode == UiMode.Controller ? Pipeline.Selection.Selected(frame.Image, grid, Scan.Items) : null;
-            var pointed =
-                grid.Mode == UiMode.KeyboardMouse && frame.Pointer is { } at
-                    ? Scan.Items.FirstOrDefault(i => i.Bounds.Holds(at.X, at.Y))
-                    : null;
+            var pointed = frame.Pointer is { } at ? Scan.Items.FirstOrDefault(i => i.Bounds.Holds(at.X, at.Y)) : null;
+            // With the controller the mouse pointer rests somewhere and says nothing, unless the
+            // game itself shows that the mouse is in use: it then draws no cursor of its own, and
+            // the key hints ("ALT Inspect") stand beside the pointer (24.12.2026: an omen under
+            // the mouse in the controller UI kept its "!" with its tooltip open). Looked for only
+            // where the name is still needed.
+            if (grid.Mode == UiMode.Controller && pointed is not null)
+                if (selected is not null || !Unnamed(pointed) || !Pipeline.Occluders.Hints(frame.Image, grid).Any(h => OccluderDetector.HintAt(h.Bounds, frame.Pointer!.Value)))
+                    pointed = null;
             // The popups' outlines are searched again (~0.25 s) only for what they are still
             // needed: the tooltip that names a greyed-out omen under the mouse or cursor, and
             // everything while the window is dimmed. Otherwise the hints beside the mouse and
@@ -578,11 +592,19 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             {
                 var read = new List<(Occluder, string[])>();
                 foreach (var tooltip in popups.Where(o => o.Kind.StartsWith("tooltip-")))
-                    read.Add((tooltip, await Pipeline.TitlesFor(frame.Language).ReadAsync(frame.Image, tooltip, frame.Popup)));
-                // The mouse pointer counts with keyboard and mouse only: with the controller it rests
-                // somewhere, and when the cursor was not found, the name from the tooltip went to the
-                // omen under it.
-                shown = TooltipResolver.Resolve(shown, read, Pipeline.Recognizer.Catalog, selected is null ? null : shown.Items.FirstOrDefault(i => i == selected), grid.Mode == UiMode.KeyboardMouse ? frame.Pointer : null, frame.Language);
+                {
+                    var reader = Pipeline.TitlesFor(frame.Language);
+                    var lines = await reader.ReadAsync(frame.Image, tooltip, frame.Popup);
+                    // The Chinese client writes the title in English while Alt is held: read by
+                    // the English recognition as well.
+                    if (reader != Pipeline.Titles)
+                        lines = [.. lines, .. await Pipeline.Titles.ReadAsync(frame.Image, tooltip, frame.Popup)];
+                    read.Add((tooltip, lines));
+                }
+                // The mouse pointer counts only where the mouse is in use (pointed): with the
+                // controller it rests somewhere, and when the cursor was not found, the name from
+                // the tooltip went to the omen under it.
+                shown = TooltipResolver.Resolve(shown, read, Pipeline.Recognizer.Catalog, selected is null ? null : shown.Items.FirstOrDefault(i => i == selected), pointed is null ? null : frame.Pointer, frame.Language);
             }
 
             var book = await prices;
