@@ -105,9 +105,21 @@ public sealed partial class RemnantReader : IDisposable
     public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window, TitleReader? reader = null, string language = GameLanguage.English)
     {
         bool chinese = language == GameLanguage.Chinese;
-        var lines = await (reader ?? ocr).ReadRegionAsync(bgr, window.List.Rect());
+        var titles = reader ?? ocr;
+        var lines = await titles.ReadLinesAsync(bgr, window.List.Rect());
+        var ending = lines.Where(l => l.Right >= window.List.Right - Tune.RightAligned).ToArray();
+        // Few rows with short Chinese names: Windows takes the list for vertical writing and
+        // reads the last characters of the names from top to bottom ("石一金了石" from 工匠石,
+        // 氣旋合金, 崇高石; diagnosis of 24.12.2026). Then every name is read by itself.
+        if (chinese && (ending.Length == 0 || ending.Any(Vertical)))
+        {
+            var single = new List<OcrLine>();
+            foreach (int centre in NameCentres(bgr, window.List))
+                single.AddRange(await titles.ReadLinesAsync(bgr, new Rect(window.List.X, centre - Tune.NameBand, window.List.Width, 2 * Tune.NameBand)));
+            lines = single.ToArray();
+        }
         var rows = new List<RemnantRow>();
-        foreach (var (read, y, _, right) in lines)
+        foreach (var (read, y, right) in lines.Select(l => (l.Text, l.CenterY, l.Right)))
         {
             if (right < window.List.Right - Tune.RightAligned)
                 continue;
@@ -121,6 +133,55 @@ public sealed partial class RemnantReader : IDisposable
                 rows.Add(new(1, text.Trim(), y, picture));
         }
         return rows.OrderBy(r => r.CenterY).ToArray();
+    }
+
+    // A line whose words stand below each other: much taller than a line of writing, and taller
+    // than wide.
+    public static bool Vertical(OcrLine line)
+    {
+        int height = line.Words.Max(w => w.Box.Bottom) - line.Words.Min(w => w.Box.Top);
+        return height > 2 * Tune.NameBand && height > line.Right - line.Left;
+    }
+
+    // Where the names stand, told by their dark strokes at the list's right edge, where every
+    // name ends: runs of picture rows with dark pixels, as high as a line of writing, on
+    // bright ground (the window's dark lower edge is none).
+    public static int[] NameCentres(Mat bgr, Box list)
+    {
+        var strip = new Rect(list.Right - Tune.InkLeft, list.Y, Tune.InkLeft - Tune.InkRight, list.Height).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
+        if (strip.Width <= 0 || strip.Height <= 0)
+            return [];
+        using var roi = new Mat(bgr, strip);
+        using var gray = new Mat();
+        Cv2.CvtColor(roi, gray, ColorConversionCodes.BGR2GRAY);
+        using var dark = new Mat();
+        Cv2.Threshold(gray, dark, Tune.InkBelow - 1, 1, ThresholdTypes.BinaryInv);
+        var centres = new List<int>();
+        int first = -1,
+            last = -1,
+            ink = 0;
+        for (int y = 0; y <= strip.Height + Tune.InkGap; y++)
+        {
+            int count = 0;
+            if (y < strip.Height)
+                using (var row = dark.Row(y))
+                    count = (int)Cv2.Sum(row).Val0;
+            if (count >= Tune.InkPixels)
+            {
+                if (first < 0)
+                    (first, ink) = (y, 0);
+                last = y;
+                ink += count;
+            }
+            else if (first >= 0 && y - last > Tune.InkGap)
+            {
+                int height = last - first + 1;
+                if (height >= Tune.InkLowest && height <= Tune.InkHighest && ink < Tune.InkMost * height * strip.Width)
+                    centres.Add(strip.Y + (first + last) / 2);
+                first = -1;
+            }
+        }
+        return centres.ToArray();
     }
 
     // The count before a Chinese name: no space needed after the "x". The Chinese recognition

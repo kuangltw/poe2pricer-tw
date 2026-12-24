@@ -690,6 +690,23 @@ public static class Tuning
         // of the rune symbols ("eeeü", "auazfi") ends 400 px and more before it.
         public const int RightAligned = 80;
 
+        // The names one by one (RemnantReader.NameCentres), when Windows read the list as
+        // vertical writing. Searched InkLeft to InkRight px before the list's right edge:
+        // picture rows with at least InkPixels pixels darker than InkBelow, gaps up to InkGap
+        // closed. Measured 24.12.2026 on five lists (both UI modes, 27 names): every name found,
+        // 20–25 px high, its centre within 2 px of where the OCR puts it; below 85 instead of 70
+        // the plates' edges join in. A run darker than InkMost is no writing. NameBand: read this
+        // far above and below the centre; rows lie 63 px (keyboard) and 108 px (controller) apart.
+        public const int InkLeft = 110;
+        public const int InkRight = 14;
+        public const int InkBelow = 70;
+        public const int InkPixels = 2;
+        public const int InkGap = 4;
+        public const int InkLowest = 14;
+        public const int InkHighest = 34;
+        public const double InkMost = .6;
+        public const int NameBand = 24;
+
         // A row is known again by its picture (RowPicture): the strip RowBand px above and
         // below the centre of its name, compared up to RowShift px up or down. Measured on a
         // scrolled list: the same row at another place .92–1.00 (.92 under the mouse),
