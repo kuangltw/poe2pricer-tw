@@ -6,7 +6,9 @@ with more words: https://github.com/saxe78/poe2pricer/releases
 poe2pricer-tw（正體中文 fork）的版號：原作者版號＋自己的序號，例如根據 1.6.1 的第 1 版為
 1.6.101。發布頁：https://github.com/kuangltw/poe2pricer-tw/releases
 
-## 未發布（poe2pricer-tw）
+## 1.6.102（poe2pricer-tw）— 2026-12-24
+
+根據原作者 1.6.1，修正版。
 
 ### 修正
 - 祭祀：同圖異色的兆認錯顏色而標錯價格（改善之兆標成右旋抹除之兆）。
