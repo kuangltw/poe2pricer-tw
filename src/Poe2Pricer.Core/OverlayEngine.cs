@@ -111,6 +111,7 @@ public sealed class OverlayEngine : IDisposable
     private bool visible;
     private bool busy; // a look or follow is running
     private bool glanceBusy;
+    private bool glanceAgain; // a glance wanted other labels while a follow was running
     private bool readAgain; // the window changed while a follow was running
     private bool exactAsked; // the exact-price key came while a follow was running
     private bool hiddenByKey; // the automatic scan leaves it hidden until no window is open
@@ -499,6 +500,12 @@ public sealed class OverlayEngine : IDisposable
     private void Release()
     {
         busy = false;
+        if (glanceAgain)
+        {
+            glanceAgain = false;
+            if (open is not null)
+                Enqueue(GlanceAsync);
+        }
         if (lookAgainWaiting)
         {
             lookAgainWaiting = false;
@@ -838,6 +845,14 @@ public sealed class OverlayEngine : IDisposable
                         lastScale = frame.Scale;
                         Show(new Scene(frame.ScreenBounds, picture.Labels, picture.Rumours, frame.Scale, lastMarks));
                     }
+                    break;
+                // A follow is running and puts its own reading back when it ends: the glance is
+                // made again then (Release). Dropped until 24.12.2026: at a glance interval of
+                // 1 s glance and follow come together every time, the rumour panel was never
+                // taken to be at rest and its card never drawn.
+                case Glance.Relabel:
+                    glanceAgain = true;
+                    frame.Dispose();
                     break;
                 default:
                     Pointed(frame);
