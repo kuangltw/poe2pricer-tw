@@ -39,7 +39,11 @@
 
 ## 贊助
 
-本程式完全免費，所有功能都不需付費。如果覺得好用，可以透過[歐付寶](https://payment.opay.tw/Broadcaster/Donate/23F95260168EBCD312006D73F91D5115)自願贊助中文版的維護。
+本程式完全免費，所有功能都不需付費。如果覺得好用，可以自願贊助中文版的維護：
+
+- 台灣：[歐付寶](https://payment.opay.tw/Broadcaster/Donate/23F95260168EBCD312006D73F91D5115)
+- Outside Taiwan（台灣以外）：[PayPal](https://paypal.me/kuangltw)
+
 贊助不會獲得額外功能或優先處理，也與原作者 saxe78 及 Grinding Gear Games 無關。
 
 ## 授權
