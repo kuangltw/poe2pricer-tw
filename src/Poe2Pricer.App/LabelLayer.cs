@@ -115,13 +115,12 @@ public sealed class LabelLayer : FrameworkElement
             }
             if (l.Text is null)
                 continue;
-            string number = l.Text.Replace(" div", "").Replace(" ex", "").Replace(" chaos", "");
             // One size for every price, whatever the size of the item (PriceSize). Only a number
             // too long for its field is set smaller, as far as it takes to fit.
             double size = PriceSize;
-            var text = Format(number, size, ColourOf(l));
+            var text = FormatPrice(l, size, ColourOf(l));
             while (text.Width + 12 > b.Width && size > SmallestPriceSize)
-                text = Format(number, --size, ColourOf(l));
+                text = FormatPrice(l, --size, ColourOf(l));
             // Centred on the bottom edge: the top left holds the stack size in the stash, the
             // top right the orb (for every window alike).
             double pw = text.Width + 12,
@@ -143,10 +142,14 @@ public sealed class LabelLayer : FrameworkElement
 
     // One size for every price of the overlay — on a small item, on a large one and beside a
     // list row — and one for the orb beside it. 18 is the largest size at which five
-    // characters ("116.7") fit the narrowest field (64 px); no price is longer.
+    // characters ("116.7") fit the narrowest field (64 px); with the unit behind them the
+    // longest prices are set a little smaller there.
     private const double PriceSize = 18;
     private const double SmallestPriceSize = 12;
     private const double OrbSize = 20;
+    // The unit behind the number, as a share of the number's size: small enough to be told from
+    // the digits at a glance and to leave them the room.
+    private const double UnitShare = .7;
 
     // Beside a list row: plate with the orb left and the number right of it; anchored at the
     // left edge, or at the right edge when AlignRight.
@@ -175,8 +178,7 @@ public sealed class LabelLayer : FrameworkElement
         }
         if (l.Text is null)
             return;
-        string number = l.Text.Replace(" div", "").Replace(" ex", "").Replace(" chaos", "");
-        var text = Format(number, PriceSize, l.Light ? DarkColourOf(l) : ColourOf(l));
+        var text = FormatPrice(l, PriceSize, l.Light ? DarkColourOf(l) : ColourOf(l));
         // The best reward lies out of view: an arrow that way before the orb.
         var arrow = l.Arrow is null ? null : Format(l.Arrow, 18, l.Light ? DarkColourOf(l) : ColourOf(l));
         double s = OrbSize,
@@ -471,6 +473,17 @@ public sealed class LabelLayer : FrameworkElement
         var rect = new Rect(b.X, b.Y, width, b.Height);
         dc.DrawRoundedRectangle(Card, CaptionPens.GetValueOrDefault(l.Frame ?? "neutral", CaptionPens["neutral"]), rect, 6, 6);
         dc.DrawText(text, new Point(b.X + pad, b.Y + (b.Height - text.Height) / 2));
+    }
+
+    // The price with its unit in short, as players write it: "49.8ex", "3.36d", "12c". The orb
+    // says the same, but Exalted and Divine Orbs are hard to tell apart at that size.
+    private static FormattedText FormatPrice(Label l, double size, Brush brush)
+    {
+        string number = l.Text!.Split(' ')[0],
+            unit = l.Unit switch { "div" => "d", "chaos" => "c", _ => "ex" };
+        var text = Format(number + unit, size, brush);
+        text.SetFontSize(size * UnitShare, number.Length, unit.Length);
+        return text;
     }
 
     private static FormattedText Format(string s, double size, Brush brush) =>
