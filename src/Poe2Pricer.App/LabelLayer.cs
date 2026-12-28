@@ -480,7 +480,7 @@ public sealed class LabelLayer : FrameworkElement
     private static FormattedText FormatPrice(Label l, double size, Brush brush)
     {
         string number = l.Text!.Split(' ')[0],
-            unit = l.Unit switch { "div" => "d", "chaos" => "c", _ => "ex" };
+            unit = Price.ShortUnit(l.Unit);
         var text = Format(number + unit, size, brush);
         text.SetFontSize(size * UnitShare, number.Length, unit.Length);
         return text;

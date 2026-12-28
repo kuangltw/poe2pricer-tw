@@ -665,7 +665,7 @@
               <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                   <Image Source="{Binding ProfilePriceIcon}" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,6,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-                  <TextBlock Text="{Binding ProfilePrice}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                  <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"><Run Text="{Binding ProfilePrice, Mode=OneWay}"/><Run Text="{Binding ProfilePriceUnit, Mode=OneWay}" FontSize="15"/></TextBlock>
                   <TextBlock Text="{Binding ProfilePriceNote}" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </StackPanel>
                 <Button HorizontalAlignment="Right" Margin="0,6,0,0" Content="{views:Text RefreshProfilePrice}" Command="{Binding PriceCommand}" Style="{StaticResource PlainButton}" ToolTip="{views:Text TipWaystoneRefreshPrice}"/>
@@ -841,7 +841,7 @@
               <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                   <Image Source="{Binding ProfilePriceIcon}" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,6,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-                  <TextBlock Text="{Binding ProfilePrice}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                  <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"><Run Text="{Binding ProfilePrice, Mode=OneWay}"/><Run Text="{Binding ProfilePriceUnit, Mode=OneWay}" FontSize="15"/></TextBlock>
                   <TextBlock Text="{Binding ProfilePriceNote}" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </StackPanel>
                 <Button HorizontalAlignment="Right" Margin="0,6,0,0" Content="{views:Text RefreshProfilePrice}" Command="{Binding PriceCommand}" Style="{StaticResource PlainButton}" ToolTip="{views:Text TipWaystoneRefreshPrice}"/>

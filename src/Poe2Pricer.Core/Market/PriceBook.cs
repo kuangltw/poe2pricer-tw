@@ -24,6 +24,9 @@ public record Price(decimal Divine, decimal ExaltedPerDivine, int? Listings, str
     public string UnitIn(string unit) =>
         Divine >= Tuning.Labels.DivineFrom ? "div" : unit == "chaos" && ChaosPerDivine > 0 ? "chaos" : "ex";
 
+    // A unit (UnitIn) in short, as players write it behind the number: "3.36d", "49.8ex", "12c".
+    public static string ShortUnit(string unit) => unit switch { "div" => "d", "chaos" => "c", _ => "ex" };
+
     // As Text, in the unit asked for; chaos with up to two decimals (a chaos is worth some
     // seventy exalts late in a league, and a twenty-exalt item must not read "0 chaos").
     public string TextIn(string unit) =>

@@ -324,6 +324,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
     private bool toleranceInvalid;
     private string search = "";
     private string profilePrice = "";
+    private string profilePriceUnit = "";
     private string profilePriceNote = "";
     private object? profilePriceIcon;
     private bool pricing;
@@ -459,6 +460,13 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
     {
         get => profilePriceNote;
         protected set => SetProperty(ref profilePriceNote, value);
+    }
+
+    // The unit in short behind the price ("ex"); empty while there is no price.
+    public string ProfilePriceUnit
+    {
+        get => profilePriceUnit;
+        protected set => SetProperty(ref profilePriceUnit, value);
     }
 
     // The orb before the price; while there is none, an Exalted Orb beside the hint to ask.
@@ -632,6 +640,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
         NotifyRules();
         ProfilePrice = "";
         ProfilePriceNote = "";
+        ProfilePriceUnit = "";
         ProfilePriceIcon = null;
     }
 
@@ -665,11 +674,13 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
         if (asked.TryGetValue(Profile(), out var known))
         {
             ProfilePrice = known?.Price ?? "–";
+            ProfilePriceUnit = known is { } u ? Poe2Pricer.Core.Market.Price.ShortUnit(u.Unit) : "";
             ProfilePriceIcon = known is { } q ? IconFor?.Invoke(q.Unit) : null;
             ProfilePriceNote = known is { } k ? Texts.Count("WaystoneListings", k.Listings) + " · " + k.When : Texts.Get("WaystoneProfileNoPrice");
             return;
         }
         ProfilePrice = "";
+        ProfilePriceUnit = "";
         ProfilePriceIcon = null;
         ProfilePriceNote = Texts.Get("ProfilePriceAsk");
         OnPropertyChanged(nameof(ProfilePriceIcon));
@@ -816,6 +827,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
             if (shown != shownProfile)
                 return;
             ProfilePrice = "–";
+            ProfilePriceUnit = "";
             ProfilePriceIcon = null;
             ProfilePriceNote = e.Message;
         }
