@@ -13,8 +13,9 @@ namespace Poe2Pricer.Core;
 // they would mask the art itself.
 public static class GameText
 {
-    // 255 where lettering and its surround lie in `bgr` (a slot), 0 elsewhere.
-    public static Mat Surround(Mat bgr, int surround = Tune.TextSurround)
+    // 255 where lettering and its surround lie in `bgr` (a slot), 0 elsewhere. markSurround: how
+    // far to widen the tier mark; the number has no backing and keeps Tune.TextSurround.
+    public static Mat Surround(Mat bgr, int markSurround = Tune.TextSurround)
     {
         using var white = new Mat();
         using var black = new Mat();
@@ -42,18 +43,30 @@ public static class GameText
                 channel.Dispose();
         }
         // The corners: the number's at the top left, the mark's at the bottom right.
-        using var corners = new Mat(bgr.Size(), MatType.CV_8UC1, Scalar.All(0));
-        Cv2.Rectangle(corners, new Rect(0, 0, (int)(bgr.Width * Tune.NumberRight), (int)(bgr.Height * Tune.NumberBottom)), Scalar.All(255), -1);
-        Cv2.Rectangle(corners, new Rect((int)(bgr.Width * Tune.MarkLeft), (int)(bgr.Height * Tune.MarkTop), bgr.Width - (int)(bgr.Width * Tune.MarkLeft), bgr.Height - (int)(bgr.Height * Tune.MarkTop)), Scalar.All(255), -1);
-        Cv2.BitwiseAnd(white, corners, white);
+        var number = new Rect(0, 0, (int)(bgr.Width * Tune.NumberRight), (int)(bgr.Height * Tune.NumberBottom));
+        int markLeft = (int)(bgr.Width * Tune.MarkLeft), markTop = (int)(bgr.Height * Tune.MarkTop);
+        var mark = new Rect(markLeft, markTop, bgr.Width - markLeft, bgr.Height - markTop);
         using var outline = Cv2.GetStructuringElement(MorphShapes.Ellipse, new Size(2 * Tune.TextOutline + 1, 2 * Tune.TextOutline + 1));
         using var nearBlack = new Mat();
         Cv2.Dilate(black, nearBlack, outline);
         using var glyphs = new Mat();
         Cv2.BitwiseAnd(white, nearBlack, glyphs);
+        var mask = Widened(glyphs, number, Tune.TextSurround);
+        using var marks = Widened(glyphs, mark, markSurround);
+        Cv2.BitwiseOr(mask, marks, mask);
+        return mask;
+    }
+
+    // The glyphs inside `corner` alone, widened by `surround` px on every side.
+    private static Mat Widened(Mat glyphs, Rect corner, int surround)
+    {
+        using var part = new Mat(glyphs.Size(), MatType.CV_8UC1, Scalar.All(0));
+        using (var from = new Mat(glyphs, corner))
+        using (var to = new Mat(part, corner))
+            from.CopyTo(to);
         using var wide = Cv2.GetStructuringElement(MorphShapes.Rect, new Size(2 * surround + 1, 2 * surround + 1));
         var mask = new Mat();
-        Cv2.Dilate(glyphs, mask, wide);
+        Cv2.Dilate(part, mask, wide);
         return mask;
     }
 }

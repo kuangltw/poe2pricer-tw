@@ -584,6 +584,12 @@ public static class Tuning
         public const int TextTint = 30;
         public const int TextOutline = 2;
         public const int TextSurround = 6;
+        // The tier mark when a slot is checked for a popup (StashTabReader.Read). The Chinese
+        // client's font has a taller line, so the backing reaches 8–9 px beyond the glyphs, down
+        // to the slot's lower edge (measured 28.12.2026, zh-TW, Extra Large, window 1000 px high:
+        // backing 7, ground 29). At 6 px that rest counted as a popup and every slot marked II
+        // or III lost its price.
+        public const int MarkSurround = 10;
         // Where the game writes, as shares of the slot: the stack number reaches at most .6 of
         // the width and .45 of the height from the top left ("1802" at Extra Large), the tier
         // mark lies right of .3 and below .5 ("XVIII" at Extra Large: .33–.88, .61–.86). Measured

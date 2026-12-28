@@ -330,7 +330,7 @@ public sealed class StashTabReader
             if (seen.Width > 2 * Ring && seen.Height > 2 * Ring)
             {
                 using var roi = new Mat(bgr, seen);
-                using var lettering = GameText.Surround(roi);
+                using var lettering = GameText.Surround(roi, Tune.MarkSurround);
                 strips[i] = Darkest(roi, new Rect(0, roi.Height - Ring, roi.Width, Ring), lettering);
                 rings[i] = RingBrightness(roi, lettering);
             }
